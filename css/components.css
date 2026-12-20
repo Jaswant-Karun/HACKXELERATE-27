@@ -2321,12 +2321,16 @@
 
 .site-footer {
   position: relative;
-  z-index: var(--z-content);
   border-top: 1px solid var(--border-gold-strong);
   background:
     radial-gradient(ellipse 70% 50% at 50% 0%, rgba(198, 161, 91, 0.08), transparent 62%),
     linear-gradient(180deg, #0b0f17 0%, #05070b 100%);
   padding-top: 4rem;
+}
+
+.site-footer .footer-bottom {
+  position: relative;
+  z-index: var(--z-content);
 }
 
 /* Subtle Medieval Castle Battlement Border Trim */
