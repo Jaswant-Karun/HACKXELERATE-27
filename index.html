@@ -6,7 +6,7 @@
     <title>HACKXELERATE ’27 | National Level Hackathon — CSBS, KPRIET</title>
     <meta
       name="description"
-      content="HACKXELERATE ’27 is the annual national-level hackathon organized by the Department of Computer Science and Business Systems (CSBS) at KPR Institute of Engineering and Technology, Coimbatore on 2–3 February 2027. Total Prize Pool: ₹50,000 | Registration Fee: ₹600."
+      content="HACKXELERATE ’27 is the annual national-level hackathon organized by the Department of Computer Science and Business Systems (CSBS) at KPR Institute of Engineering and Technology, Coimbatore on 2–3 February 2027. Registration Fee: ₹600."
     />
     <meta
       name="keywords"
@@ -19,14 +19,14 @@
     <meta property="og:title" content="HACKXELERATE ’27 | 2–3 February 2027 | KPRIET, Coimbatore" />
     <meta
       property="og:description"
-      content="When kingdoms collide, innovation rises. Organized by the Department of CSBS, KPR Institute of Engineering and Technology, Coimbatore. Total Prize Pool: ₹50,000. Registration Fee: ₹600."
+      content="When kingdoms collide, innovation rises. Organized by the Department of CSBS, KPR Institute of Engineering and Technology, Coimbatore on 2–3 February 2027. Registration Fee: ₹600."
     />
     <meta property="og:image" content="assets/images/hero-fallback.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="HACKXELERATE ’27 | National Level Hackathon" />
     <meta
       name="twitter:description"
-      content="2–3 February 2027 at KPR Institute of Engineering and Technology, Coimbatore. Prize Pool: ₹50,000 | Registration Fee: ₹600."
+      content="2–3 February 2027 at KPR Institute of Engineering and Technology, Coimbatore. Registration Fee: ₹600."
     />
     <meta name="theme-color" content="#080b10" />
 
@@ -58,7 +58,7 @@
         "@context": "https://schema.org",
         "@type": "Event",
         "name": "HACKXELERATE ’27",
-        "description": "National Level Hackathon organized by the Department of Computer Science and Business Systems (CSBS), KPR Institute of Engineering and Technology, Coimbatore. Total Prize Pool: ₹50,000.",
+        "description": "National Level Hackathon organized by the Department of Computer Science and Business Systems (CSBS), KPR Institute of Engineering and Technology, Coimbatore.",
         "startDate": "2027-02-02",
         "endDate": "2027-02-03",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -299,15 +299,45 @@
             WHEN KINGDOMS COLLIDE, INNOVATION RISES.
           </p>
 
+          <p class="hero-supporting reveal-on-load">
+            An epic gathering of innovators, developers, creators, and problem-solvers. Two days to challenge limits, forge ideas, and build the future.
+          </p>
+
           <div class="hero-event-meta reveal-on-load">
             <p class="hero-date" data-event-detail="datesShort">2&ndash;3 FEBRUARY 2027</p>
             <p class="hero-venue" data-event-detail="venueUpper">KPR INSTITUTE OF ENGINEERING AND TECHNOLOGY, COIMBATORE</p>
             <span class="hero-fee-badge" data-event-detail="registrationFeeHero">REGISTRATION FEE: &#8377;600</span>
           </div>
 
-          <p class="hero-supporting reveal-on-load">
-            A National Level Hackathon <span class="supporting-sep" aria-hidden="true">|</span> Code. Create. Conquer.
-          </p>
+          <div
+            class="hero-countdown reveal-on-load"
+            id="hero-countdown"
+            aria-label="Countdown to HackXelerate 2027"
+          >
+            <p class="countdown-heading">THE COUNTDOWN TO THE BATTLE BEGINS</p>
+            <div class="countdown-grid" id="countdown-grid" role="timer" aria-live="off">
+              <div class="countdown-unit">
+                <span class="countdown-value" id="cd-days">00</span>
+                <span class="countdown-name">DAYS</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-value" id="cd-hours">00</span>
+                <span class="countdown-name">HOURS</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-value" id="cd-minutes">00</span>
+                <span class="countdown-name">MINUTES</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-value" id="cd-seconds">00</span>
+                <span class="countdown-name">SECONDS</span>
+              </div>
+            </div>
+            <p class="countdown-complete" id="countdown-complete" hidden>THE BATTLE HAS BEGUN.</p>
+          </div>
 
           <div class="hero-actions reveal-on-load">
             <a
@@ -333,6 +363,10 @@
               </svg>
             </a>
           </div>
+
+          <blockquote class="realm-quote realm-quote--hero reveal-on-load">
+            <p>Great ideas are not born in comfort. They are forged when minds dare to challenge the impossible.</p>
+          </blockquote>
         </div>
 
         <a href="#about" class="scroll-cue" aria-label="Scroll to Explore the Kingdom">
@@ -431,6 +465,10 @@
               </div>
             </div>
           </div>
+
+          <blockquote class="realm-quote reveal">
+            <p>Every great invention begins with someone brave enough to question what already exists.</p>
+          </blockquote>
         </div>
       </section>
 
@@ -521,12 +559,11 @@
               <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
               <div class="summons-icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32" fill="none">
-                  <path d="M9 6H23V13C23 16.9 19.9 20 16 20C12.1 20 9 16.9 9 13V6Z" stroke="currentColor" stroke-width="1.6"/>
-                  <path d="M9 8H5V11C5 13.2 6.8 15 9 15M23 8H27V11C27 13.2 25.2 15 23 15M16 20V26M11 26H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M6 26H26M8 26V13L16 7L24 13V26M13 26V19H19V26" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
                 </svg>
               </div>
-              <span class="summons-label">Total Prize Pool</span>
-              <h3 class="summons-value" data-event-detail="totalPrizePool">&#8377;50,000</h3>
+              <span class="summons-label">Institution</span>
+              <h3 class="summons-value" data-event-detail="institution">KPR Institute of Engineering and Technology</h3>
             </article>
           </div>
 
@@ -560,80 +597,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- ==================== 3B. PRIZE POOL & PRIZE DISTRIBUTION (TEXT ONLY) ==================== -->
-      <section id="prizes" class="section prizes-section">
-        <div class="container">
-          <div class="section-header reveal">
-            <span class="section-kicker">Prize Distribution</span>
-            <h2 class="section-title">TOTAL PRIZE POOL</h2>
-            <div class="text-rule" aria-hidden="true"></div>
-            <p class="pool-total" data-event-detail="totalPrizePool">&#8377;50,000</p>
-          </div>
-
-          <div class="tournament-podium">
-            <article class="tournament-card tournament-silver reveal reveal-delay-2">
-              <span class="tournament-rank">SECOND PRIZE</span>
-              <p class="tournament-line">
-                SECOND PRIZE &mdash; <span class="tournament-amount" data-event-detail="prizes.second">&#8377;15,000</span>
-              </p>
-              <p class="tournament-sub">Hand of the Realm</p>
-            </article>
-
-            <article class="tournament-card tournament-gold reveal reveal-delay-1">
-              <span class="tournament-rank">FIRST PRIZE</span>
-              <p class="tournament-line">
-                FIRST PRIZE &mdash; <span class="tournament-amount" data-event-detail="prizes.first">&#8377;25,000</span>
-              </p>
-              <p class="tournament-sub">Champion of the Throne</p>
-            </article>
-
-            <article class="tournament-card tournament-bronze reveal reveal-delay-3">
-              <span class="tournament-rank">THIRD PRIZE</span>
-              <p class="tournament-line">
-                THIRD PRIZE &mdash; <span class="tournament-amount" data-event-detail="prizes.third">&#8377;10,000</span>
-              </p>
-              <p class="tournament-sub">Warden of Innovation</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 3C. PARTICIPANT BENEFITS (TEXT ONLY) ==================== -->
-      <section id="benefits" class="section benefits-section">
-        <div class="container">
-          <div class="section-header reveal">
-            <span class="section-kicker">Participant Benefits</span>
-            <h2 class="section-title">THE REWARDS OF THE REALM</h2>
-            <div class="text-rule" aria-hidden="true"></div>
-            <p class="section-lead">
-              Every registered participant receives these benefits.
-            </p>
-          </div>
-
-          <ul class="benefits-grid">
-            <li class="benefit-card reveal reveal-delay-1">
-              <span class="benefit-tag">Benefit 01</span>
-              <h3 class="benefit-title" data-event-detail="benefits.0">Participation Certificate</h3>
-            </li>
-
-            <li class="benefit-card reveal reveal-delay-2">
-              <span class="benefit-tag">Benefit 02</span>
-              <h3 class="benefit-title" data-event-detail="benefits.1">Event T-Shirt</h3>
-            </li>
-
-            <li class="benefit-card reveal reveal-delay-3">
-              <span class="benefit-tag">Benefit 03</span>
-              <h3 class="benefit-title" data-event-detail="benefits.2">Food</h3>
-            </li>
-
-            <li class="benefit-card reveal reveal-delay-1">
-              <span class="benefit-tag">Benefit 04</span>
-              <h3 class="benefit-title" data-event-detail="benefits.3">Refreshments</h3>
-            </li>
-          </ul>
         </div>
       </section>
 
@@ -975,6 +938,10 @@
               </div>
             </article>
           </div>
+
+          <blockquote class="realm-quote reveal">
+            <p>Alone, you may imagine a possibility. Together, you can build a reality.</p>
+          </blockquote>
         </div>
       </section>
 
@@ -993,6 +960,10 @@
               Every kingdom follows its laws. Every competitor follows the rules.
             </p>
           </div>
+
+          <blockquote class="realm-quote realm-quote--compact reveal">
+            <p>True innovation is not about avoiding obstacles. It is about finding a way through them.</p>
+          </blockquote>
 
           <div class="decree-chamber westeros-frame reveal">
             <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
@@ -1525,10 +1496,6 @@
                   <span class="throne-summary-label">Venue</span>
                   <span class="throne-summary-value" data-event-detail="venue">KPR Institute of Engineering and Technology, Coimbatore</span>
                 </div>
-                <div class="throne-summary-item">
-                  <span class="throne-summary-label">Prize Pool</span>
-                  <span class="throne-summary-value" data-event-detail="totalPrizePool">&#8377;50,000</span>
-                </div>
               </div>
 
               <div class="throne-cta-action">
@@ -1549,6 +1516,10 @@
               <p class="throne-cta-secondary">
                 The Kingdom Awaits Your Innovation.
               </p>
+
+              <blockquote class="realm-quote realm-quote--throne reveal">
+                <p>Your next great idea could change the realm. Step forward and make it real.</p>
+              </blockquote>
             </div>
           </div>
         </div>
@@ -1649,8 +1620,6 @@
           <h3 class="footer-heading">The Citadel</h3>
           <ul class="footer-list">
             <li><a href="#event-details">The Royal Summons</a></li>
-            <li><a href="#prizes">Prize Pool</a></li>
-            <li><a href="#benefits">Rewards of the Realm</a></li>
             <li><a href="#why-participate">Why Participate</a></li>
             <li><a href="#gallery">The Chronicle</a></li>
             <li><a href="#rules">The King&rsquo;s Decree</a></li>
@@ -1693,6 +1662,12 @@
         </div>
       </div>
 
+      <div class="container footer-quote-band">
+        <blockquote class="realm-quote realm-quote--footer reveal">
+          <p>Build boldly. Think fearlessly. Leave a legacy.</p>
+        </blockquote>
+      </div>
+
       <div class="footer-bottom">
         <div class="container footer-bottom-inner">
           <p>&copy; 2027 HackXelerate | All Rights Reserved.</p>
@@ -1730,6 +1705,7 @@
     <script defer src="js/config.js"></script>
     <script defer src="js/navigation.js"></script>
     <script defer src="js/audio.js"></script>
+    <script defer src="js/countdown.js"></script>
     <script defer src="js/rules.js"></script>
     <script defer src="js/faq.js"></script>
     <script defer src="js/effects.js"></script>

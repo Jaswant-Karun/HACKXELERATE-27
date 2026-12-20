@@ -110,7 +110,69 @@
 }
 
 .reveal-on-load:nth-child(6) {
-  animation-delay: 0.64s;
+  animation-delay: 0.62s;
+}
+
+.reveal-on-load:nth-child(7) {
+  animation-delay: 0.72s;
+}
+
+.reveal-on-load:nth-child(8) {
+  animation-delay: 0.82s;
+}
+
+.reveal-on-load:nth-child(9) {
+  animation-delay: 0.92s;
+}
+
+/* Subtle Dragonfire Lighting & Countdown Aura */
+.hero-vignette {
+  animation: dragonVignetteBreath 9s ease-in-out infinite alternate;
+}
+
+@keyframes dragonVignetteBreath {
+  0% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.hero-countdown {
+  animation: fadeSlideUp 0.95s var(--ease-royal) 0.72s both, countdownGlow 5.5s ease-in-out 1.6s infinite alternate;
+}
+
+@keyframes countdownGlow {
+  0% {
+    border-color: rgba(198, 161, 91, 0.42);
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(224, 191, 126, 0.16),
+      0 0 24px rgba(198, 161, 91, 0.1);
+  }
+  100% {
+    border-color: rgba(224, 191, 126, 0.72);
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.76),
+      inset 0 1px 0 rgba(224, 191, 126, 0.28),
+      0 0 36px rgba(198, 161, 91, 0.22);
+  }
+}
+
+.countdown-value.is-ticking {
+  animation: countdownTick 360ms var(--ease-royal);
+}
+
+@keyframes countdownTick {
+  0% {
+    opacity: 0.72;
+    transform: translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes fadeSlideUp {
@@ -216,6 +278,8 @@
 /* Mobile Performance: Pause continuous ambient background animations below 768px */
 @media (max-width: 767px) {
   .hero-bg-zoom,
+  .hero-vignette,
+  .hero-countdown,
   .realm-fog,
   .hero-fog-top,
   .hero-fog-bottom,
@@ -231,6 +295,8 @@
   }
 
   .hero-bg-zoom,
+  .hero-vignette,
+  .hero-countdown,
   .hero-title-main,
   .realm-fog,
   .hero-fog-top,
@@ -238,7 +304,8 @@
   .throne-fire-glow,
   .btn-royal-gold-glow,
   .audio-bar,
-  .scroll-cue-line {
+  .scroll-cue-line,
+  .countdown-value.is-ticking {
     animation: none !important;
   }
 

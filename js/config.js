@@ -1,11 +1,15 @@
 /**
  * HackXelerate 2027 — Central Configuration & Content Registry
- * All official event details, prize breakdown, participant benefits, registration URL,
+ * All official event details, countdown target (IST), registration URL,
  * rulebook, logos, video, and audio settings are managed centrally here.
  */
 window.HX27_CONFIG = {
   registrationUrl:
     "https://dossier.events/event/01a225f5-079e-7592-a199-fd4dee6158ae?src=copy",
+
+  // Official Countdown Target: 2 February 2027, 00:00:00 India Standard Time (IST)
+  countdownTarget: "2027-02-02T00:00:00+05:30",
+  countdownCompleteText: "THE BATTLE HAS BEGUN.",
 
   unannouncedLabel: "To Be Announced",
 
@@ -32,22 +36,6 @@ window.HX27_CONFIG = {
     // Editable Unannounced Fields (null renders as "To Be Announced")
     teamSize: null,
     registrationDeadline: null,
-
-    // Confirmed Prize Pool & Breakdown (₹25,000 + ₹15,000 + ₹10,000 = ₹50,000)
-    totalPrizePool: "₹50,000",
-    prizes: {
-      first: "₹25,000",
-      second: "₹15,000",
-      third: "₹10,000",
-    },
-
-    // Confirmed Registered Participant Benefits
-    benefits: [
-      "Participation Certificate",
-      "Event T-Shirt",
-      "Food",
-      "Refreshments",
-    ],
   },
 
   rulebook: {

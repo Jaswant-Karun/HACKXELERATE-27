@@ -41,6 +41,15 @@
   transform: translateX(120%);
 }
 
+.btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--royal-gold-bright);
+  outline-offset: 3px;
+}
+
 .btn-sm {
   padding: 0.6rem 1.15rem;
   font-size: 0.72rem;
@@ -527,7 +536,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(1rem, 2.2vw, 1.45rem);
+  gap: clamp(0.85rem, 1.8vw, 1.2rem);
   max-width: 1020px;
 }
 
@@ -653,17 +662,207 @@
 }
 
 .hero-supporting {
+  max-width: 680px;
   font-family: var(--font-editorial);
-  font-size: clamp(1.1rem, 1.8vw, 1.38rem);
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: clamp(1.06rem, 1.75vw, 1.32rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
   color: var(--winter-frost);
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
 }
 
-.supporting-sep {
-  color: var(--royal-gold);
-  margin-inline: 0.5rem;
+/* ---------- Live Event Countdown Timer ---------- */
+.hero-countdown {
+  width: min(100%, 660px);
+  margin-block: 0.25rem;
+  padding: 1rem 1.15rem 1.15rem;
+  clip-path: var(--bevel-md);
+  border: 1px solid rgba(198, 161, 91, 0.45);
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(198, 161, 91, 0.12), transparent 68%),
+    linear-gradient(170deg, rgba(16, 21, 30, 0.88) 0%, rgba(8, 11, 16, 0.94) 100%);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(224, 191, 126, 0.18),
+    0 0 28px rgba(198, 161, 91, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.countdown-heading {
+  font-family: var(--font-display);
+  font-size: clamp(0.64rem, 1.25vw, 0.76rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  margin-bottom: 0.8rem;
+}
+
+.countdown-grid[hidden] {
+  display: none;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.countdown-sep {
+  display: none;
+  align-self: center;
+  font-family: var(--font-ornate);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: rgba(198, 161, 91, 0.55);
+  user-select: none;
+}
+
+.countdown-unit {
+  padding: 0.65rem 0.5rem;
+  clip-path: var(--bevel-sm);
+  border: 1px solid rgba(198, 161, 91, 0.28);
+  background: rgba(8, 11, 16, 0.78);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.countdown-value {
+  font-family: var(--font-ornate);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.55rem, 3.6vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: var(--royal-gold-bright);
+  text-shadow: 0 2px 18px rgba(198, 161, 91, 0.36);
+  transition: transform 200ms var(--ease-royal), opacity 200ms var(--ease-royal);
+}
+
+.countdown-name {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--winter-frost);
+}
+
+.countdown-complete[hidden] {
+  display: none;
+}
+
+.countdown-complete {
+  padding: 0.65rem 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--royal-gold-bright);
+  text-shadow: 0 0 22px rgba(224, 191, 126, 0.45);
+}
+
+@media (min-width: 520px) {
+  .countdown-grid {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.55rem;
+  }
+
+  .countdown-unit {
+    flex: 1;
+    min-width: 96px;
+    padding: 0.72rem 0.65rem;
+  }
+
+  .countdown-sep {
+    display: inline-block;
+  }
+}
+
+/* ---------- Inspirational Realm Quotes ---------- */
+.realm-quote {
+  position: relative;
+  max-width: 760px;
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  padding: 1.35rem clamp(1.25rem, 3vw, 2.25rem);
+  text-align: center;
+  border-top: 1px solid rgba(198, 161, 91, 0.36);
+  border-bottom: 1px solid rgba(198, 161, 91, 0.36);
+  background: linear-gradient(90deg, transparent, rgba(16, 22, 32, 0.72) 20%, rgba(16, 22, 32, 0.72) 80%, transparent);
+}
+
+.realm-quote p {
+  position: relative;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.12rem, 2vw, 1.42rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--parchment);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.realm-quote p::before,
+.realm-quote p::after {
+  font-family: var(--font-ornate);
+  font-style: normal;
+  font-size: 1.15em;
+  color: var(--royal-gold-bright);
+  opacity: 0.85;
+}
+
+.realm-quote p::before {
+  content: "\201C";
+  margin-right: 0.2rem;
+}
+
+.realm-quote p::after {
+  content: "\201D";
+  margin-left: 0.2rem;
+}
+
+.realm-quote--hero {
+  margin-top: 0.35rem;
+  padding: 0.85rem 1.25rem;
+  max-width: 680px;
+  background: linear-gradient(90deg, transparent, rgba(8, 11, 16, 0.65) 18%, rgba(8, 11, 16, 0.65) 82%, transparent);
+  border-color: rgba(198, 161, 91, 0.28);
+}
+
+.realm-quote--hero p {
+  font-size: clamp(0.98rem, 1.55vw, 1.16rem);
+  color: var(--royal-gold-bright);
+}
+
+.realm-quote--compact {
+  margin: 0 auto 2.15rem;
+  padding: 1.05rem 1.5rem;
+}
+
+.realm-quote--throne {
+  margin-top: 0.75rem;
+  padding: 1rem 1.35rem;
+  background: linear-gradient(90deg, transparent, rgba(8, 11, 16, 0.76) 20%, rgba(8, 11, 16, 0.76) 80%, transparent);
+}
+
+.realm-quote--footer {
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  border-top-color: rgba(198, 161, 91, 0.24);
+  border-bottom-color: rgba(198, 161, 91, 0.24);
+}
+
+.footer-quote-band {
+  padding-bottom: 2rem;
 }
 
 .hero-actions {
@@ -1083,161 +1282,6 @@
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--royal-gold-bright);
-}
-
-/* ---------- 3B. Prize Pool & Prize Distribution (Text Only) ---------- */
-.text-rule {
-  width: min(70%, 240px);
-  height: 1px;
-  margin: 1.15rem auto 0;
-  background: linear-gradient(90deg, transparent, var(--royal-gold), transparent);
-}
-
-.pool-total {
-  margin-top: 1.25rem;
-  font-family: var(--font-ornate);
-  font-size: clamp(2.35rem, 5.2vw, 3.85rem);
-  font-weight: 900;
-  line-height: 1.08;
-  letter-spacing: 0.04em;
-  color: var(--royal-gold-bright);
-  text-shadow: 0 4px 20px rgba(198, 161, 91, 0.25);
-}
-
-.tournament-podium {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.35rem;
-  align-items: stretch;
-  max-width: 1020px;
-  margin-inline: auto;
-}
-
-.tournament-card {
-  text-align: center;
-  padding: 2rem 1.5rem;
-  border: 1px solid var(--border-gold);
-  background: rgba(11, 15, 22, 0.86);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
-}
-
-.tournament-card:hover {
-  transform: translateY(-3px);
-}
-
-.tournament-rank {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-}
-
-.tournament-line {
-  font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.8vw, 1.22rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--text-ivory);
-}
-
-.tournament-amount {
-  display: inline-block;
-  font-family: var(--font-ornate);
-  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
-  font-weight: 900;
-}
-
-.tournament-sub {
-  font-family: var(--font-editorial);
-  font-size: 1.08rem;
-  font-style: italic;
-  color: var(--parchment-aged);
-}
-
-/* First Prize — Prominent Royal Gold */
-.tournament-gold {
-  order: -1;
-  padding-block: 2.45rem;
-  border-color: var(--royal-gold-bright);
-  box-shadow: 0 0 26px rgba(198, 161, 91, 0.16);
-}
-
-.tournament-gold .tournament-rank,
-.tournament-gold .tournament-amount {
-  color: var(--royal-gold-bright);
-}
-
-.tournament-gold .tournament-amount {
-  font-size: clamp(1.75rem, 3.2vw, 2.3rem);
-}
-
-/* Second Prize — Silver Text & Border */
-.tournament-silver {
-  border-color: rgba(199, 208, 219, 0.45);
-}
-
-.tournament-silver .tournament-rank,
-.tournament-silver .tournament-amount {
-  color: #d6dee8;
-}
-
-/* Third Prize — Bronze Text & Border */
-.tournament-bronze {
-  border-color: rgba(184, 123, 75, 0.48);
-}
-
-.tournament-bronze .tournament-rank,
-.tournament-bronze .tournament-amount {
-  color: #d49462;
-}
-
-/* ---------- 3C. Participant Benefits — The Rewards of the Realm (Text Only) ---------- */
-.benefits-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-  max-width: 1020px;
-  margin-inline: auto;
-}
-
-.benefit-card {
-  padding: 1.85rem 1.35rem;
-  text-align: center;
-  border: 1px solid var(--border-gold);
-  background: rgba(11, 15, 22, 0.86);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
-}
-
-.benefit-card:hover {
-  border-color: var(--royal-gold-bright);
-  transform: translateY(-3px);
-}
-
-.benefit-tag {
-  font-family: var(--font-display);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--royal-gold);
-}
-
-.benefit-title {
-  font-family: var(--font-display);
-  font-size: 1.08rem;
-  letter-spacing: 0.06em;
-  color: var(--text-ivory);
 }
 
 /* ---------- 4. Why Participate — Six Royal Kingdom Banners ---------- */
@@ -2493,10 +2537,12 @@
   }
 
   .summons-grid,
-  .royal-banners-grid,
-  .benefits-grid,
-  .throne-summary-grid {
+  .royal-banners-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .throne-summary-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .ledger-grid {
@@ -2535,17 +2581,6 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .tournament-podium {
-    grid-template-columns: 1fr 1.15fr 1fr;
-    gap: 1.75rem;
-  }
-
-  .tournament-gold {
-    order: 0;
-    transform: translateY(-10px);
-  }
-
-  .benefits-grid,
   .ledger-grid {
     grid-template-columns: repeat(4, 1fr);
   }
