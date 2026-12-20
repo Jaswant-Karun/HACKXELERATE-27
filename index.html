@@ -47,12 +47,14 @@
     />
 
     <!-- CSS3 Architecture -->
-    <link rel="stylesheet" href="css/tokens.css?v=2027.6" />
-    <link rel="stylesheet" href="css/base.css?v=2027.6" />
-    <link rel="stylesheet" href="css/components.css?v=2027.6" />
-    <link rel="stylesheet" href="css/board.css?v=2027.6" />
-    <link rel="stylesheet" href="css/opportunity.css?v=2027.6" />
-    <link rel="stylesheet" href="css/animations.css?v=2027.6" />
+    <link rel="stylesheet" href="css/tokens.css?v=2027.7" />
+    <link rel="stylesheet" href="css/base.css?v=2027.7" />
+    <link rel="stylesheet" href="css/components.css?v=2027.7" />
+    <link rel="stylesheet" href="css/board.css?v=2027.7" />
+    <link rel="stylesheet" href="css/opportunity.css?v=2027.7" />
+    <link rel="stylesheet" href="css/bounty.css?v=2027.7" />
+    <link rel="stylesheet" href="css/animations.css?v=2027.7" />
+    <link rel="stylesheet" href="css/rain.css?v=2027.7" />
 
     <!-- Validated Event Structured Data (verified official fields only) -->
     <script type="application/ld+json">
@@ -113,6 +115,19 @@
     <div class="realm-atmosphere" aria-hidden="true">
       <div class="realm-fog"></div>
       <div class="realm-grain"></div>
+    </div>
+
+    <!-- Global Falling Rain Layer (Positioned Behind Posters & Text) -->
+    <div class="global-rain-layer" id="global-rain-layer" aria-hidden="true">
+      <div class="rain-sheet rain-sheet--near"></div>
+      <div class="rain-sheet rain-sheet--mid"></div>
+      <div class="rain-sheet rain-sheet--far"></div>
+      <span class="rain-droplet rain-droplet--1"></span>
+      <span class="rain-droplet rain-droplet--2"></span>
+      <span class="rain-droplet rain-droplet--3"></span>
+      <span class="rain-droplet rain-droplet--4"></span>
+      <span class="rain-droplet rain-droplet--5"></span>
+      <span class="rain-droplet rain-droplet--6"></span>
     </div>
 
     <!-- ==================== HEADER / NAVIGATION ==================== -->
@@ -947,6 +962,127 @@
                 </div>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2C. THE ROYAL BOUNTY — PRIZE POOL ==================== -->
+      <section
+        id="bounty"
+        class="section bounty-section"
+        aria-labelledby="bounty-title"
+      >
+        <div class="bounty-bg-layer" aria-hidden="true">
+          <img
+            src="assets/images/banners/castle-courtyard-rain.jpg"
+            alt=""
+            class="bounty-bg-img"
+            width="800"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="bounty-scrim"></div>
+          <div class="bounty-fog"></div>
+        </div>
+
+        <div class="container">
+          <header class="bounty-header reveal">
+            <h2 class="bounty-title" id="bounty-title">THE ROYAL BOUNTY</h2>
+            <div class="bounty-red-rule" aria-hidden="true"></div>
+            <div class="bounty-subline">
+              <span class="bounty-gold-rule" aria-hidden="true"></span>
+              <span class="bounty-file-tag">FILE: PRIZES</span>
+            </div>
+          </header>
+
+          <div class="bounty-stage">
+            <div class="bounty-poster-float reveal">
+              <article class="bounty-poster" id="bounty-poster">
+                <div class="bounty-inner-border">
+                  <span class="bounty-corner-stud bounty-corner-stud--tl" aria-hidden="true"></span>
+                  <span class="bounty-corner-stud bounty-corner-stud--tr" aria-hidden="true"></span>
+                  <span class="bounty-corner-stud bounty-corner-stud--bl" aria-hidden="true"></span>
+                  <span class="bounty-corner-stud bounty-corner-stud--br" aria-hidden="true"></span>
+
+                  <h3 class="bounty-poster-heading">ROYAL BOUNTY</h3>
+
+                  <button
+                    type="button"
+                    class="bounty-pool-trigger"
+                    id="bounty-pool-trigger"
+                    aria-expanded="false"
+                    aria-controls="bounty-positions-grid"
+                    aria-label="Total Prize Pool 50,000 Rupees. Hover or activate to reveal First Prize 25,000, Second Prize 15,000, and Third Prize 10,000."
+                  >
+                    <span class="bounty-pool-label">TOTAL PRIZE POOL</span>
+
+                    <div class="bounty-morph-stage" aria-live="polite">
+                      <div class="bounty-total-view">
+                        <span class="bounty-total-amount">&#8377;50,000</span>
+                      </div>
+
+                      <div class="bounty-split-view">
+                        <div class="bounty-split-mini bounty-split-mini--first">
+                          <span class="split-mini-rank">1ST PLACE</span>
+                          <span class="split-mini-val">&#8377;25,000</span>
+                        </div>
+                        <div class="bounty-split-mini">
+                          <span class="split-mini-rank">2ND PLACE</span>
+                          <span class="split-mini-val">&#8377;15,000</span>
+                        </div>
+                        <div class="bounty-split-mini">
+                          <span class="split-mini-rank">3RD PLACE</span>
+                          <span class="split-mini-val">&#8377;10,000</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <span class="bounty-reward-tag">&#10022; THE KINGDOM&rsquo;S REWARD &#10022;</span>
+                    <span class="bounty-interact-hint" id="bounty-interact-hint">
+                      Hover or tap &#8377;50,000 to reveal prize split
+                    </span>
+                  </button>
+
+                  <div class="bounty-claim-divider" aria-hidden="true">
+                    <span></span>
+                    <strong class="bounty-claim-title">CLAIM YOUR GLORY</strong>
+                    <span></span>
+                  </div>
+
+                  <div class="bounty-positions-grid" id="bounty-positions-grid">
+                    <div class="bounty-place-card bounty-place-card--first">
+                      <span class="place-label">1ST PLACE</span>
+                      <div class="place-amount-wrap">
+                        <span class="place-masked" aria-hidden="true">&#10022; Champion</span>
+                        <span class="place-revealed">&#8377;25,000</span>
+                      </div>
+                    </div>
+
+                    <div class="bounty-place-card">
+                      <span class="place-label">2ND PLACE</span>
+                      <div class="place-amount-wrap">
+                        <span class="place-masked" aria-hidden="true">&#10022; Challenger</span>
+                        <span class="place-revealed">&#8377;15,000</span>
+                      </div>
+                    </div>
+
+                    <div class="bounty-place-card">
+                      <span class="place-label">3RD PLACE</span>
+                      <div class="place-amount-wrap">
+                        <span class="place-masked" aria-hidden="true">&#10022; Contender</span>
+                        <span class="place-revealed">&#8377;10,000</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <footer class="bounty-poster-footer">
+                    <span class="bounty-issued-main">ISSUED BY HACKXELERATE &rsquo;27</span>
+                    <span class="bounty-issued-dept">DEPARTMENT OF COMPUTER SCIENCE AND BUSINESS SYSTEMS</span>
+                  </footer>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -2236,14 +2372,15 @@
     </div>
 
     <!-- Vanilla JS Modules (defer works seamlessly on both HTTP servers and file://) -->
-    <script defer src="js/config.js?v=2027.3"></script>
-    <script defer src="js/navigation.js?v=2027.3"></script>
-    <script defer src="js/audio.js?v=2027.3"></script>
-    <script defer src="js/countdown.js?v=2027.3"></script>
-    <script defer src="js/board.js?v=2027.3"></script>
-    <script defer src="js/rules.js?v=2027.3"></script>
-    <script defer src="js/faq.js?v=2027.3"></script>
-    <script defer src="js/effects.js?v=2027.3"></script>
-    <script defer src="js/main.js?v=2027.3"></script>
+    <script defer src="js/config.js?v=2027.7"></script>
+    <script defer src="js/navigation.js?v=2027.7"></script>
+    <script defer src="js/audio.js?v=2027.7"></script>
+    <script defer src="js/countdown.js?v=2027.7"></script>
+    <script defer src="js/board.js?v=2027.7"></script>
+    <script defer src="js/bounty.js?v=2027.7"></script>
+    <script defer src="js/rules.js?v=2027.7"></script>
+    <script defer src="js/faq.js?v=2027.7"></script>
+    <script defer src="js/effects.js?v=2027.7"></script>
+    <script defer src="js/main.js?v=2027.7"></script>
   </body>
 </html>

@@ -1,0 +1,467 @@
+/* ==========================================================================
+   HackXelerate 2027 — THE ROYAL BOUNTY (Prize Pool & Interactive Poster)
+   Rainy Castle Courtyard + Central Antique Gold Parchment Poster + Hover/Tap Split
+   ========================================================================== */
+
+.bounty-section {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+  background: #090807;
+}
+
+/* Background stays below global rain (z-index 5), poster container sits above (z-index 10) */
+.bounty-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bounty-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 68%;
+  filter: saturate(0.82) contrast(1.08) brightness(0.54);
+}
+
+.bounty-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 24%, rgba(235, 168, 74, 0.28), transparent 36%),
+    radial-gradient(circle at 18% 72%, rgba(212, 134, 58, 0.18), transparent 38%),
+    radial-gradient(ellipse 70% 28% at 50% 96%, rgba(198, 161, 91, 0.12), transparent 72%),
+    linear-gradient(180deg, #080b10 0%, rgba(14, 11, 8, 0.44) 22%, rgba(12, 9, 7, 0.56) 78%, #080b10 100%);
+}
+
+.bounty-fog {
+  position: absolute;
+  inset: -8%;
+  background:
+    radial-gradient(ellipse 68% 36% at 30% 82%, rgba(138, 126, 112, 0.14), transparent 68%),
+    radial-gradient(ellipse 58% 34% at 72% 28%, rgba(224, 191, 126, 0.11), transparent 68%);
+  filter: blur(32px);
+}
+
+/* ---------- Top-Left Section Header ---------- */
+.bounty-header {
+  max-width: 720px;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.bounty-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.2vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #efe3c8;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+}
+
+.bounty-red-rule {
+  width: min(124px, 36%);
+  height: 4px;
+  margin-top: 0.7rem;
+  background: linear-gradient(90deg, #b83328 0%, #9e3930 75%, rgba(158, 57, 48, 0.35) 100%);
+  box-shadow: 0 2px 10px rgba(158, 57, 48, 0.55);
+}
+
+.bounty-subline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.65rem;
+}
+
+.bounty-gold-rule {
+  width: 44px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--royal-gold-bright), rgba(198, 161, 91, 0.25));
+}
+
+.bounty-file-tag {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(230, 213, 181, 0.8);
+}
+
+/* ---------- Centered Royal Bounty Parchment Poster ---------- */
+.bounty-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bounty-poster-float {
+  width: min(100%, 490px);
+  filter: drop-shadow(0 28px 54px rgba(0, 0, 0, 0.86)) drop-shadow(0 0 36px rgba(198, 161, 91, 0.16));
+  animation: bountyPosterFloat 7s ease-in-out infinite alternate;
+}
+
+@keyframes bountyPosterFloat {
+  0% { transform: translateY(0) rotate(-0.8deg); }
+  100% { transform: translateY(-6px) rotate(-0.3deg); }
+}
+
+.bounty-poster {
+  position: relative;
+  padding: clamp(1.35rem, 3.2vw, 2rem) clamp(1.2rem, 3vw, 1.95rem);
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255, 248, 224, 0.55), transparent 55%),
+    radial-gradient(circle at 82% 86%, rgba(124, 78, 22, 0.28), transparent 58%),
+    linear-gradient(155deg, #f2dfb1 0%, #e4c785 48%, #c9a155 100%);
+  color: #201407;
+  border: 2px solid #593b14;
+  clip-path: polygon(
+    0% 1.2%, 10% 0.2%, 24% 1%, 38% 0.3%, 54% 1.1%, 70% 0.2%, 85% 0.9%, 96% 0.2%, 100% 1.1%,
+    99.5% 24%, 100% 52%, 99.4% 80%, 100% 98.8%,
+    88% 99.7%, 72% 98.9%, 56% 99.8%, 40% 99%, 24% 99.7%, 10% 98.9%, 0% 99.7%,
+    0.5% 74%, 0% 44%, 0.6% 18%
+  );
+  box-shadow:
+    inset 0 0 42px rgba(96, 58, 14, 0.34),
+    inset 0 1px 0 rgba(255, 248, 224, 0.72);
+  text-align: center;
+}
+
+/* Engraved Inner Double Frame & Diamond Studs */
+.bounty-inner-border {
+  position: relative;
+  padding: clamp(1.2rem, 2.8vw, 1.75rem) clamp(0.95rem, 2.4vw, 1.45rem);
+  border: 2px solid #2b1a09;
+  box-shadow: inset 0 0 0 1px rgba(43, 26, 9, 0.28);
+}
+
+.bounty-corner-stud {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #2b1a09;
+  transform: rotate(45deg);
+}
+
+.bounty-corner-stud--tl { top: 8px; left: 8px; }
+.bounty-corner-stud--tr { top: 8px; right: 8px; }
+.bounty-corner-stud--bl { bottom: 8px; left: 8px; }
+.bounty-corner-stud--br { bottom: 8px; right: 8px; }
+
+.bounty-poster-heading {
+  font-family: var(--font-ornate);
+  font-size: clamp(1.85rem, 4.4vw, 2.65rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  line-height: 1.05;
+  color: #1c1005;
+  text-shadow: 0 1px 0 rgba(255, 244, 212, 0.55);
+}
+
+/* ---------- Interactive Total Prize Pool Trigger (Hover Desktop / Tap Mobile) ---------- */
+.bounty-pool-trigger {
+  position: relative;
+  width: 100%;
+  margin-top: 1.05rem;
+  padding: 1.15rem 0.9rem 1.05rem;
+  border: 1.5px solid #4d3210;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 45%, rgba(255, 246, 214, 0.45), rgba(196, 148, 66, 0.18) 72%);
+  box-shadow:
+    inset 0 0 20px rgba(102, 62, 16, 0.16),
+    0 4px 14px rgba(40, 24, 6, 0.12);
+  color: #1c1005;
+  transition: border-color 280ms var(--ease-royal), box-shadow 280ms var(--ease-royal), background-color 280ms var(--ease-royal);
+}
+
+.bounty-pool-trigger:hover,
+.bounty-pool-trigger:focus-visible,
+.bounty-poster.is-split-visible .bounty-pool-trigger {
+  border-color: #82281e;
+  box-shadow:
+    inset 0 0 26px rgba(198, 161, 91, 0.35),
+    0 0 24px rgba(198, 161, 91, 0.38);
+}
+
+.bounty-pool-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #4f3110;
+}
+
+/* Smooth Morph Stage: Total ₹50,000 <-> 3 Prize Splits */
+.bounty-morph-stage {
+  position: relative;
+  min-height: 92px;
+  display: grid;
+  place-items: center;
+  margin-block: 0.45rem 0.35rem;
+}
+
+.bounty-total-view,
+.bounty-split-view {
+  grid-area: 1 / 1;
+  width: 100%;
+  transition:
+    opacity 340ms var(--ease-royal),
+    transform 340ms var(--ease-royal),
+    filter 340ms var(--ease-royal);
+}
+
+.bounty-total-view {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.bounty-split-view {
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+/* On Hover / Focus / Tap Toggle: Fade Out ₹50,000 -> Reveal 3 Prize Tiers with Gold Glow */
+.bounty-poster.is-split-visible .bounty-total-view {
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.bounty-poster.is-split-visible .bounty-split-view {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.bounty-total-amount {
+  display: inline-block;
+  font-family: var(--font-ornate);
+  font-size: clamp(2.15rem, 5.2vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  color: #160c03;
+  text-shadow: 0 2px 12px rgba(198, 161, 91, 0.45);
+}
+
+.bounty-split-mini {
+  padding: 0.48rem 0.25rem;
+  border: 1px solid rgba(58, 36, 12, 0.55);
+  background: rgba(255, 248, 224, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.bounty-split-mini--first {
+  border-color: #8b281d;
+  background: linear-gradient(180deg, rgba(255, 244, 204, 0.85), rgba(226, 186, 98, 0.45));
+}
+
+.split-mini-rank {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #5e2217;
+}
+
+.split-mini-val {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-ornate);
+  font-size: clamp(0.88rem, 1.8vw, 1.12rem);
+  font-weight: 900;
+  color: #180d04;
+}
+
+.bounty-reward-tag {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #4f3110;
+}
+
+.bounty-interact-hint {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #6b211b;
+}
+
+/* ---------- Divider & Claim Your Glory ---------- */
+.bounty-claim-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.15rem 0 0.85rem;
+}
+
+.bounty-claim-divider span {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #2b1a09, transparent);
+}
+
+.bounty-claim-title {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #1e1105;
+  white-space: nowrap;
+}
+
+/* Three Position Plaques */
+.bounty-positions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+.bounty-place-card {
+  position: relative;
+  padding: 0.72rem 0.5rem;
+  border: 1.5px solid #3a230b;
+  background: rgba(255, 246, 218, 0.34);
+  transition: transform 280ms var(--ease-royal), border-color 280ms var(--ease-royal), box-shadow 280ms var(--ease-royal);
+}
+
+.bounty-poster.is-split-visible .bounty-place-card {
+  border-color: #7c241b;
+  background: rgba(255, 248, 224, 0.62);
+  box-shadow: 0 6px 16px rgba(92, 54, 12, 0.22);
+  transform: translateY(-2px);
+}
+
+.bounty-place-card--first.bounty-poster-lit,
+.bounty-poster.is-split-visible .bounty-place-card--first {
+  border-color: #9e3930;
+  box-shadow: 0 0 18px rgba(198, 161, 91, 0.48);
+}
+
+.place-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #4f3110;
+}
+
+.place-amount-wrap {
+  position: relative;
+  min-height: 28px;
+  display: grid;
+  place-items: center;
+  margin-top: 0.2rem;
+}
+
+.place-masked,
+.place-revealed {
+  grid-area: 1 / 1;
+  transition: opacity 280ms var(--ease-royal), transform 280ms var(--ease-royal);
+}
+
+.place-masked {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #6b4b22;
+  opacity: 0.85;
+}
+
+.place-revealed {
+  font-family: var(--font-ornate);
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #160c03;
+  opacity: 0;
+  transform: translateY(4px) scale(0.92);
+}
+
+.bounty-poster.is-split-visible .place-masked {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.bounty-poster.is-split-visible .place-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ---------- Poster Issuer Footer ---------- */
+.bounty-poster-footer {
+  margin-top: 1.15rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(43, 26, 9, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.bounty-issued-main {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #1f1106;
+}
+
+.bounty-issued-dept {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #4f3110;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (min-width: 480px) {
+  .bounty-positions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .bounty-poster-float {
+    animation: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bounty-poster-float {
+    animation: none !important;
+  }
+
+  .bounty-total-view,
+  .bounty-split-view,
+  .bounty-place-card,
+  .place-masked,
+  .place-revealed {
+    transition: none !important;
+  }
+}

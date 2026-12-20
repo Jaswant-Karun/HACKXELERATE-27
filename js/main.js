@@ -93,6 +93,7 @@
     if (window.HX27_Audio) window.HX27_Audio.init();
     if (window.HX27_Countdown) window.HX27_Countdown.init();
     if (window.HX27_Board) window.HX27_Board.init();
+    if (window.HX27_Bounty) window.HX27_Bounty.init();
     if (window.HX27_Rules) window.HX27_Rules.init();
     if (window.HX27_FAQ) window.HX27_FAQ.init();
     if (window.HX27_Effects) window.HX27_Effects.init();

@@ -129,7 +129,6 @@ ol {
 
 .section {
   position: relative;
-  z-index: var(--z-content);
   padding-block: var(--section-pad-y);
 }
 
@@ -141,6 +140,7 @@ ol {
   transform: translateX(-50%);
   width: min(82%, 960px);
   height: 1px;
+  z-index: 6;
   background: linear-gradient(
     90deg,
     transparent 0%,
