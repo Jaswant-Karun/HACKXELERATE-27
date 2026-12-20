@@ -1,7 +1,7 @@
 /**
  * HackXelerate 2027 — Central Configuration & Content Registry
- * All editable event values, registration URL, rulebook, logos, video, and audio settings live here.
- * Unannounced fields use null and render as "To Be Announced" in the UI.
+ * All official event details, prize breakdown, participant benefits, registration URL,
+ * rulebook, logos, video, and audio settings are managed centrally here.
  */
 window.HX27_CONFIG = {
   registrationUrl:
@@ -10,17 +10,44 @@ window.HX27_CONFIG = {
   unannouncedLabel: "To Be Announced",
 
   eventDetails: {
-    eventName: "HackXelerate 2027",
-    organizer: "Department of Computer Science and Business Systems",
+    eventName: "HACKXELERATE ’27",
+    organizer: "Department of Computer Science and Business Systems (CSBS)",
     institution: "KPR Institute of Engineering and Technology",
+    venue: "KPR Institute of Engineering and Technology, Coimbatore",
+    venueUpper: "KPR INSTITUTE OF ENGINEERING AND TECHNOLOGY, COIMBATORE",
     location: "Coimbatore, Tamil Nadu",
     eventType: "National Level Hackathon",
     participation: "Open to all academic streams and years",
-    // Unannounced details remain null until officially confirmed
-    eventDate: null,
+
+    // Confirmed Dates & Registration Fee
+    startDate: "2027-02-02",
+    endDate: "2027-02-03",
+    datesDisplay: "2nd February 2027 – 3rd February 2027",
+    datesShort: "2–3 FEBRUARY 2027",
+    datesTitleCase: "2–3 February 2027",
+    registrationFee: "₹600 per participant",
+    registrationFeeShort: "₹600",
+    registrationFeeHero: "REGISTRATION FEE: ₹600",
+
+    // Editable Unannounced Fields (null renders as "To Be Announced")
+    teamSize: null,
     registrationDeadline: null,
-    registrationFee: null,
-    prizes: null,
+
+    // Confirmed Prize Pool & Breakdown (₹25,000 + ₹15,000 + ₹10,000 = ₹50,000)
+    totalPrizePool: "₹50,000",
+    prizes: {
+      first: "₹25,000",
+      second: "₹15,000",
+      third: "₹10,000",
+    },
+
+    // Confirmed Registered Participant Benefits
+    benefits: [
+      "Participation Certificate",
+      "Event T-Shirt",
+      "Food",
+      "Refreshments",
+    ],
   },
 
   rulebook: {
@@ -41,8 +68,6 @@ window.HX27_CONFIG = {
     heroVideo: "assets/videos/hero-background.mp4",
     heroFallback: "assets/images/hero-fallback.jpg",
     enableVideos: false,
-    // Populate with real clips when uploaded:
-    // { year: "2026", title: "HackXelerate 2026 Highlights", src: "assets/videos/past-events/past-2026.mp4", poster: "assets/images/hero-fallback.jpg" }
     pastEventVideos: [],
   },
 

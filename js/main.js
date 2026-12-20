@@ -2,6 +2,15 @@
  * HackXelerate 2027 — Application Entrypoint
  */
 (function () {
+  function resolvePath(obj, path) {
+    return path.split(".").reduce((acc, part) => {
+      if (acc !== null && acc !== undefined && Object.prototype.hasOwnProperty.call(acc, part)) {
+        return acc[part];
+      }
+      return undefined;
+    }, obj);
+  }
+
   function syncEventDetails() {
     const config = window.HX27_CONFIG || {};
     const details = config.eventDetails;
@@ -10,9 +19,39 @@
 
     document.querySelectorAll("[data-event-detail]").forEach((el) => {
       const key = el.getAttribute("data-event-detail");
-      if (!key || !Object.prototype.hasOwnProperty.call(details, key)) return;
-      const value = details[key];
-      el.textContent = value === null || value === undefined || value === "" ? fallbackLabel : value;
+      if (!key) return;
+
+      if (key === "teamSizeBanner") {
+        const ts = details.teamSize;
+        el.textContent =
+          ts === null || ts === undefined || ts === ""
+            ? "TEAM SIZE: TO BE ANNOUNCED"
+            : `TEAM SIZE: ${String(ts).toUpperCase()}`;
+        return;
+      }
+
+      if (key === "teamSizeRule") {
+        const ts = details.teamSize;
+        el.textContent =
+          ts === null || ts === undefined || ts === ""
+            ? "TEAM SIZE: TO BE ANNOUNCED."
+            : `Each team must consist of ${ts}.`;
+        return;
+      }
+
+      const value = resolvePath(details, key);
+      if (value === undefined) return;
+      el.textContent = value === null || value === "" ? fallbackLabel : value;
+    });
+  }
+
+  function syncRegistrationLinks() {
+    const url = (window.HX27_CONFIG || {}).registrationUrl;
+    if (!url) return;
+    document.querySelectorAll("[data-registration-link]").forEach((anchor) => {
+      anchor.setAttribute("href", url);
+      anchor.setAttribute("target", "_blank");
+      anchor.setAttribute("rel", "noopener noreferrer");
     });
   }
 
@@ -48,6 +87,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     syncEventDetails();
+    syncRegistrationLinks();
     syncRulebookLinks();
     if (window.HX27_Navigation) window.HX27_Navigation.init();
     if (window.HX27_Audio) window.HX27_Audio.init();
