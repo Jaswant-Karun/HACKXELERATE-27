@@ -98,8 +98,8 @@
       .then(([bodyImg, wingsImg]) => {
         const tw = bodyImg.naturalWidth;
         const th = bodyImg.naturalHeight;
-        const shoulderX = tw * 0.5;
-        const shoulderY = th * 0.56;
+        const shoulderX = tw * 0.52;
+        const shoulderY = th * 0.59;
         const tailSplitX = Math.round(tw * 0.38);
         const tailSlices = 5;
 
@@ -171,10 +171,11 @@
           // Asymmetric natural wingbeat + torso heave + pitch
           const wp = state.wingPhase;
           const flapWave = Math.sin(wp) - 0.14 * Math.sin(wp * 2);
-          const wingScaleY = 0.42 + (flapWave + 1.14) * 0.42; // ~ -0.05..1.25 range kept forward-organic
-          const wingPitch = Math.cos(wp) * 0.085;
-          const bodyLift = -Math.sin(wp) * 7.5 * baseScale;
-          const bodyPitch = Math.cos(wp) * 0.036;
+          // Smooth positive scale keeping shoulder joint rooted anatomically behind the spine (0.38 .. 1.06)
+          const wingScaleY = 0.72 + flapWave * 0.3;
+          const wingPitch = Math.cos(wp) * 0.065;
+          const bodyLift = -Math.sin(wp) * 7 * baseScale;
+          const bodyPitch = Math.cos(wp) * 0.032;
 
           ctx.save();
           ctx.globalAlpha = cfg.opacity * edgeFade * cloudMist;
@@ -188,12 +189,24 @@
           ctx.shadowBlur = 18;
           ctx.shadowOffsetY = 12;
 
-          // 1. Draw articulated trailing tail in 5 wave-lagged slices (left 38%)
+          // 1. Draw articulated wings FIRST, pivoted at shoulder socket so wing root stays tucked cleanly behind body
+          ctx.save();
+          ctx.translate(shoulderX - tw / 2, shoulderY - th / 2);
+          ctx.rotate(wingPitch);
+          ctx.scale(1, Math.max(0.32, wingScaleY));
+          ctx.drawImage(
+            wingsImg,
+            0, 0, tw, th,
+            -shoulderX, -shoulderY, tw, th
+          );
+          ctx.restore();
+
+          // 2. Draw articulated trailing tail in 5 wave-lagged slices ON TOP (left 38%)
           const sliceW = tailSplitX / tailSlices;
           for (let s = 0; s < tailSlices; s += 1) {
             const sx = s * sliceW;
-            const tailDist = 1 - s / tailSlices; // 1.0 at tip, 0.2 near hip
-            const waveY = Math.sin(wp - tailDist * 1.75) * (15 * tailDist);
+            const tailDist = 1 - s / tailSlices;
+            const waveY = Math.sin(wp - tailDist * 1.75) * (14 * tailDist);
             ctx.drawImage(
               bodyImg,
               sx, 0, sliceW + 1.5, th,
@@ -201,24 +214,12 @@
             );
           }
 
-          // 2. Draw armored chest, legs, neck & horned head (right 62%)
+          // 3. Draw armored chest, shoulder spine, legs, neck & head ON TOP (right 62%)
           ctx.drawImage(
             bodyImg,
             tailSplitX, 0, tw - tailSplitX, th,
             tailSplitX - tw / 2, -th / 2, tw - tailSplitX, th
           );
-
-          // 3. Draw articulated crimson-amber wings pivoted cleanly at shoulder socket
-          ctx.save();
-          ctx.translate(shoulderX - tw / 2, shoulderY - th / 2);
-          ctx.rotate(wingPitch);
-          ctx.scale(1, Math.max(-0.48, wingScaleY));
-          ctx.drawImage(
-            wingsImg,
-            0, 0, tw, th,
-            -shoulderX, -shoulderY, tw, th
-          );
-          ctx.restore();
 
           ctx.restore();
         }
