@@ -12,16 +12,16 @@
 
 /* Rainy Medieval City Gatehouse Backdrop (Below Global Rain z-index 4, Behind Content z-index 10) */
 .scene-photo--venue-street {
-  object-position: center 48%;
-  filter: brightness(0.6) contrast(1.06) saturate(0.92);
+  object-position: center 44%;
+  filter: brightness(0.76) contrast(1.06) saturate(0.94);
 }
 
 .scene-scrim--venue-street {
   background:
-    radial-gradient(ellipse 68% 44% at 50% 42%, rgba(16, 22, 32, 0.34), rgba(8, 11, 16, 0.9) 84%),
-    radial-gradient(circle at 22% 76%, rgba(224, 158, 72, 0.14), transparent 38%),
-    radial-gradient(circle at 78% 74%, rgba(224, 158, 72, 0.14), transparent 38%),
-    linear-gradient(180deg, #080b10 0%, rgba(10, 14, 22, 0.42) 22%, rgba(10, 14, 22, 0.56) 78%, #080b10 100%);
+    radial-gradient(ellipse 72% 48% at 50% 42%, rgba(16, 22, 32, 0.2), rgba(8, 11, 16, 0.86) 86%),
+    radial-gradient(circle at 22% 76%, rgba(224, 158, 72, 0.16), transparent 40%),
+    radial-gradient(circle at 78% 74%, rgba(224, 158, 72, 0.16), transparent 40%),
+    linear-gradient(180deg, #080b10 0%, rgba(10, 14, 22, 0.24) 22%, rgba(10, 14, 22, 0.44) 78%, #080b10 100%);
 }
 
 /* ---------- Top-Left Section Header ---------- */
