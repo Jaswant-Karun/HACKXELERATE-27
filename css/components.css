@@ -450,6 +450,7 @@
 }
 
 .hero-backdrop-default {
+  display: none;
   z-index: 0;
 }
 
@@ -459,6 +460,10 @@
 
 .hero-fallback-img.is-unavailable {
   display: none;
+}
+
+.hero-fallback-img.is-unavailable + .hero-backdrop-default {
+  display: block;
 }
 
 .hero-video {
@@ -768,12 +773,21 @@
   transition: transform var(--transition-slow);
 }
 
+.castle-img-default {
+  display: none;
+  z-index: 0;
+}
+
 .castle-img-uploaded {
   z-index: 1;
 }
 
 .castle-img-uploaded.is-unavailable {
   display: none;
+}
+
+.castle-img-uploaded.is-unavailable + .castle-img-default {
+  display: block;
 }
 
 .castle-showcase:hover .castle-img-default,
@@ -1861,12 +1875,21 @@
   object-position: center 42%;
 }
 
+.throne-img-default {
+  display: none;
+  z-index: 0;
+}
+
 .throne-img-uploaded {
   z-index: 1;
 }
 
 .throne-img-uploaded.is-unavailable {
   display: none;
+}
+
+.throne-img-uploaded.is-unavailable + .throne-img-default {
+  display: block;
 }
 
 .throne-fire-glow {

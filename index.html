@@ -33,6 +33,11 @@
     <link rel="icon" type="image/svg+xml" href="assets/images/crest-logo.svg" />
     <link rel="apple-touch-icon" href="assets/images/crest-logo.svg" />
 
+    <!-- Preload Key Visuals for Instant Appearance -->
+    <link rel="preload" as="image" href="assets/images/hero-fallback.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/images/banners/about-castle.jpg" />
+    <link rel="preload" as="image" href="assets/images/banners/iron-throne.jpg" />
+
     <!-- Medieval & Editorial Typography: Cinzel Decorative + Cinzel + Cormorant Garamond + UI -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -226,19 +231,21 @@
         <div class="hero-media-layer" aria-hidden="true">
           <div class="hero-bg-zoom">
             <img
-              src="assets/images/hero-backdrop.svg"
-              alt=""
-              class="hero-backdrop-default"
-            />
-            <img
               id="hero-fallback-img"
               src="assets/images/hero-fallback.jpg"
               alt=""
               class="hero-fallback-img"
               width="1437"
               height="787"
+              loading="eager"
               fetchpriority="high"
-              decoding="async"
+              decoding="sync"
+            />
+            <img
+              src="assets/images/hero-backdrop.svg"
+              alt=""
+              class="hero-backdrop-default"
+              loading="lazy"
             />
             <video
               id="hero-bg-video"
@@ -339,21 +346,21 @@
 
               <div class="castle-media-arch">
                 <img
-                  src="assets/images/realm-citadel.svg"
-                  alt="Medieval Citadel of HackXelerate 2027"
-                  class="castle-img-default"
-                  width="800"
-                  height="960"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <img
                   id="about-castle-img"
                   src="assets/images/banners/about-castle.jpg"
                   alt="HackXelerate 2027 Medieval Castle"
                   class="castle-img-uploaded"
                   width="1342"
                   height="687"
+                  loading="eager"
+                  decoding="sync"
+                />
+                <img
+                  src="assets/images/realm-citadel.svg"
+                  alt="Medieval Citadel of HackXelerate 2027"
+                  class="castle-img-default"
+                  width="800"
+                  height="960"
                   loading="lazy"
                   decoding="async"
                 />
@@ -1181,7 +1188,7 @@
                 class="faq-artwork-img"
                 width="420"
                 height="420"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
             </div>
@@ -1371,21 +1378,21 @@
             <!-- Iron Throne Visual & Dragonfire Atmosphere -->
             <div class="throne-visual-layer" aria-hidden="true">
               <img
-                src="assets/images/iron-throne.svg"
-                alt=""
-                class="throne-img-default"
-                width="900"
-                height="720"
-                loading="lazy"
-                decoding="async"
-              />
-              <img
                 id="throne-bg-img"
                 src="assets/images/banners/iron-throne.jpg"
                 alt=""
                 class="throne-img-uploaded"
                 width="1467"
                 height="822"
+                loading="eager"
+                decoding="sync"
+              />
+              <img
+                src="assets/images/iron-throne.svg"
+                alt=""
+                class="throne-img-default"
+                width="900"
+                height="720"
                 loading="lazy"
                 decoding="async"
               />
