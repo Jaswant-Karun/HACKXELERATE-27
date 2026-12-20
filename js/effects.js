@@ -52,7 +52,7 @@
   }
 
   function initEmberCanvas() {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || window.innerWidth < 768) return;
     const canvas = document.getElementById("ember-canvas");
     if (!canvas) return;
 
@@ -218,6 +218,8 @@
     initFallbackImage("hero-fallback-img");
     initFallbackImage("about-castle-img");
     initFallbackImage("throne-bg-img");
+    initFallbackImage("kpriet-logo-img");
+    initFallbackImage("csbs-logo-img");
 
     const heroVideo = document.getElementById("hero-bg-video");
 

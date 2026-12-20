@@ -2,6 +2,17 @@
  * HackXelerate 2027 — Application Entrypoint
  */
 (function () {
+  function syncEventDetails() {
+    const details = (window.HX27_CONFIG || {}).eventDetails;
+    if (!details) return;
+    document.querySelectorAll("[data-event-detail]").forEach((el) => {
+      const key = el.getAttribute("data-event-detail");
+      if (key && Object.prototype.hasOwnProperty.call(details, key) && details[key]) {
+        el.textContent = details[key];
+      }
+    });
+  }
+
   function syncRulebookLinks() {
     const config = window.HX27_CONFIG || {};
     const rulebook = config.rulebook || {};
@@ -31,24 +42,11 @@
     }
   }
 
-  function syncEventDetails() {
-    const details = (window.HX27_CONFIG || {}).eventDetails;
-    if (!details) return;
-    document.querySelectorAll("[data-event-detail]").forEach((el) => {
-      const key = el.getAttribute("data-event-detail");
-      if (key && Object.prototype.hasOwnProperty.call(details, key) && details[key]) {
-        el.textContent = details[key];
-      }
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
     syncEventDetails();
     syncRulebookLinks();
     if (window.HX27_Navigation) window.HX27_Navigation.init();
     if (window.HX27_Audio) window.HX27_Audio.init();
-    if (window.HX27_Countdown) window.HX27_Countdown.init();
-    if (window.HX27_Agenda) window.HX27_Agenda.init();
     if (window.HX27_Rules) window.HX27_Rules.init();
     if (window.HX27_FAQ) window.HX27_FAQ.init();
     if (window.HX27_Effects) window.HX27_Effects.init();

@@ -16,6 +16,7 @@ html {
   background-color: var(--bg-obsidian);
   color: var(--text-ivory);
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -30,7 +31,7 @@ body {
     linear-gradient(180deg, #080b10 0%, #0b1018 48%, #080b10 100%);
   color: var(--text-ivory);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -160,13 +161,14 @@ ol {
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  font-size: clamp(1.55rem, 4.2vw, 3.25rem);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: 0.06em;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-ivory);
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+  overflow-wrap: break-word;
 }
 
 .section-lead {

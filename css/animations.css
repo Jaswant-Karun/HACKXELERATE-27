@@ -213,6 +213,17 @@
   }
 }
 
+/* Mobile Performance: Pause continuous ambient background animations below 768px */
+@media (max-width: 767px) {
+  .hero-bg-zoom,
+  .realm-fog,
+  .hero-fog-top,
+  .hero-fog-bottom,
+  .throne-fire-glow {
+    animation: none !important;
+  }
+}
+
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
   html {

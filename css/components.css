@@ -9,9 +9,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
+  min-height: 44px;
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   clip-path: var(--bevel-sm);
   border: 1px solid transparent;
@@ -22,7 +23,8 @@
     filter var(--transition-fast),
     background-color var(--transition-fast),
     border-color var(--transition-fast);
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
 }
 
 .btn::before {
@@ -235,7 +237,10 @@
 .audio-toggle {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.5rem 0.85rem;
   clip-path: var(--bevel-sm);
   border: 1px solid var(--border-gold);
@@ -277,9 +282,9 @@
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 42px;
-  height: 42px;
-  padding: 9px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
   clip-path: var(--bevel-sm);
   border: 1px solid var(--border-gold);
   background: rgba(18, 24, 34, 0.86);
@@ -554,9 +559,9 @@
 .hero-title-main {
   display: inline-block;
   font-family: var(--font-ornate);
-  font-size: clamp(2.35rem, 7.6vw, 5.95rem);
+  font-size: clamp(1.65rem, 6.4vw, 5.95rem);
   font-weight: 900;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   background: linear-gradient(
     180deg,
@@ -693,7 +698,8 @@
 
 .castle-media-arch {
   position: relative;
-  min-height: 360px;
+  min-height: 290px;
+  aspect-ratio: 5 / 6;
   overflow: hidden;
   border: 1px solid rgba(198, 161, 91, 0.35);
   border-radius: 160px 160px 4px 4px;
@@ -1832,9 +1838,9 @@
 
 .throne-cta-heading {
   font-family: var(--font-ornate);
-  font-size: clamp(2.15rem, 5.5vw, 4.15rem);
+  font-size: clamp(1.8rem, 5.5vw, 4.15rem);
   font-weight: 900;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   line-height: 1.05;
   background: linear-gradient(180deg, #fff7e5 0%, var(--parchment) 32%, var(--royal-gold-bright) 68%, var(--royal-gold) 100%);
   -webkit-background-clip: text;

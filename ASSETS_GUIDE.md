@@ -15,12 +15,13 @@ All asset directories are pre-structured so you can drop in your media files wit
 
 ## 3. Images & Logos (Organized by Section)
 - `assets/images/hero-fallback.jpg` — Hero fallback background image displayed whenever `hero-background.mp4` is unavailable (auto-activates when uploaded)
-- `assets/images/logos/` — HackXelerate 2027 crest, CSBS & KPRIET institutional logos
+- `assets/images/logos/` — Official college (`kpriet-logo.png`) and department (`csbs-logo.png`) crests auto-activate in the footer when uploaded
 - `assets/images/hero/` — Additional Game of Thrones hero artwork
 - `assets/images/houses/` — Great Houses banners / sigils
 - `assets/images/gallery/` — Previous year photos and video thumbnails
 - `assets/images/banners/` — Section artwork (`about-castle.jpg` for About, `iron-throne.jpg` for the Registration section), Maester, and Finale visuals
 - Current temporary SVG heraldic placeholders live in `assets/images/*.svg` so the layout renders cleanly before upload.
+- **Performance Tip:** Convert heavy `.png`/`.jpg` photos to `.webp` (keeping hero/gallery files under ~300–500 KB) and compress `.mp4` videos (H.264, `1080p` max, muted, ~2–6 MB) with matching poster images.
 
 ## 4. Background Soundtrack
 - `assets/audio/theme.mp3` — Optional ambient medieval/GoT audio loop
