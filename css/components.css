@@ -659,6 +659,50 @@
 }
 
 @media (max-width: 540px) {
+  .nav-shell {
+    gap: 0.5rem;
+  }
+
+  .brand-lockup {
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .brand-crest {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-title {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+
+  .brand-sub {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-right {
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .nav-actions {
+    gap: 0.4rem;
+  }
+
+  .audio-toggle {
+    padding: 0.4rem 0.55rem;
+    min-width: 40px;
+  }
+
+  .mobile-menu-btn {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+  }
+
   .eyebrow-line {
     display: none;
   }
