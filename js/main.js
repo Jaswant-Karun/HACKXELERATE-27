@@ -22,11 +22,11 @@
     if (rulebook.fileExists && rulebook.path) {
       document.querySelectorAll("[data-rulebook-link]").forEach((link) => {
         link.setAttribute("href", rulebook.path);
-        link.setAttribute("download", "");
+        link.setAttribute("download", "HackXelerate-2027-Rulebook.pdf");
       });
       if (downloadBtn) {
         downloadBtn.setAttribute("href", rulebook.path);
-        downloadBtn.setAttribute("download", "");
+        downloadBtn.setAttribute("download", "HackXelerate-2027-Rulebook.pdf");
       }
       if (noteEl) {
         noteEl.textContent = "Official HackXelerate 2027 Rulebook PDF ready for download.";

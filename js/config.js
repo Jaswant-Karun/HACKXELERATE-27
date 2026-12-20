@@ -20,10 +20,16 @@ window.HX27_CONFIG = {
     prizes: "To Be Announced",
   },
 
-  // Rulebook PDF path (set fileExists: true once assets/docs/HackXelerate-2027-Rulebook.pdf is added)
+  // Rulebook PDF path (verified present at assets/docs/HackXelerate-2027-Rulebook.pdf)
   rulebook: {
     path: "assets/docs/HackXelerate-2027-Rulebook.pdf",
-    fileExists: false,
+    fileExists: true,
+  },
+
+  // Institutional logo slots (set paths once kpriet-logo.png / csbs-logo.png are uploaded)
+  logos: {
+    kpriet: null,
+    csbs: null,
   },
 
   // Set audioSrc (e.g. "assets/audio/theme.mp3") once background track is uploaded

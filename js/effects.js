@@ -218,8 +218,6 @@
     initFallbackImage("hero-fallback-img");
     initFallbackImage("about-castle-img");
     initFallbackImage("throne-bg-img");
-    initFallbackImage("kpriet-logo-img");
-    initFallbackImage("csbs-logo-img");
 
     const heroVideo = document.getElementById("hero-bg-video");
 
@@ -248,11 +246,37 @@
     }
   }
 
+  function initLogoSlots() {
+    const logos = (window.HX27_CONFIG || {}).logos;
+    if (!logos) return;
+
+    document.querySelectorAll("img[data-logo-key]").forEach((img) => {
+      const key = img.getAttribute("data-logo-key");
+      const src = key ? logos[key] : null;
+      if (!src) return;
+      img.src = src;
+      img.classList.remove("is-unavailable");
+      img.addEventListener(
+        "error",
+        () => {
+          img.classList.add("is-unavailable");
+        },
+        { once: true }
+      );
+    });
+  }
+
   function initMediaSlots() {
     initHeroMedia();
+    initLogoSlots();
 
     const config = window.HX27_CONFIG || {};
     if (!config.media || !config.media.enableVideos) return;
+
+    const galleryGrid = document.getElementById("chronicle-video-grid");
+    if (galleryGrid && galleryGrid.children.length > 0) {
+      galleryGrid.hidden = false;
+    }
 
     const videos = document.querySelectorAll("video[data-video-src]");
     videos.forEach((video) => {

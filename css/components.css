@@ -742,11 +742,11 @@
 
 .castle-media-arch {
   position: relative;
-  min-height: 290px;
-  aspect-ratio: 5 / 6;
+  min-height: 240px;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid rgba(198, 161, 91, 0.35);
-  border-radius: 160px 160px 4px 4px;
+  border-radius: 48% 48% 6px 6px / 18% 18% 0 0;
   background: var(--bg-nightwatch);
 }
 
@@ -1179,6 +1179,45 @@
 }
 
 /* ---------- 5. The Chronicle (Media Vault) ---------- */
+.chronicle-vault-notice {
+  max-width: 780px;
+  margin-inline: auto;
+  padding: clamp(2.25rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(117, 141, 165, 0.14), transparent 60%),
+    linear-gradient(165deg, rgba(20, 26, 38, 0.92) 0%, rgba(8, 11, 16, 0.98) 100%);
+}
+
+.vault-icon {
+  width: 56px;
+  height: 56px;
+  color: var(--royal-gold-bright);
+}
+
+.vault-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  letter-spacing: 0.06em;
+  color: var(--text-ivory);
+}
+
+.vault-copy {
+  max-width: 540px;
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  color: var(--parchment);
+  margin-bottom: 0.45rem;
+}
+
+.bento-gallery[hidden] {
+  display: none;
+}
+
 .bento-gallery {
   display: grid;
   grid-template-columns: 1fr;
@@ -2213,7 +2252,8 @@
   }
 
   .castle-media-arch {
-    min-height: 440px;
+    min-height: 360px;
+    aspect-ratio: 4 / 3;
   }
 
   .summons-grid,
