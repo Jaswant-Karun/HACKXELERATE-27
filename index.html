@@ -47,11 +47,13 @@
     />
 
     <!-- CSS3 Architecture -->
-    <link rel="stylesheet" href="css/tokens.css?v=2027.4" />
-    <link rel="stylesheet" href="css/base.css?v=2027.4" />
-    <link rel="stylesheet" href="css/components.css?v=2027.4" />
-    <link rel="stylesheet" href="css/board.css?v=2027.4" />
-    <link rel="stylesheet" href="css/animations.css?v=2027.4" />
+    <link rel="stylesheet" href="css/tokens.css?v=2027.5" />
+    <link rel="stylesheet" href="css/base.css?v=2027.5" />
+    <link rel="stylesheet" href="css/components.css?v=2027.5" />
+    <link rel="stylesheet" href="css/board.css?v=2027.5" />
+    <link rel="stylesheet" href="css/opportunity.css?v=2027.5" />
+    <link rel="stylesheet" href="css/animations.css?v=2027.5" />
+    <link rel="stylesheet" href="css/rain.css?v=2027.5" />
 
     <!-- Validated Event Structured Data (verified official fields only) -->
     <script type="application/ld+json">
@@ -112,6 +114,19 @@
     <div class="realm-atmosphere" aria-hidden="true">
       <div class="realm-fog"></div>
       <div class="realm-grain"></div>
+    </div>
+
+    <!-- Global Multi-Layer Falling Rain Across Entire Website -->
+    <div class="global-rain-layer" id="global-rain-layer" aria-hidden="true">
+      <div class="rain-sheet rain-sheet--near"></div>
+      <div class="rain-sheet rain-sheet--mid"></div>
+      <div class="rain-sheet rain-sheet--far"></div>
+      <span class="rain-droplet rain-droplet--1"></span>
+      <span class="rain-droplet rain-droplet--2"></span>
+      <span class="rain-droplet rain-droplet--3"></span>
+      <span class="rain-droplet rain-droplet--4"></span>
+      <span class="rain-droplet rain-droplet--5"></span>
+      <span class="rain-droplet rain-droplet--6"></span>
     </div>
 
     <!-- ==================== HEADER / NAVIGATION ==================== -->
@@ -815,6 +830,151 @@
           <blockquote class="realm-quote reveal">
             <p>Every great invention begins with someone brave enough to question what already exists.</p>
           </blockquote>
+        </div>
+      </section>
+
+      <!-- ==================== 2B. CASE: THE KINGDOM'S OPPORTUNITY ==================== -->
+      <section
+        id="case-opportunity"
+        class="section opportunity-section"
+        aria-labelledby="opportunity-title"
+      >
+        <div class="opportunity-bg-layer" aria-hidden="true">
+          <img
+            src="assets/images/banners/castle-courtyard-rain.jpg"
+            alt=""
+            class="opportunity-bg-img"
+            width="800"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="opportunity-scrim"></div>
+          <div class="opportunity-fog"></div>
+        </div>
+
+        <div class="container">
+          <header class="opportunity-header reveal">
+            <div class="opportunity-heading-row">
+              <svg class="opportunity-lens-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="13" cy="13" r="9" stroke="currentColor" stroke-width="2" fill="rgba(224,191,126,0.14)"/>
+                <path d="M20 20L28 28" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+                <circle cx="13" cy="13" r="1.6" fill="#c9352b"/>
+              </svg>
+              <h2 class="opportunity-title" id="opportunity-title">
+                CASE: THE KINGDOM&rsquo;S OPPORTUNITY
+              </h2>
+            </div>
+            <div class="opportunity-red-rule" aria-hidden="true"></div>
+            <div class="opportunity-subline">
+              <span class="opportunity-gold-rule" aria-hidden="true"></span>
+              <span class="opportunity-file-tag">FILE: HACKXELERATE &rsquo;27</span>
+            </div>
+          </header>
+
+          <div class="opp-exhibits-grid">
+            <!-- EXHIBIT A -->
+            <article class="opp-card opp-card--torn-a reveal reveal-delay-1">
+              <div class="opp-tape" aria-hidden="true"></div>
+              <div class="opp-card-shadow">
+                <div class="opp-paper">
+                  <div class="opp-exhibit-label">
+                    <span class="opp-red-square" aria-hidden="true"></span>
+                    <span>EXHIBIT A</span>
+                  </div>
+                  <h3 class="opp-card-title">TEAM UP &amp; INNOVATE</h3>
+                  <p class="opp-card-body">
+                    Bring together 4&ndash;6 members and collaborate to develop meaningful technology solutions through creativity and teamwork.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- EXHIBIT B -->
+            <article class="opp-card opp-card--torn-b reveal reveal-delay-2">
+              <div class="opp-tape" aria-hidden="true"></div>
+              <div class="opp-card-shadow">
+                <div class="opp-paper">
+                  <div class="opp-exhibit-label">
+                    <span class="opp-red-square" aria-hidden="true"></span>
+                    <span>EXHIBIT B</span>
+                  </div>
+                  <h3 class="opp-card-title">TURN IDEAS INTO REALITY</h3>
+                  <p class="opp-card-body">
+                    Transform your ideas into hardware, software or working prototypes that address real-world challenges.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- EXHIBIT C -->
+            <article class="opp-card opp-card--torn-a reveal reveal-delay-3">
+              <div class="opp-tape" aria-hidden="true"></div>
+              <div class="opp-card-shadow">
+                <div class="opp-paper">
+                  <div class="opp-exhibit-label">
+                    <span class="opp-red-square" aria-hidden="true"></span>
+                    <span>EXHIBIT C</span>
+                  </div>
+                  <h3 class="opp-card-title">COMPETE &amp; CONQUER</h3>
+                  <p class="opp-card-body">
+                    Present your innovation and compete through multiple evaluation rounds, demonstrating your team&rsquo;s technical abilities.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- EXHIBIT D -->
+            <article class="opp-card opp-card--torn-b reveal reveal-delay-1">
+              <div class="opp-tape" aria-hidden="true"></div>
+              <div class="opp-card-shadow">
+                <div class="opp-paper">
+                  <div class="opp-exhibit-label">
+                    <span class="opp-red-square" aria-hidden="true"></span>
+                    <span>EXHIBIT D</span>
+                  </div>
+                  <h3 class="opp-card-title">FACE INDUSTRY EXPERTS</h3>
+                  <p class="opp-card-body">
+                    Showcase your fully developed solution to industry experts during the final round of the competition.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- EXHIBIT E -->
+            <article class="opp-card opp-card--torn-a reveal reveal-delay-2">
+              <div class="opp-tape" aria-hidden="true"></div>
+              <div class="opp-card-shadow">
+                <div class="opp-paper">
+                  <div class="opp-exhibit-label">
+                    <span class="opp-red-square" aria-hidden="true"></span>
+                    <span>EXHIBIT E</span>
+                  </div>
+                  <h3 class="opp-card-title">SHOWCASE YOUR SKILLS</h3>
+                  <p class="opp-card-body">
+                    Demonstrate your technical knowledge, creativity, collaboration and problem-solving abilities through your project.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- EXHIBIT F -->
+            <article class="opp-card opp-card--torn-b reveal reveal-delay-3">
+              <div class="opp-tape" aria-hidden="true"></div>
+              <div class="opp-card-shadow">
+                <div class="opp-paper">
+                  <div class="opp-exhibit-label">
+                    <span class="opp-red-square" aria-hidden="true"></span>
+                    <span>EXHIBIT F</span>
+                  </div>
+                  <h3 class="opp-card-title">EXPLORE NEW TECHNOLOGIES</h3>
+                  <p class="opp-card-body">
+                    Experiment with open-source libraries, frameworks and licensed software to develop innovative solutions.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
