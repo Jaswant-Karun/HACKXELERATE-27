@@ -41,22 +41,26 @@ HACKXELERATE'27/
 │   └── main.js                 # App initialization & dynamic event-detail/rulebook link syncing
 └── assets/
     ├── audio/                  # Optional ambient theme soundtrack (theme.mp3)
-    ├── docs/                   # Official HackXelerate 2027 Rulebook PDF
+    ├── docs/
+    │   └── HackXelerate-2027-Rulebook.pdf  # Official 2027 Rulebook PDF (integrated)
     ├── images/
-    │   ├── banners/            # Section artwork slots (about-castle.jpg, iron-throne.jpg)
-    │   ├── gallery/            # Past edition photos
-    │   ├── hero/               # Additional hero artwork
-    │   ├── houses/             # House/kingdom sigil assets
-    │   ├── logos/              # College (kpriet-logo.png) & CSBS (csbs-logo.png) crests
-    │   ├── hero-backdrop.svg   # Default hero artwork before video/image upload
-    │   ├── realm-citadel.svg   # Default About citadel artwork
-    │   ├── iron-throne.svg     # Default Iron Throne CTA artwork
+    │   ├── banners/            # Integrated section visuals (about-castle.jpg, iron-throne.jpg)
+    │   ├── gallery/            # Future previous-year event photos
+    │   ├── hero/               # Additional hero artwork slot
+    │   ├── houses/             # House/kingdom sigil assets slot
+    │   ├── logos/              # Optional official college (kpriet-logo.png) & CSBS (csbs-logo.png) crests
+    │   ├── hero-fallback.jpg   # Integrated Hero full-screen fallback image
+    │   ├── kingdom-map.webp    # Westeros map backdrop for The Path to the Iron Throne
+    │   ├── about-castle.webp   # Optional Winterfell castle WebP asset
+    │   ├── iron-throne.webp    # Optional Throne Room WebP asset
+    │   ├── hero-backdrop.svg   # Default SVG fallback layer
+    │   ├── realm-citadel.svg   # Default SVG castle fallback
+    │   ├── iron-throne.svg     # Default SVG Iron Throne fallback
     │   ├── crest-logo.svg      # HackXelerate '27 crest & favicon
-    │   ├── maester-crest.svg   # Maesters FAQ emblem
-    │   └── chronicle-*.svg     # Past editions gallery placeholders
+    │   └── maester-crest.svg   # Maesters FAQ emblem
     └── videos/
-        ├── hero-background.mp4 # Hero full-screen background video slot
-        └── past-events/        # 2024–2026 highlight clips (past-2024.mp4 .. past-2026.mp4)
+        ├── hero-background.mp4 # Pending Hero video (auto-activates over hero-fallback.jpg when uploaded)
+        └── past-events/        # Pending 2026 highlight clips (enable via js/config.js)
 ```
 
 ---

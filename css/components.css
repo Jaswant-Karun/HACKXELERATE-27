@@ -438,7 +438,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 35%;
 }
 
 .hero-backdrop-default {
@@ -1253,7 +1253,6 @@
   opacity: 1;
 }
 
-.bento-card:hover .bento-img,
 .bento-card:hover .bento-video {
   transform: scale(1.04);
 }
@@ -1266,64 +1265,24 @@
   background: linear-gradient(180deg, transparent 0%, rgba(8, 11, 16, 0.95) 70%);
 }
 
-.bento-year {
-  display: inline-block;
-  font-family: var(--font-ornate);
-  font-size: 2rem;
-  font-weight: 900;
-  line-height: 1;
-  color: var(--royal-gold-bright);
-}
-
-.bento-tag {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--royal-gold-bright);
-  margin-bottom: 0.3rem;
-}
-
-.bento-desc {
-  margin-top: 0.25rem;
-  font-family: var(--font-editorial);
-  font-size: 1.05rem;
-  color: var(--text-ivory);
-}
-
-.bento-teaser {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background:
-    radial-gradient(circle at center, rgba(158, 57, 48, 0.32), transparent 70%),
-    linear-gradient(135deg, #1b1012 0%, #0d121a 100%);
-  border-color: var(--border-dragon);
-}
-
-.teaser-inner {
-  padding: 1.65rem;
-}
-
-.teaser-title {
-  font-family: var(--font-display);
-  font-size: 1.55rem;
-  color: var(--text-ivory);
-  margin-block: 0.35rem;
-}
-
-.teaser-sub {
-  font-size: 0.9rem;
-  color: var(--royal-gold-bright);
-}
-
 /* ---------- 6. The Competition Journey — The Path to the Iron Throne ---------- */
 .journey-section {
+  position: relative;
+  overflow: hidden;
   background:
     radial-gradient(ellipse 70% 45% at 50% 15%, rgba(117, 141, 165, 0.11), transparent 70%),
     radial-gradient(ellipse 70% 45% at 50% 88%, rgba(158, 57, 48, 0.16), transparent 70%);
+}
+
+.journey-map-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url("../assets/images/kingdom-map.webp") center / cover no-repeat;
+  opacity: 0.1;
+  -webkit-mask-image: radial-gradient(ellipse 86% 78% at 50% 50%, #000 32%, transparent 86%);
+  mask-image: radial-gradient(ellipse 86% 78% at 50% 50%, #000 32%, transparent 86%);
+  pointer-events: none;
 }
 
 .westeros-journey-map {
@@ -1530,6 +1489,11 @@
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
+.decree-item:hover {
+  border-color: rgba(224, 191, 126, 0.52);
+  box-shadow: 0 0 18px rgba(198, 161, 91, 0.12);
+}
+
 .decree-item.is-open {
   border-color: var(--royal-gold-bright);
   box-shadow: var(--shadow-abyss), 0 0 26px rgba(198, 161, 91, 0.18);
@@ -1731,6 +1695,11 @@
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
+.faq-item:hover {
+  border-color: rgba(224, 191, 126, 0.52);
+  box-shadow: 0 0 18px rgba(198, 161, 91, 0.12);
+}
+
 .faq-item.is-open {
   border-color: var(--royal-gold-bright);
   box-shadow: var(--shadow-abyss), var(--shadow-gold);
@@ -1879,7 +1848,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 42%;
 }
 
 .throne-img-uploaded {
@@ -2271,16 +2240,6 @@
 
   .bento-gallery {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .bento-wide {
-    grid-column: span 2;
-    min-height: 340px;
-  }
-
-  .bento-tall {
-    grid-row: span 2;
-    min-height: 440px;
   }
 
   .faq-layout {
