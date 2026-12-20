@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="brass-handle" x1="20" y1="20" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e4c37d"/>
+      <stop offset="55%" stop-color="#c69847"/>
+      <stop offset="100%" stop-color="#875d22"/>
+    </linearGradient>
+    <radialGradient id="amber-lens" cx="42%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#e5c88a" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#7c6334" stop-opacity="0.22"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Brass/Gold Handle -->
+  <path d="M20.4 20.4L28.8 28.8" stroke="#181410" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M20.4 20.4L28.8 28.8" stroke="url(#brass-handle)" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- Translucent Warm Lens -->
+  <circle cx="13" cy="13" r="9.4" fill="url(#amber-lens)"/>
+
+  <!-- Dark Obsidian Frame & Inner Gold Ring -->
+  <circle cx="13" cy="13" r="10.2" stroke="#1c1915" stroke-width="2.6"/>
+  <circle cx="13" cy="13" r="8.8" stroke="#c6a15b" stroke-width="1"/>
+
+  <!-- Lens Highlight Arc -->
+  <path d="M8.1 10.6A5.8 5.8 0 0 1 13.6 7.3" stroke="#f7eedc" stroke-width="1.6" stroke-linecap="round" opacity="0.88"/>
+
+  <!-- Precision Crimson Target Dot (Hotspot 13, 13) -->
+  <circle cx="13" cy="13" r="1.65" fill="#c9352b"/>
+</svg>

@@ -32,6 +32,7 @@ body {
   color: var(--text-ivory);
   line-height: 1.65;
   overflow-x: clip;
+  cursor: var(--cursor-default);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -76,14 +77,16 @@ svg {
 a {
   color: inherit;
   text-decoration: none;
+  cursor: var(--cursor-pointer);
 }
 
-button {
+button,
+[role="button"] {
   font: inherit;
   color: inherit;
   background: none;
   border: none;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 ul,

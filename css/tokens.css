@@ -70,10 +70,21 @@
   --transition-base: 380ms var(--ease-royal);
   --transition-slow: 720ms var(--ease-royal);
 
+  /* Custom Magnifier Pointer Tokens */
+  --cursor-default: auto;
+  --cursor-pointer: pointer;
+
   /* Layering */
   --z-atmosphere: 1;
   --z-content: 10;
   --z-header: 50;
   --z-drawer: 80;
   --z-modal: 100;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --cursor-default: url("../assets/images/cursor-magnifier.svg") 13 13, auto;
+    --cursor-pointer: url("../assets/images/cursor-magnifier-pointer.svg") 13 13, pointer;
+  }
 }

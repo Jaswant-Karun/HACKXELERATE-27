@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="brass-handle-active" x1="20" y1="20" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f2d594"/>
+      <stop offset="55%" stop-color="#d2a452"/>
+      <stop offset="100%" stop-color="#966828"/>
+    </linearGradient>
+    <radialGradient id="amber-lens-active" cx="42%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#f0d394" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#9e3930" stop-opacity="0.22"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Brass/Gold Handle -->
+  <path d="M20.4 20.4L28.8 28.8" stroke="#181410" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M20.4 20.4L28.8 28.8" stroke="url(#brass-handle-active)" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- Illuminated Translucent Lens -->
+  <circle cx="13" cy="13" r="9.4" fill="url(#amber-lens-active)"/>
+
+  <!-- Dark Obsidian Frame & Bright Royal Gold Ring -->
+  <circle cx="13" cy="13" r="10.2" stroke="#1c1915" stroke-width="2.6"/>
+  <circle cx="13" cy="13" r="8.8" stroke="#e0bf7e" stroke-width="1.2"/>
+
+  <!-- Lens Highlight Arc -->
+  <path d="M8.1 10.6A5.8 5.8 0 0 1 13.6 7.3" stroke="#fff8ea" stroke-width="1.7" stroke-linecap="round" opacity="0.94"/>
+
+  <!-- Illuminated Crimson Target Dot (Hotspot 13, 13) -->
+  <circle cx="13" cy="13" r="2" fill="#e0463a" stroke="#fff1dc" stroke-width="0.6"/>
+</svg>

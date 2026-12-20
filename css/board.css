@@ -384,7 +384,7 @@
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.72);
   border: 1px solid rgba(90, 62, 32, 0.35);
   transition: transform 280ms var(--ease-royal), box-shadow 280ms var(--ease-royal);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   text-align: left;
   width: 100%;
 }
@@ -452,7 +452,7 @@
   color: var(--text-ivory);
   text-align: center;
   width: 100%;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: transform 280ms var(--ease-royal), border-color 280ms var(--ease-royal);
 }
 
@@ -551,6 +551,7 @@
     100% 98%, 85% 100%, 66% 98%, 48% 100%, 25% 98%, 8% 100%, 0 98%
   );
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.68);
+  cursor: var(--cursor-pointer);
   transition: transform 280ms var(--ease-royal), box-shadow 280ms var(--ease-royal);
 }
 
