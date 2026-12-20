@@ -1,28 +1,56 @@
-# HackXelerate 2027 — Organized Asset Upload Locations
+# HackXelerate 2027 — Asset & Media Integration Guide
 
-All asset directories are pre-structured so you can drop in your media files without breaking layouts or hunting for paths:
+All asset directories are pre-structured inside `assets/` so you can drop in media files cleanly without broken references.
 
-## 1. Official Rulebook PDF
-- `assets/docs/HackXelerate-2027-Rulebook.pdf`
-- Once uploaded, set `rulebook.fileExists: true` in `js/config.js` (and we will update the countdown target date, tracks, prize pool, 2-day agenda, rules, FAQs, and coordinators from your PDF).
+## 1. Integrated Assets (Already Present)
+- `assets/images/hero-fallback.jpg` — Hero full-screen background image (`1437x787`)
+- `assets/images/banners/about-castle.jpg` — About section castle visual (`1342x687`)
+- `assets/images/banners/iron-throne.jpg` — Registration section Iron Throne backdrop (`1467x822`)
+- `assets/images/kingdom-map.webp` — Westeros parchment map backdrop in `#event-journey`
+- `assets/docs/HackXelerate-2027-Rulebook.pdf` — Official 2027 Rulebook PDF (`rulebook.fileExists: true` in `js/config.js`)
+- `assets/images/*.svg` — Built-in heraldic crest, favicon, and fallback SVG visuals
 
-## 2. Videos
-- `assets/videos/hero-background.mp4` — Main Game of Thrones full-screen hero background video (auto-activates when uploaded)
-- `assets/videos/past-events/past-2026.mp4` — HackXelerate 2026 highlight clip
-- `assets/videos/past-events/past-2025.mp4` — HackXelerate 2025 highlight clip
-- `assets/videos/past-events/past-2024.mp4` — HackXelerate 2024 highlight clip
-- Once past-event videos are uploaded, set `media.enableVideos: true` in `js/config.js`.
+## 2. How to Add the Hero Video
+1. Place your muted MP4 loop at `assets/videos/hero-background.mp4` (recommended: H.264, `1080p` max, `<= 8 MB`).
+2. In `js/config.js`, set:
+   ```js
+   media: {
+     heroVideoEnabled: true,
+     ...
+   }
+   ```
+   When `prefers-reduced-motion: reduce` is enabled on a visitor's device, the site automatically keeps `hero-fallback.jpg` static without autoplaying video.
 
-## 3. Images & Logos (Organized by Section)
-- `assets/images/hero-fallback.jpg` — Hero fallback background image displayed whenever `hero-background.mp4` is unavailable (auto-activates when uploaded)
-- `assets/images/logos/` — Official college (`kpriet-logo.png`) and department (`csbs-logo.png`) crests auto-activate in the footer when uploaded
-- `assets/images/hero/` — Additional Game of Thrones hero artwork
-- `assets/images/houses/` — Great Houses banners / sigils
-- `assets/images/gallery/` — Previous year photos and video thumbnails
-- `assets/images/banners/` — Section artwork (`about-castle.jpg` for About, `iron-throne.jpg` for the Registration section), Maester, and Finale visuals
-- Current temporary SVG heraldic placeholders live in `assets/images/*.svg` so the layout renders cleanly before upload.
-- **Performance Tip:** Convert heavy `.png`/`.jpg` photos to `.webp` (keeping hero/gallery files under ~300–500 KB) and compress `.mp4` videos (H.264, `1080p` max, muted, ~2–6 MB) with matching poster images.
+## 3. How to Add Past-Event Videos (Chronicle Vault)
+1. Place real MP4 highlight clips inside `assets/videos/past-events/` (for example `past-2026.mp4`).
+2. In `js/config.js`, set `enableVideos: true` and list each clip in `pastEventVideos`:
+   ```js
+   enableVideos: true,
+   pastEventVideos: [
+     {
+       year: "2026",
+       title: "HackXelerate 2026 Highlights",
+       src: "assets/videos/past-events/past-2026.mp4",
+       poster: "assets/images/hero-fallback.jpg"
+     }
+   ]
+   ```
 
-## 4. Background Soundtrack
-- `assets/audio/theme.mp3` — Optional ambient medieval/GoT audio loop
-- Once uploaded, set `audioSrc: "assets/audio/theme.mp3"` in `js/config.js`.
+## 4. How to Add Official Logos
+1. Save official transparent PNG/SVG/WebP crests at:
+   - `assets/images/logos/kpriet-logo.png`
+   - `assets/images/logos/csbs-logo.png`
+2. In `js/config.js`, set:
+   ```js
+   logos: {
+     kpriet: "assets/images/logos/kpriet-logo.png",
+     csbs: "assets/images/logos/csbs-logo.png"
+   }
+   ```
+
+## 5. How to Add Optional Ambient Audio
+1. Place an authorized MP3 track at `assets/audio/theme.mp3`.
+2. In `js/config.js`, set `audioSrc: "assets/audio/theme.mp3"`. The header Sound toggle appears automatically and starts playback only after user interaction.
+
+## 6. How to Replace the Rulebook PDF
+- Replace `assets/docs/HackXelerate-2027-Rulebook.pdf` with the updated PDF (keeping the same filename) or update `rulebook.path` and `rulebook.filename` in `js/config.js`.

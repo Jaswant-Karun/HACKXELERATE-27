@@ -91,6 +91,10 @@ ol {
   list-style: none;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 :focus-visible {
   outline: 2px solid var(--royal-gold-bright);
   outline-offset: 3px;

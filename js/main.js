@@ -3,13 +3,16 @@
  */
 (function () {
   function syncEventDetails() {
-    const details = (window.HX27_CONFIG || {}).eventDetails;
+    const config = window.HX27_CONFIG || {};
+    const details = config.eventDetails;
+    const fallbackLabel = config.unannouncedLabel || "To Be Announced";
     if (!details) return;
+
     document.querySelectorAll("[data-event-detail]").forEach((el) => {
       const key = el.getAttribute("data-event-detail");
-      if (key && Object.prototype.hasOwnProperty.call(details, key) && details[key]) {
-        el.textContent = details[key];
-      }
+      if (!key || !Object.prototype.hasOwnProperty.call(details, key)) return;
+      const value = details[key];
+      el.textContent = value === null || value === undefined || value === "" ? fallbackLabel : value;
     });
   }
 
@@ -18,15 +21,16 @@
     const rulebook = config.rulebook || {};
     const noteEl = document.getElementById("rulebook-status-note");
     const downloadBtn = document.getElementById("download-rulebook-btn");
+    const filename = rulebook.filename || "HackXelerate-2027-Rulebook.pdf";
 
     if (rulebook.fileExists && rulebook.path) {
       document.querySelectorAll("[data-rulebook-link]").forEach((link) => {
         link.setAttribute("href", rulebook.path);
-        link.setAttribute("download", "HackXelerate-2027-Rulebook.pdf");
+        link.setAttribute("download", filename);
       });
       if (downloadBtn) {
         downloadBtn.setAttribute("href", rulebook.path);
-        downloadBtn.setAttribute("download", "HackXelerate-2027-Rulebook.pdf");
+        downloadBtn.setAttribute("download", filename);
       }
       if (noteEl) {
         noteEl.textContent = "Official HackXelerate 2027 Rulebook PDF ready for download.";

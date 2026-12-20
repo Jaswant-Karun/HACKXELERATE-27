@@ -220,28 +220,43 @@
     initFallbackImage("throne-bg-img");
 
     const heroVideo = document.getElementById("hero-bg-video");
+    const mediaConfig = (window.HX27_CONFIG || {}).media || {};
 
-    if (heroVideo) {
-      const activateVideo = () => {
-        heroVideo.classList.add("has-media");
-        heroVideo.play().catch(() => {});
-      };
+    if (!heroVideo || !mediaConfig.heroVideoEnabled || !mediaConfig.heroVideo || prefersReducedMotion()) {
+      return;
+    }
 
-      if (heroVideo.readyState >= 2) {
-        activateVideo();
-      } else {
-        heroVideo.addEventListener("loadeddata", activateVideo, { once: true });
-      }
+    heroVideo.src = mediaConfig.heroVideo;
 
-      const source = heroVideo.querySelector("source");
-      if (source) {
-        source.addEventListener(
-          "error",
-          () => {
+    const activateVideo = () => {
+      if (prefersReducedMotion()) return;
+      heroVideo.classList.add("has-media");
+      heroVideo.play().catch(() => {});
+    };
+
+    if (heroVideo.readyState >= 2) {
+      activateVideo();
+    } else {
+      heroVideo.addEventListener("loadeddata", activateVideo, { once: true });
+    }
+
+    heroVideo.addEventListener(
+      "error",
+      () => {
+        heroVideo.classList.remove("has-media");
+      },
+      { once: true }
+    );
+
+    if (window.matchMedia) {
+      const rmQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (typeof rmQuery.addEventListener === "function") {
+        rmQuery.addEventListener("change", (ev) => {
+          if (ev.matches) {
+            heroVideo.pause();
             heroVideo.classList.remove("has-media");
-          },
-          { once: true }
-        );
+          }
+        });
       }
     }
   }
@@ -266,32 +281,76 @@
     });
   }
 
-  function initMediaSlots() {
-    initHeroMedia();
-    initLogoSlots();
-
+  function initPastEventsGallery() {
     const config = window.HX27_CONFIG || {};
-    if (!config.media || !config.media.enableVideos) return;
-
+    const media = config.media || {};
     const galleryGrid = document.getElementById("chronicle-video-grid");
-    if (galleryGrid && galleryGrid.children.length > 0) {
-      galleryGrid.hidden = false;
+    const vaultNotice = document.querySelector(".chronicle-vault-notice");
+
+    if (!galleryGrid || !media.enableVideos || !Array.isArray(media.pastEventVideos) || media.pastEventVideos.length === 0) {
+      return;
     }
 
-    const videos = document.querySelectorAll("video[data-video-src]");
-    videos.forEach((video) => {
-      const src = video.getAttribute("data-video-src");
-      if (!src) return;
-      video.src = src;
+    galleryGrid.innerHTML = "";
+    media.pastEventVideos.forEach((clip) => {
+      if (!clip || !clip.src) return;
+
+      const figure = document.createElement("figure");
+      figure.className = "bento-card";
+      figure.setAttribute("data-lightbox", "");
+      figure.setAttribute("data-media-type", "video");
+      figure.setAttribute("data-media-src", clip.src);
+      figure.setAttribute("data-caption", clip.title || "HackXelerate Event Highlight");
+      figure.tabIndex = 0;
+      figure.setAttribute("role", "button");
+      figure.setAttribute("aria-label", `Play ${clip.title || "event highlight video"}`);
+
+      const video = document.createElement("video");
+      video.className = "bento-video";
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      if (clip.poster) video.poster = clip.poster;
+      video.src = clip.src;
+
       video.addEventListener(
         "loadeddata",
         () => {
           video.classList.add("has-media");
-          video.play().catch(() => {});
+          if (!prefersReducedMotion()) {
+            video.play().catch(() => {});
+          }
         },
         { once: true }
       );
+
+      const caption = document.createElement("figcaption");
+      caption.className = "bento-overlay";
+      const year = document.createElement("span");
+      year.className = "realm-badge";
+      year.textContent = clip.year || "Archive";
+      const title = document.createElement("p");
+      title.textContent = clip.title || "Event Highlight";
+      caption.appendChild(year);
+      caption.appendChild(title);
+
+      figure.appendChild(video);
+      figure.appendChild(caption);
+      galleryGrid.appendChild(figure);
     });
+
+    if (galleryGrid.children.length > 0) {
+      galleryGrid.hidden = false;
+      if (vaultNotice) vaultNotice.hidden = true;
+      initLightbox();
+    }
+  }
+
+  function initMediaSlots() {
+    initHeroMedia();
+    initLogoSlots();
+    initPastEventsGallery();
   }
 
   window.HX27_Effects = {

@@ -1,12 +1,14 @@
 /**
  * HackXelerate 2027 — Central Configuration & Content Registry
- * Update editable fields below once the official 2027 Rulebook PDF & media assets arrive.
+ * All editable event values, registration URL, rulebook, logos, video, and audio settings live here.
+ * Unannounced fields use null and render as "To Be Announced" in the UI.
  */
 window.HX27_CONFIG = {
   registrationUrl:
     "https://dossier.events/event/01a225f5-079e-7592-a199-fd4dee6158ae?src=copy",
 
-  // Editable Royal Summons placeholders — replace "To Be Announced" once Rulebook PDF confirms dates/fees/prizes
+  unannouncedLabel: "To Be Announced",
+
   eventDetails: {
     eventName: "HackXelerate 2027",
     organizer: "Department of Computer Science and Business Systems",
@@ -14,37 +16,36 @@ window.HX27_CONFIG = {
     location: "Coimbatore, Tamil Nadu",
     eventType: "National Level Hackathon",
     participation: "Open to all academic streams and years",
-    eventDate: "To Be Announced",
-    registrationDeadline: "To Be Announced",
-    registrationFee: "To Be Announced",
-    prizes: "To Be Announced",
+    // Unannounced details remain null until officially confirmed
+    eventDate: null,
+    registrationDeadline: null,
+    registrationFee: null,
+    prizes: null,
   },
 
-  // Rulebook PDF path (verified present at assets/docs/HackXelerate-2027-Rulebook.pdf)
   rulebook: {
     path: "assets/docs/HackXelerate-2027-Rulebook.pdf",
+    filename: "HackXelerate-2027-Rulebook.pdf",
     fileExists: true,
   },
 
-  // Institutional logo slots (set paths once kpriet-logo.png / csbs-logo.png are uploaded)
+  // Set paths (e.g. "assets/images/logos/kpriet-logo.png") once genuine logos are supplied
   logos: {
     kpriet: null,
     csbs: null,
   },
 
-  // Set audioSrc (e.g. "assets/audio/theme.mp3") once background track is uploaded
-  audioSrc: null,
-
-  // Hero background references are wired directly in index.html:
-  //   assets/videos/hero-background.mp4  (video)
-  //   assets/images/hero-fallback.jpg    (fallback image)
-  // Past-event gallery clips activate once enableVideos is set to true:
+  // Hero video & past-event gallery settings
   media: {
-    enableVideos: false,
+    heroVideoEnabled: false,
     heroVideo: "assets/videos/hero-background.mp4",
     heroFallback: "assets/images/hero-fallback.jpg",
-    past2026Video: "assets/videos/past-events/past-2026.mp4",
-    past2025Video: "assets/videos/past-events/past-2025.mp4",
-    past2024Video: "assets/videos/past-events/past-2024.mp4",
+    enableVideos: false,
+    // Populate with real clips when uploaded:
+    // { year: "2026", title: "HackXelerate 2026 Highlights", src: "assets/videos/past-events/past-2026.mp4", poster: "assets/images/hero-fallback.jpg" }
+    pastEventVideos: [],
   },
+
+  // Set to "assets/audio/theme.mp3" once an authorized audio track is uploaded
+  audioSrc: null,
 };

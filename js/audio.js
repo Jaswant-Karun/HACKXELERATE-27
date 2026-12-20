@@ -1,5 +1,7 @@
 /**
  * HackXelerate 2027 — Ambient Soundtrack Controller
+ * Gracefully hides the audio control when no audioSrc is configured,
+ * and starts playback only after an explicit user interaction.
  */
 (function () {
   const STORAGE_KEY = "hx27_music_preference";
@@ -11,62 +13,62 @@
 
     if (!toggleBtn || !audioEl) return;
 
-    const labelEl = toggleBtn.querySelector(".audio-label");
-    let isPlaying = false;
-
-    if (config.audioSrc) {
-      audioEl.src = config.audioSrc;
+    if (!config.audioSrc) {
+      toggleBtn.hidden = true;
+      toggleBtn.disabled = true;
+      toggleBtn.setAttribute("aria-hidden", "true");
+      return;
     }
 
-    function updateUI(playing) {
+    toggleBtn.hidden = false;
+    toggleBtn.disabled = false;
+    toggleBtn.removeAttribute("aria-hidden");
+    audioEl.src = config.audioSrc;
+
+    const labelEl = toggleBtn.querySelector(".audio-label");
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let isPlaying = false;
+
+    function updateUI(playing, armedOnly) {
       toggleBtn.classList.toggle("is-playing", playing);
       toggleBtn.setAttribute("aria-pressed", String(playing));
       if (labelEl) {
-        labelEl.textContent = playing ? "Playing" : "Sound";
+        if (playing) {
+          labelEl.textContent = "Playing";
+        } else if (armedOnly) {
+          labelEl.textContent = "Play Sound";
+        } else {
+          labelEl.textContent = "Sound";
+        }
       }
     }
 
-    // Restore preference only if audio asset is configured
+    // Never autoplay on page load; reflect saved preference as ready until user interaction
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "on" && config.audioSrc) {
-      audioEl
-        .play()
-        .then(() => {
-          isPlaying = true;
-          updateUI(true);
-        })
-        .catch(() => {
-          updateUI(false);
-        });
+    if (saved === "on" && !prefersReduced) {
+      updateUI(false, true);
+    } else {
+      updateUI(false, false);
     }
 
     toggleBtn.addEventListener("click", () => {
-      if (!config.audioSrc) {
-        // Visually toggle indicator state cleanly until Phase 5 audio file is attached
-        isPlaying = !isPlaying;
-        updateUI(isPlaying);
-        toggleBtn.title = isPlaying
-          ? "Ambient sound slot armed (upload assets/audio/theme.mp3 in Phase 5)"
-          : "Toggle Ambient Sound";
-        return;
-      }
-
       if (isPlaying) {
         audioEl.pause();
         isPlaying = false;
         localStorage.setItem(STORAGE_KEY, "off");
-        updateUI(false);
+        updateUI(false, false);
       } else {
         audioEl
           .play()
           .then(() => {
             isPlaying = true;
             localStorage.setItem(STORAGE_KEY, "on");
-            updateUI(true);
+            updateUI(true, false);
           })
           .catch(() => {
             isPlaying = false;
-            updateUI(false);
+            updateUI(false, false);
           });
       }
     });

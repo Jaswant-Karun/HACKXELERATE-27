@@ -36,7 +36,8 @@
   transition: transform 0.6s var(--ease-royal);
 }
 
-.btn:hover::before {
+.btn:hover::before,
+.btn:focus-visible::before {
   transform: translateX(120%);
 }
 
@@ -69,7 +70,8 @@
   box-shadow: var(--shadow-dragon), inset 0 1px 0 rgba(230, 213, 181, 0.22);
 }
 
-.btn-dragonfire:hover {
+.btn-dragonfire:hover,
+.btn-dragonfire:focus-visible {
   transform: translateY(-2px);
   filter: brightness(1.08);
   box-shadow: 0 14px 36px rgba(158, 57, 48, 0.55);
@@ -82,7 +84,8 @@
   box-shadow: inset 0 0 18px rgba(198, 161, 91, 0.08);
 }
 
-.btn-outline-gold:hover {
+.btn-outline-gold:hover,
+.btn-outline-gold:focus-visible {
   background: rgba(198, 161, 91, 0.16);
   transform: translateY(-2px);
   box-shadow: var(--shadow-gold);
@@ -94,7 +97,8 @@
   border-color: var(--border-winter);
 }
 
-.btn-ghost:hover {
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
   border-color: var(--royal-gold);
   color: var(--royal-gold-bright);
   background: rgba(198, 161, 91, 0.12);
@@ -213,12 +217,14 @@
 }
 
 .nav-link:hover,
+.nav-link:focus-visible,
 .nav-link.is-active {
   color: var(--royal-gold-bright);
   opacity: 1;
 }
 
 .nav-link:hover::after,
+.nav-link:focus-visible::after,
 .nav-link.is-active::after {
   transform: scaleX(1);
 }
@@ -254,6 +260,7 @@
 }
 
 .audio-toggle:hover,
+.audio-toggle:focus-visible,
 .audio-toggle.is-playing {
   border-color: var(--royal-gold-bright);
   color: var(--royal-gold-bright);
@@ -390,7 +397,8 @@
   border-bottom: 1px solid var(--border-iron);
 }
 
-.mobile-nav-link:hover {
+.mobile-nav-link:hover,
+.mobile-nav-link:focus-visible {
   color: var(--royal-gold-bright);
 }
 
@@ -1511,7 +1519,8 @@
   transition: background-color var(--transition-fast);
 }
 
-.decree-trigger:hover {
+.decree-trigger:hover,
+.decree-trigger:focus-visible {
   background: linear-gradient(90deg, rgba(30, 38, 52, 0.95) 0%, rgba(15, 20, 29, 0.98) 100%);
 }
 
@@ -1721,7 +1730,8 @@
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-.faq-question:hover {
+.faq-question:hover,
+.faq-question:focus-visible {
   background: rgba(198, 161, 91, 0.06);
 }
 
@@ -1937,7 +1947,8 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-.btn-royal-gold-glow:hover {
+.btn-royal-gold-glow:hover,
+.btn-royal-gold-glow:focus-visible {
   transform: translateY(-3px) scale(1.02);
   box-shadow:
     0 0 44px rgba(224, 191, 126, 0.8),
@@ -2081,7 +2092,8 @@
   transition: color var(--transition-fast);
 }
 
-.footer-list a:hover {
+.footer-list a:hover,
+.footer-list a:focus-visible {
   color: var(--royal-gold-bright);
 }
 
@@ -2095,10 +2107,12 @@
   gap: 0.6rem;
 }
 
-.social-pill {
+.social-pill,
+.social-placeholder-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+  min-height: 44px;
   padding: 0.55rem 0.9rem;
   clip-path: var(--bevel-sm);
   border: 1px solid var(--border-gold);
@@ -2108,25 +2122,25 @@
   transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.social-pill svg {
+.social-placeholder-pill {
+  border-style: dashed;
+  border-color: rgba(198, 161, 91, 0.3);
+  color: var(--text-ash);
+}
+
+.social-pill svg,
+.social-placeholder-pill svg {
   width: 16px;
   height: 16px;
   color: var(--royal-gold-bright);
   flex-shrink: 0;
 }
 
-.social-pill:hover {
+.social-pill:hover,
+.social-pill:focus-visible {
   border-color: var(--royal-gold-bright);
   color: var(--royal-gold-bright);
   background: rgba(198, 161, 91, 0.1);
-}
-
-.footer-social-note {
-  margin-top: 0.75rem;
-  font-family: var(--font-editorial);
-  font-size: 0.94rem;
-  font-style: italic;
-  color: var(--text-slate);
 }
 
 .footer-bottom {
