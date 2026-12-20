@@ -19,7 +19,7 @@ All asset directories are pre-structured so you can drop in your media files wit
 - `assets/images/hero/` — Additional Game of Thrones hero artwork
 - `assets/images/houses/` — Great Houses banners / sigils
 - `assets/images/gallery/` — Previous year photos and video thumbnails
-- `assets/images/banners/` — Section artwork (`about-castle.jpg` auto-activates in the About section when uploaded), Maester, and Finale visuals
+- `assets/images/banners/` — Section artwork (`about-castle.jpg` for About, `iron-throne.jpg` for the Registration section), Maester, and Finale visuals
 - Current temporary SVG heraldic placeholders live in `assets/images/*.svg` so the layout renders cleanly before upload.
 
 ## 4. Background Soundtrack

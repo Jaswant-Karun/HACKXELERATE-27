@@ -1892,38 +1892,142 @@
   color: var(--parchment-ink);
 }
 
-/* ---------- 9. Summon the Banners (Final CTA) ---------- */
-.final-cta-card {
-  position: relative;
-  text-align: center;
-  padding: clamp(2.75rem, 6vw, 4.75rem) clamp(1.5rem, 4vw, 3rem);
+/* ---------- 9. Registration Section — The Throne Awaits ---------- */
+.throne-cta-section {
   background:
-    radial-gradient(circle at 50% 0%, rgba(158, 57, 48, 0.34), transparent 58%),
-    radial-gradient(circle at 50% 100%, rgba(117, 141, 165, 0.16), transparent 55%),
-    linear-gradient(160deg, var(--bg-stone) 0%, #06080c 100%);
+    radial-gradient(ellipse 75% 55% at 50% 60%, rgba(158, 57, 48, 0.16), transparent 72%);
 }
 
-.final-cta-title {
-  font-family: var(--font-ornate);
-  font-size: clamp(1.85rem, 4.5vw, 3.3rem);
-  margin-top: 0.4rem;
-  color: var(--text-ivory);
-}
-
-.final-cta-copy {
-  max-width: 580px;
-  margin: 0.95rem auto 0;
-  font-family: var(--font-editorial);
-  font-size: 1.2rem;
-  color: var(--parchment);
-}
-
-.final-cta-buttons {
-  margin-top: 2rem;
+.throne-stage-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 540px;
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 1rem;
+  text-align: center;
+  padding: clamp(3.25rem, 7vw, 5.5rem) clamp(1.5rem, 4vw, 3.5rem);
+  background: #06080c;
+  border-color: rgba(198, 161, 91, 0.55);
+}
+
+.throne-visual-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.throne-img-default,
+.throne-img-uploaded {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.throne-img-uploaded {
+  z-index: 1;
+}
+
+.throne-img-uploaded.is-unavailable {
+  display: none;
+}
+
+.throne-fire-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 58% 44% at 50% 82%, rgba(158, 57, 48, 0.42), transparent 68%),
+    radial-gradient(ellipse 46% 36% at 50% 34%, rgba(198, 161, 91, 0.22), transparent 68%);
+  pointer-events: none;
+}
+
+.throne-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(8, 11, 16, 0.44) 0%, rgba(8, 11, 16, 0.88) 76%, rgba(8, 11, 16, 0.98) 100%),
+    linear-gradient(180deg, rgba(8, 11, 16, 0.72) 0%, rgba(8, 11, 16, 0.38) 50%, rgba(8, 11, 16, 0.92) 100%);
+}
+
+.throne-cta-content {
+  position: relative;
+  z-index: 4;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.05rem;
+}
+
+.throne-cta-heading {
+  font-family: var(--font-ornate);
+  font-size: clamp(2.15rem, 5.5vw, 4.15rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  background: linear-gradient(180deg, #fff7e5 0%, var(--parchment) 32%, var(--royal-gold-bright) 68%, var(--royal-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 28px rgba(198, 161, 91, 0.36)) drop-shadow(0 16px 38px rgba(0, 0, 0, 0.95));
+}
+
+.throne-cta-lead {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 2vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--royal-gold-bright);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
+}
+
+.throne-cta-copy {
+  max-width: 620px;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.15rem, 1.8vw, 1.38rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--text-ivory);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+.throne-cta-action {
+  margin-top: 0.75rem;
+}
+
+.btn-royal-gold-glow {
+  padding: 1.15rem 2.35rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.16em;
+  color: var(--bg-obsidian);
+  background: linear-gradient(135deg, #b88b3d 0%, var(--royal-gold) 35%, var(--royal-gold-bright) 68%, var(--parchment) 100%);
+  border-color: #fff3d6;
+  box-shadow:
+    0 0 28px rgba(198, 161, 91, 0.55),
+    0 12px 32px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.btn-royal-gold-glow:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 0 44px rgba(224, 191, 126, 0.8),
+    0 16px 38px rgba(158, 57, 48, 0.45);
+}
+
+.throne-cta-secondary {
+  margin-top: 0.35rem;
+  font-family: var(--font-editorial);
+  font-size: 1.1rem;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: var(--parchment-aged);
 }
 
 /* ---------- 10. Footer ---------- */

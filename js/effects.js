@@ -217,6 +217,7 @@
   function initHeroMedia() {
     initFallbackImage("hero-fallback-img");
     initFallbackImage("about-castle-img");
+    initFallbackImage("throne-bg-img");
 
     const heroVideo = document.getElementById("hero-bg-video");
 

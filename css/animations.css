@@ -158,6 +158,41 @@
   transform: translate3d(0, 0, 0);
 }
 
+/* Iron Throne Fire Aura & Gold CTA Pulse */
+.throne-fire-glow {
+  animation: throneFirePulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes throneFirePulse {
+  0% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.btn-royal-gold-glow {
+  animation: goldCtaPulse 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes goldCtaPulse {
+  0% {
+    box-shadow:
+      0 0 22px rgba(198, 161, 91, 0.42),
+      0 12px 30px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+  100% {
+    box-shadow:
+      0 0 38px rgba(224, 191, 126, 0.72),
+      0 14px 36px rgba(158, 57, 48, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+}
+
 /* Scroll Cue Pulse */
 .scroll-cue-line {
   animation: scrollDrop 2.4s ease-in-out infinite;
@@ -189,6 +224,8 @@
   .realm-fog,
   .hero-fog-top,
   .hero-fog-bottom,
+  .throne-fire-glow,
+  .btn-royal-gold-glow,
   .audio-bar,
   .scroll-cue-line {
     animation: none !important;
