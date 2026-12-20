@@ -1,0 +1,78 @@
+/* ==========================================================================
+   HackXelerate 2027 — Westeros Design Tokens
+   Exact Palette: Obsidian, Royal Gold, Dragon Red, Winter Blue & Parchment
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --bg-obsidian: #080b10;
+  --bg-nightwatch: #0d121a;
+  --bg-stone: #121822;
+  --bg-iron: #18202d;
+  --bg-glass: rgba(8, 11, 16, 0.86);
+
+  --royal-gold: #c6a15b;
+  --royal-gold-bright: #e0bf7e;
+  --royal-gold-aged: #826735;
+  --royal-gold-wash: rgba(198, 161, 91, 0.14);
+
+  --dragon-red: #9e3930;
+  --dragon-red-deep: #6b211b;
+  --dragon-red-ember: #c95244;
+  --dragon-red-wash: rgba(158, 57, 48, 0.22);
+
+  --winter-blue: #758da5;
+  --winter-frost: #9fb7ce;
+  --winter-mist: rgba(117, 141, 165, 0.16);
+
+  --parchment: #e6d5b5;
+  --parchment-aged: #cdb68c;
+  --parchment-ink: #24190e;
+  --parchment-wash: rgba(230, 213, 181, 0.1);
+
+  --text-ivory: #f5f0e6;
+  --text-ash: #b8b2a6;
+  --text-slate: #7c8491;
+
+  /* Borders & Hairlines */
+  --border-gold: rgba(198, 161, 91, 0.32);
+  --border-gold-strong: rgba(224, 191, 126, 0.65);
+  --border-winter: rgba(117, 141, 165, 0.3);
+  --border-dragon: rgba(158, 57, 48, 0.48);
+  --border-iron: rgba(245, 240, 230, 0.09);
+
+  /* Medieval Typography Scale */
+  --font-ornate: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Architectural Geometry (Notched Westeros Bevels instead of SaaS Pills) */
+  --bevel-sm: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  --bevel-md: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  --bevel-lg: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px);
+
+  /* Depth & Glow Shadows */
+  --shadow-abyss: 0 24px 60px rgba(0, 0, 0, 0.72);
+  --shadow-gold: 0 0 32px rgba(198, 161, 91, 0.2);
+  --shadow-dragon: 0 12px 34px rgba(158, 57, 48, 0.38);
+  --shadow-winter: 0 0 36px rgba(117, 141, 165, 0.18);
+
+  /* Layout Rhythm */
+  --container-max: 1240px;
+  --header-height: 82px;
+  --section-pad-y: clamp(4.75rem, 8.5vw, 8rem);
+
+  /* Motion Curves */
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 220ms var(--ease-royal);
+  --transition-base: 380ms var(--ease-royal);
+  --transition-slow: 720ms var(--ease-royal);
+
+  /* Layering */
+  --z-atmosphere: 1;
+  --z-content: 10;
+  --z-header: 50;
+  --z-drawer: 80;
+  --z-modal: 100;
+}

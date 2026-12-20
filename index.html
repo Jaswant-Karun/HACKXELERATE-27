@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HackXelerate 2027 | National Level Hackathon — CSBS, KPRIET</title>
+    <meta
+      name="description"
+      content="HackXelerate 2027 is the annual national-level hackathon organized by the Department of Computer Science and Business Systems (CSBS), KPR Institute of Engineering and Technology, Coimbatore. Theme: Game of Thrones."
+    />
+    <meta
+      name="keywords"
+      content="HackXelerate 2027, KPRIET hackathon, CSBS KPR Institute of Engineering and Technology, Coimbatore hackathon, student hackathon India"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="HackXelerate 2027 | National Level Hackathon" />
+    <meta
+      property="og:description"
+      content="Forge your code. Claim the throne. Annual hackathon by the Department of CSBS, KPRIET Coimbatore."
+    />
+    <meta name="theme-color" content="#080b10" />
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/crest-logo.svg" />
+
+    <!-- Medieval & Editorial Typography: Cinzel Decorative + Cinzel + Cormorant Garamond + UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS3 Architecture -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+
+    <!-- Validated Event Structured Data (update exact startDate/endDate from Rulebook PDF) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "HackXelerate 2027",
+        "description": "Annual national-level hackathon organized by the Department of Computer Science and Business Systems (CSBS), KPR Institute of Engineering and Technology, Coimbatore.",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "location": {
+          "@type": "Place",
+          "name": "KPR Institute of Engineering and Technology",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Avinashi Road, Arasur",
+            "addressLocality": "Coimbatore",
+            "addressRegion": "Tamil Nadu",
+            "addressCountry": "IN"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "Department of Computer Science and Business Systems (CSBS), KPRIET"
+        },
+        "url": "https://dossier.events/event/01a225f5-079e-7592-a199-fd4dee6158ae?src=copy"
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Reusable Westeros SVG Ornament Definitions -->
+    <svg class="visually-hidden" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+      <defs>
+        <symbol id="got-corner" viewBox="0 0 24 24" fill="none">
+          <path d="M2 22V5L5 2H22" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M6 16V7L7 6H16" stroke="currentColor" stroke-width="1" stroke-opacity="0.65"/>
+          <polygon points="5,5 8,5 5,8" fill="currentColor"/>
+        </symbol>
+        <symbol id="got-sword-crest" viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L19 9L16 27L13 9L16 2Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.18"/>
+          <path d="M8 20H24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="16" cy="28.5" r="1.8" fill="currentColor"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- Atmospheric Westeros Fog & Stone Texture -->
+    <div class="realm-atmosphere" aria-hidden="true">
+      <div class="realm-fog"></div>
+      <div class="realm-grain"></div>
+    </div>
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="site-header" id="site-header">
+      <nav class="nav-shell container" aria-label="Primary Navigation">
+        <a href="#home" class="brand-lockup" aria-label="HackXelerate '27 Home">
+          <img
+            src="assets/images/crest-logo.svg"
+            alt="KPRIET CSBS HackXelerate '27 Crest"
+            class="brand-crest"
+            width="44"
+            height="44"
+          />
+          <span class="brand-text">
+            <span class="brand-sub">KPRIET &bull; CSBS</span>
+            <span class="brand-title">HACKXELERATE &rsquo;27</span>
+          </span>
+        </a>
+
+        <div class="nav-right">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#home" class="nav-link is-active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#event-journey" class="nav-link">Event Journey</a></li>
+            <li><a href="#rules" class="nav-link">Rules</a></li>
+            <li><a href="#faq" class="nav-link">FAQ</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <button
+              type="button"
+              class="audio-toggle"
+              id="audio-toggle"
+              aria-label="Toggle ambient soundtrack"
+              aria-pressed="false"
+              title="Toggle Ambient Sound"
+            >
+              <span class="audio-bars" aria-hidden="true">
+                <span class="audio-bar"></span>
+                <span class="audio-bar"></span>
+                <span class="audio-bar"></span>
+                <span class="audio-bar"></span>
+              </span>
+              <span class="audio-label">Sound</span>
+            </button>
+
+            <a
+              href="https://dossier.events/event/01a225f5-079e-7592-a199-fd4dee6158ae?src=copy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-dragonfire btn-sm nav-register-btn"
+            >
+              <span>Register Now</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              class="mobile-menu-btn"
+              id="mobile-menu-btn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true"></div>
+    <aside
+      class="mobile-drawer"
+      id="mobile-drawer"
+      aria-label="Mobile Navigation"
+      aria-hidden="true"
+    >
+      <div class="mobile-drawer-header">
+        <div class="brand-text">
+          <span class="brand-sub">KPRIET &bull; CSBS</span>
+          <span class="brand-title">HACKXELERATE &rsquo;27</span>
+        </div>
+        <button
+          type="button"
+          class="drawer-close-btn"
+          id="drawer-close-btn"
+          aria-label="Close navigation menu"
+        >
+          &times;
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link">Home</a></li>
+        <li><a href="#about" class="mobile-nav-link">About</a></li>
+        <li><a href="#event-journey" class="mobile-nav-link">Event Journey</a></li>
+        <li><a href="#rules" class="mobile-nav-link">Rules</a></li>
+        <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
+      </ul>
+      <div class="mobile-drawer-ctas">
+        <a
+          href="https://dossier.events/event/01a225f5-079e-7592-a199-fd4dee6158ae?src=copy"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-dragonfire btn-block"
+        >
+          Register Now
+        </a>
+        <a href="#rules" class="btn btn-outline-gold btn-block mobile-nav-link-btn" data-rulebook-link>
+          Official Rulebook
+        </a>
+      </div>
+    </aside>
+
+    <!-- Ambient Sound Element (Phase 5: attach assets/audio/theme.mp3) -->
+    <audio id="bg-audio" loop preload="none"></audio>
+
+    <main id="main-content">
+      <!-- ==================== 1. HERO SECTION ==================== -->
+      <section id="home" class="hero-section">
+        <div class="hero-media-layer" aria-hidden="true">
+          <div class="hero-bg-zoom">
+            <img
+              src="assets/images/hero-backdrop.svg"
+              alt=""
+              class="hero-backdrop-default"
+            />
+            <img
+              id="hero-fallback-img"
+              src="assets/images/hero-fallback.jpg"
+              alt=""
+              class="hero-fallback-img"
+            />
+            <video
+              id="hero-bg-video"
+              class="hero-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              poster="assets/images/hero-fallback.jpg"
+            >
+              <source src="assets/videos/hero-background.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="hero-vignette"></div>
+          <div class="hero-fog-layer hero-fog-top"></div>
+          <div class="hero-fog-layer hero-fog-bottom"></div>
+          <canvas id="ember-canvas" class="ember-canvas"></canvas>
+        </div>
+
+        <div class="hero-content container">
+          <div class="hero-eyebrow reveal-on-load">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <p class="eyebrow-text">
+              <span>DEPARTMENT OF COMPUTER SCIENCE AND BUSINESS SYSTEMS</span>
+              <span>KPR INSTITUTE OF ENGINEERING AND TECHNOLOGY</span>
+            </p>
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </div>
+
+          <h1 class="hero-title reveal-on-load">
+            <span class="hero-title-main">HACKXELERATE <span class="hero-title-apostrophe">&rsquo;27</span></span>
+          </h1>
+
+          <div class="hero-divider royal-divider reveal-on-load" aria-hidden="true">
+            <span></span>
+            <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+            <span></span>
+          </div>
+
+          <p class="hero-tagline reveal-on-load">
+            WHEN KINGDOMS COLLIDE, INNOVATION RISES.
+          </p>
+
+          <p class="hero-supporting reveal-on-load">
+            A National Level Hackathon <span class="supporting-sep" aria-hidden="true">|</span> Code. Create. Conquer.
+          </p>
+
+          <div class="hero-actions reveal-on-load">
+            <a
+              href="https://dossier.events/event/01a225f5-079e-7592-a199-fd4dee6158ae?src=copy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-dragonfire btn-lg hero-btn-primary"
+            >
+              <span>REGISTER NOW</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <a
+              href="#about"
+              class="btn btn-outline-gold btn-lg hero-btn-secondary"
+            >
+              <span>EXPLORE THE KINGDOM</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5V19M12 19L5 12M12 19L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-cue" aria-label="Scroll to Explore the Kingdom">
+          <span class="scroll-cue-text">Scroll to Enter</span>
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+        </a>
+      </section>
+
+      <!-- ==================== 2. ABOUT SECTION ==================== -->
+      <section id="about" class="section realm-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">THE KINGDOM OF INNOVATION</span>
+            <h2 class="section-title">WHERE IDEAS RISE AND INNOVATION RULES.</h2>
+            <div class="royal-divider" aria-hidden="true">
+              <span></span>
+              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="about-layout">
+            <!-- Left: Medieval Castle Citadel Showcase -->
+            <div class="castle-showcase westeros-frame reveal reveal-left" data-tilt>
+              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-bl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-br" aria-hidden="true"><use href="#got-corner"/></svg>
+
+              <div class="castle-media-arch">
+                <img
+                  src="assets/images/realm-citadel.svg"
+                  alt="Medieval Citadel of HackXelerate 2027"
+                  class="castle-img-default"
+                  loading="lazy"
+                />
+                <img
+                  id="about-castle-img"
+                  src="assets/images/banners/about-castle.jpg"
+                  alt="HackXelerate 2027 Medieval Castle"
+                  class="castle-img-uploaded"
+                  loading="lazy"
+                />
+                <div class="castle-mist-overlay" aria-hidden="true"></div>
+              </div>
+
+              <div class="castle-caption-bar">
+                <span class="realm-badge">KPRIET &bull; Dept. of CSBS</span>
+                <p>Where Strategy, Craft &amp; Code Converge</p>
+              </div>
+            </div>
+
+            <!-- Right: Parchment Content Panels & Pillars -->
+            <div class="about-content-stack">
+              <article class="parchment-panel reveal reveal-right">
+                <div class="parchment-seal" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M16 6L19 13L26 16L19 19L16 26L13 19L6 16L13 13L16 6Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.2"/>
+                  </svg>
+                </div>
+                <span class="parchment-label">Royal Proclamation</span>
+                <p class="parchment-lead">
+                  HackXelerate 2027 is the annual hackathon organized by the Department of Computer Science and Business Systems at KPR Institute of Engineering and Technology.
+                </p>
+                <div class="parchment-rule" aria-hidden="true"></div>
+                <p class="parchment-body">
+                  It brings together passionate student innovators to collaborate, explore ideas, and develop technology-driven solutions to real-world challenges.
+                </p>
+              </article>
+
+              <div class="about-pillars-grid">
+                <article class="parchment-mini-panel reveal reveal-delay-1">
+                  <span class="pillar-numeral">I.</span>
+                  <h3>Collaborate</h3>
+                  <p>Unite across disciplines to form formidable problem-solving squads.</p>
+                </article>
+
+                <article class="parchment-mini-panel reveal reveal-delay-2">
+                  <span class="pillar-numeral">II.</span>
+                  <h3>Explore Ideas</h3>
+                  <p>Challenge conventions and architect bold, original concepts.</p>
+                </article>
+
+                <article class="parchment-mini-panel reveal reveal-delay-3">
+                  <span class="pillar-numeral">III.</span>
+                  <h3>Build Solutions</h3>
+                  <p>Forge technology-driven prototypes built for real-world impact.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. EVENT DETAILS — THE ROYAL SUMMONS ==================== -->
+      <section id="event-details" class="section summons-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">Event Details</span>
+            <h2 class="section-title">THE ROYAL SUMMONS</h2>
+            <div class="royal-divider" aria-hidden="true">
+              <span></span>
+              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span></span>
+            </div>
+            <p class="section-lead">
+              Heed the decree of the Citadel. Essential chronicles and schedule announcements for HackXelerate 2027.
+            </p>
+          </div>
+
+          <div class="summons-grid">
+            <!-- Core Verified Identity Plaques -->
+            <article class="summons-plaque westeros-frame reveal reveal-delay-1" data-tilt>
+              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+              <div class="summons-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M16 3L27 9V17C27 23.5 22 27.8 16 30C10 27.8 5 23.5 5 17V9L16 3Z" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M16 9V22M11 14H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="summons-label">Event Name</span>
+              <h3 class="summons-value" data-event-detail="eventName">HackXelerate 2027</h3>
+            </article>
+
+            <article class="summons-plaque westeros-frame reveal reveal-delay-2" data-tilt>
+              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+              <div class="summons-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M6 26H26M8 26V13L16 7L24 13V26M13 26V19H19V26" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="summons-label">Organizer</span>
+              <h3 class="summons-value" data-event-detail="organizer">Department of Computer Science and Business Systems</h3>
+            </article>
+
+            <article class="summons-plaque westeros-frame reveal reveal-delay-3" data-tilt>
+              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+              <div class="summons-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M5 26H27M7 22H25M9 22V12M16 22V12M23 22V12M4 12L16 5L28 12H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="summons-label">Institution</span>
+              <h3 class="summons-value" data-event-detail="institution">KPR Institute of Engineering and Technology</h3>
+            </article>
+
+            <article class="summons-plaque westeros-frame reveal reveal-delay-1" data-tilt>
+              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+              <div class="summons-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M16 28C16 28 25 20 25 13C25 8 21 4 16 4C11 4 7 8 7 13C7 20 16 28 16 28Z" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="16" cy="13" r="3" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </div>
+              <span class="summons-label">Location</span>
+              <h3 class="summons-value" data-event-detail="location">Coimbatore, Tamil Nadu</h3>
+            </article>
+
+            <article class="summons-plaque westeros-frame reveal reveal-delay-2" data-tilt>
+              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+              <div class="summons-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M8 25L24 7M11 7L24 20M5 21L11 27" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="summons-label">Event Type</span>
+              <h3 class="summons-value" data-event-detail="eventType">National Level Hackathon</h3>
+            </article>
+
+            <article class="summons-plaque westeros-frame reveal reveal-delay-3" data-tilt>
+              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+              <div class="summons-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <circle cx="11" cy="11" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="21" cy="11" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M5 25C5 20.5 7.7 18 11 18C14.3 18 17 20.5 17 25M15 25C15 20.5 17.7 18 21 18C24.3 18 27 20.5 27 25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="summons-label">Participation</span>
+              <h3 class="summons-value" data-event-detail="participation">Open to all academic streams and years</h3>
+            </article>
+          </div>
+
+          <!-- Editable Pending Scrolls (No Invented Values — Update via js/config.js) -->
+          <div class="summons-pending-ledger westeros-frame reveal">
+            <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+            <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+            <svg class="corner-ornament corner-bl" aria-hidden="true"><use href="#got-corner"/></svg>
+            <svg class="corner-ornament corner-br" aria-hidden="true"><use href="#got-corner"/></svg>
+
+            <div class="ledger-header">
+              <span class="realm-badge">Official Announcements &bull; Pending Rulebook Confirmation</span>
+            </div>
+
+            <div class="ledger-grid">
+              <div class="ledger-cell">
+                <span class="ledger-label">Event Date</span>
+                <span class="ledger-value" data-event-detail="eventDate">To Be Announced</span>
+              </div>
+              <div class="ledger-cell">
+                <span class="ledger-label">Registration Deadline</span>
+                <span class="ledger-value" data-event-detail="registrationDeadline">To Be Announced</span>
+              </div>
+              <div class="ledger-cell">
+                <span class="ledger-label">Registration Fee</span>
+                <span class="ledger-value" data-event-detail="registrationFee">To Be Announced</span>
+              </div>
+              <div class="ledger-cell">
+                <span class="ledger-label">Prizes &amp; Rewards</span>
+                <span class="ledger-value" data-event-detail="prizes">To Be Announced</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. WHY PARTICIPATE — CLAIM YOUR PLACE IN THE KINGDOM ==================== -->
+      <section id="why-participate" class="section why-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">Why Participate</span>
+            <h2 class="section-title">CLAIM YOUR PLACE IN THE KINGDOM</h2>
+            <div class="royal-divider" aria-hidden="true">
+              <span></span>
+              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span></span>
+            </div>
+            <p class="section-lead">
+              Six royal banners await those bold enough to enter the arena and forge their legacy.
+            </p>
+          </div>
+
+          <div class="royal-banners-grid">
+            <!-- 1. INNOVATE -->
+            <article class="royal-banner-card banner-dragon westeros-frame reveal reveal-delay-1" data-tilt>
+              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+              <div class="banner-watermark" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M32 6C24 16 20 26 26 34C20 35 17 42 23 48C29 54 40 52 44 44C48 36 43 24 36 20C39 14 36 9 32 6Z" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="banner-head">
+                <span class="banner-numeral">I</span>
+                <div class="banner-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M20 8C15 14 13 20 17 24C13 25 12 29 16 32C20 35 26 33 28 28C30 23 27 17 22 15C24 12 22 9 20 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="banner-realm-tag">House of the Forge</span>
+              <h3 class="banner-title">1. INNOVATE</h3>
+              <p class="banner-desc">
+                Transform bold ideas into practical technology solutions.
+              </p>
+              <div class="banner-tail" aria-hidden="true"></div>
+            </article>
+
+            <!-- 2. COLLABORATE -->
+            <article class="royal-banner-card banner-winter westeros-frame reveal reveal-delay-2" data-tilt>
+              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+              <div class="banner-watermark" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M16 18L32 10L48 18V34C48 45 40 53 32 57C24 53 16 45 16 34V18Z" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="banner-head">
+                <span class="banner-numeral">II</span>
+                <div class="banner-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M12 24V15L20 11L28 15V24C28 29 24 32 20 34C16 32 12 29 12 24Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M16 21H24M20 17V25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="banner-realm-tag">Alliance of the North</span>
+              <h3 class="banner-title">2. COLLABORATE</h3>
+              <p class="banner-desc">
+                Work with talented students from different academic streams.
+              </p>
+              <div class="banner-tail" aria-hidden="true"></div>
+            </article>
+
+            <!-- 3. COMPETE -->
+            <article class="royal-banner-card banner-fury westeros-frame reveal reveal-delay-3" data-tilt>
+              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+              <div class="banner-watermark" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M14 50L50 14M18 14L50 46" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="banner-head">
+                <span class="banner-numeral">III</span>
+                <div class="banner-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M12 28L28 12M15 12L28 25M10 24L16 30M30 24L24 30" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="banner-realm-tag">Arena of Storm&rsquo;s End</span>
+              <h3 class="banner-title">3. COMPETE</h3>
+              <p class="banner-desc">
+                Challenge yourself in a national-level hackathon.
+              </p>
+              <div class="banner-tail" aria-hidden="true"></div>
+            </article>
+
+            <!-- 4. LEARN -->
+            <article class="royal-banner-card banner-citadel westeros-frame reveal reveal-delay-1" data-tilt>
+              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+              <div class="banner-watermark" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="1.4"/>
+                  <path d="M32 10V54M10 32H54" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+              </div>
+              <div class="banner-head">
+                <span class="banner-numeral">IV</span>
+                <div class="banner-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M12 13C15 13 18 14 20 16C22 14 25 13 28 13V27C25 27 22 28 20 30C18 28 15 27 12 27V13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M20 16V30" stroke="currentColor" stroke-width="1.4"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="banner-realm-tag">Citadel of Oldtown</span>
+              <h3 class="banner-title">4. LEARN</h3>
+              <p class="banner-desc">
+                Gain experience through project development and evaluation.
+              </p>
+              <div class="banner-tail" aria-hidden="true"></div>
+            </article>
+
+            <!-- 5. PRESENT -->
+            <article class="royal-banner-card banner-council westeros-frame reveal reveal-delay-2" data-tilt>
+              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+              <div class="banner-watermark" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <polygon points="32,8 52,24 44,52 20,52 12,24" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="banner-head">
+                <span class="banner-numeral">V</span>
+                <div class="banner-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M20 9L28 16L25 29H15L12 16L20 9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <circle cx="20" cy="20" r="3" stroke="currentColor" stroke-width="1.4"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="banner-realm-tag">Hall of the High Council</span>
+              <h3 class="banner-title">5. PRESENT</h3>
+              <p class="banner-desc">
+                Showcase your working prototype to experienced judges.
+              </p>
+              <div class="banner-tail" aria-hidden="true"></div>
+            </article>
+
+            <!-- 6. CONQUER -->
+            <article class="royal-banner-card banner-throne westeros-frame reveal reveal-delay-3" data-tilt>
+              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+              <div class="banner-watermark" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M12 46L8 20L22 31L32 14L42 31L56 20L52 46H12Z" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="banner-head">
+                <span class="banner-numeral">VI</span>
+                <div class="banner-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M11 26L10 15L16 20L20 12L24 20L30 15L29 26H11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M12 30H28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="banner-realm-tag">Crown of King&rsquo;s Landing</span>
+              <h3 class="banner-title">6. CONQUER</h3>
+              <p class="banner-desc">
+                Demonstrate your skills, creativity and problem-solving abilities.
+              </p>
+              <div class="banner-tail" aria-hidden="true"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. THE CHRONICLE (GALLERY) ==================== -->
+      <section id="gallery" class="section chronicle-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">IV. The Chronicle</span>
+            <h2 class="section-title">Past Forges &amp; Legends</h2>
+            <div class="royal-divider" aria-hidden="true">
+              <span></span>
+              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span></span>
+            </div>
+            <p class="section-lead">
+              Relive the energy of HackXelerate 2024, 2025, and 2026 before you write the 2027 chapter. Click any chronicle tile to inspect in full screen.
+            </p>
+          </div>
+
+          <div class="bento-gallery">
+            <!-- Featured 2026 Reel -->
+            <figure
+              class="bento-card bento-wide reveal"
+              data-tilt
+              data-lightbox
+              data-media-type="image"
+              data-media-src="assets/images/chronicle-2026.svg"
+              data-caption="HackXelerate 2026 — Highlights & Aftermovie Slot"
+              tabindex="0"
+              role="button"
+              aria-label="View HackXelerate 2026 highlights"
+            >
+              <video
+                class="bento-video"
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="assets/images/chronicle-2026.svg"
+                data-video-src="assets/videos/past-events/past-2026.mp4"
+              ></video>
+              <img
+                src="assets/images/chronicle-2026.svg"
+                alt="HackXelerate 2026 Highlights"
+                class="bento-img"
+                loading="lazy"
+              />
+              <figcaption class="bento-overlay">
+                <span class="bento-year">2026</span>
+                <p class="bento-desc">National-Level Campus Edition &bull; Highlight Reel</p>
+              </figcaption>
+            </figure>
+
+            <!-- 2025 Video / Photo -->
+            <figure
+              class="bento-card bento-tall reveal"
+              data-tilt
+              data-lightbox
+              data-media-type="image"
+              data-media-src="assets/images/chronicle-2025.svg"
+              data-caption="HackXelerate 2025 — Overnight Build & Judging"
+              tabindex="0"
+              role="button"
+              aria-label="View HackXelerate 2025 highlights"
+            >
+              <video
+                class="bento-video"
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="assets/images/chronicle-2025.svg"
+                data-video-src="assets/videos/past-events/past-2025.mp4"
+              ></video>
+              <img
+                src="assets/images/chronicle-2025.svg"
+                alt="HackXelerate 2025 Highlights"
+                class="bento-img"
+                loading="lazy"
+              />
+              <figcaption class="bento-overlay">
+                <span class="bento-year">2025</span>
+                <p class="bento-desc">24 Hours of Innovation</p>
+              </figcaption>
+            </figure>
+
+            <!-- Campus Moments 1 -->
+            <figure
+              class="bento-card reveal"
+              data-tilt
+              data-lightbox
+              data-media-type="image"
+              data-media-src="assets/images/chronicle-moment-1.svg"
+              data-caption="Team Brainstorming & Mentorship Sessions"
+              tabindex="0"
+              role="button"
+              aria-label="View Team Brainstorming gallery photo"
+            >
+              <img
+                src="assets/images/chronicle-moment-1.svg"
+                alt="HackXelerate Team Collaboration"
+                class="bento-img"
+                loading="lazy"
+              />
+              <figcaption class="bento-overlay">
+                <span class="bento-tag">The Forge</span>
+                <p class="bento-desc">Mentorship &amp; Architecture Sprints</p>
+              </figcaption>
+            </figure>
+
+            <!-- Campus Moments 2 -->
+            <figure
+              class="bento-card reveal"
+              data-tilt
+              data-lightbox
+              data-media-type="image"
+              data-media-src="assets/images/chronicle-moment-2.svg"
+              data-caption="Live Prototype Demos & Valedictory"
+              tabindex="0"
+              role="button"
+              aria-label="View Live Prototype Demos gallery photo"
+            >
+              <img
+                src="assets/images/chronicle-moment-2.svg"
+                alt="HackXelerate Demo Day"
+                class="bento-img"
+                loading="lazy"
+              />
+              <figcaption class="bento-overlay">
+                <span class="bento-tag">The Reckoning</span>
+                <p class="bento-desc">Live Jury Evaluations &amp; Finale</p>
+              </figcaption>
+            </figure>
+
+            <!-- 2024 Video / Photo -->
+            <figure
+              class="bento-card bento-wide reveal"
+              data-tilt
+              data-lightbox
+              data-media-type="image"
+              data-media-src="assets/images/chronicle-2024.svg"
+              data-caption="HackXelerate 2024 — Where the Legacy Began"
+              tabindex="0"
+              role="button"
+              aria-label="View HackXelerate 2024 highlights"
+            >
+              <video
+                class="bento-video"
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="assets/images/chronicle-2024.svg"
+                data-video-src="assets/videos/past-events/past-2024.mp4"
+              ></video>
+              <img
+                src="assets/images/chronicle-2024.svg"
+                alt="HackXelerate 2024 Highlights"
+                class="bento-img"
+                loading="lazy"
+              />
+              <figcaption class="bento-overlay">
+                <span class="bento-year">2024</span>
+                <p class="bento-desc">The Inaugural Chronicle</p>
+              </figcaption>
+            </figure>
+
+            <!-- 2027 Teaser Tile -->
+            <a
+              href="https://dossier.events/event/01a225f5-079e-7592-a199-fd4dee6158ae?src=copy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bento-card bento-teaser reveal"
+              data-tilt
+            >
+              <div class="teaser-inner">
+                <span class="bento-tag">Season 2027</span>
+                <h3 class="teaser-title">Your Watch Begins Now</h3>
+                <p class="teaser-sub">Claim your squad&rsquo;s spot on Dossier &rarr;</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. THE COMPETITION JOURNEY — THE PATH TO THE IRON THRONE ==================== -->
+      <section id="event-journey" class="section journey-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">The Competition Journey</span>
+            <h2 class="section-title">THE PATH TO THE IRON THRONE</h2>
+            <div class="royal-divider" aria-hidden="true">
+              <span></span>
+              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span></span>
+            </div>
+            <p class="section-lead">
+              Cross the realms of Westeros through three decisive trials&mdash;from the first raven dispatch to the final conquest before the council.
+            </p>
+          </div>
+
+          <div class="westeros-journey-map">
+            <div class="journey-spine" aria-hidden="true"></div>
+
+            <!-- STAGE 1 -->
+            <article class="journey-checkpoint checkpoint-left reveal reveal-left">
+              <div class="checkpoint-medallion" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M9 7H24C25.6 7 27 8.4 27 10V27L22 24L17 27L12 24L7 27V10C7 8.4 7.4 7 9 7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="M12 13H22M12 18H19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div class="checkpoint-card westeros-frame" data-tilt>
+                <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+                <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+                <svg class="corner-ornament corner-bl" aria-hidden="true"><use href="#got-corner"/></svg>
+                <svg class="corner-ornament corner-br" aria-hidden="true"><use href="#got-corner"/></svg>
+
+                <div class="checkpoint-meta">
+                  <span class="checkpoint-stage-tag">STAGE 1 &ndash; THE CALL TO THE KINGDOM</span>
+                  <span class="checkpoint-realm">The Ravens&rsquo; Dispatch</span>
+                </div>
+                <h3 class="checkpoint-title">Abstract Submission</h3>
+                <ul class="checkpoint-list">
+                  <li>Maximum one-page abstract.</li>
+                  <li>PDF format only.</li>
+                  <li>Problem statement must align with the hackathon theme.</li>
+                  <li>Shortlisted teams proceed to the next stage.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- STAGE 2 -->
+            <article class="journey-checkpoint checkpoint-right reveal reveal-right">
+              <div class="checkpoint-medallion" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M9 27L27 9M12 9L27 24M7 21L15 29" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M29 21L21 29" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div class="checkpoint-card westeros-frame" data-tilt>
+                <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+                <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+                <svg class="corner-ornament corner-bl" aria-hidden="true"><use href="#got-corner"/></svg>
+                <svg class="corner-ornament corner-br" aria-hidden="true"><use href="#got-corner"/></svg>
+
+                <div class="checkpoint-meta">
+                  <span class="checkpoint-stage-tag">STAGE 2 &ndash; THE BATTLE OF INNOVATION</span>
+                  <span class="checkpoint-realm">The Citadel Arena</span>
+                </div>
+                <h3 class="checkpoint-title">Day 1 Evaluation</h3>
+                <ul class="checkpoint-list">
+                  <li>On-campus evaluation.</li>
+                  <li>Internal judges assess the developed demo model or prototype.</li>
+                  <li>Selected teams advance to the final round.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- STAGE 3 -->
+            <article class="journey-checkpoint checkpoint-left reveal reveal-left">
+              <div class="checkpoint-medallion medallion-throne" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M7 25L5 12L12.5 18L18 9L23.5 18L31 12L29 25H7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="M8 29H28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div class="checkpoint-card checkpoint-card-finale westeros-frame" data-tilt>
+                <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+                <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+                <svg class="corner-ornament corner-bl" aria-hidden="true"><use href="#got-corner"/></svg>
+                <svg class="corner-ornament corner-br" aria-hidden="true"><use href="#got-corner"/></svg>
+
+                <div class="checkpoint-meta">
+                  <span class="checkpoint-stage-tag">STAGE 3 &ndash; THE FINAL CONQUEST</span>
+                  <span class="checkpoint-realm">King&rsquo;s Landing &bull; The Iron Throne</span>
+                </div>
+                <h3 class="checkpoint-title">Final Round</h3>
+                <ul class="checkpoint-list">
+                  <li>Fully developed demo model evaluation.</li>
+                  <li>Industry experts as judges.</li>
+                  <li>Team presentation.</li>
+                  <li>10-minute demonstration.</li>
+                  <li>3&ndash;5-minute Q&amp;A session.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. RULES AND REGULATIONS — THE KING'S DECREE ==================== -->
+      <section id="rules" class="section decree-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">Rules &amp; Regulations</span>
+            <h2 class="section-title">THE KING&rsquo;S DECREE</h2>
+            <div class="royal-divider" aria-hidden="true">
+              <span></span>
+              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span></span>
+            </div>
+            <p class="section-lead">
+              Every kingdom follows its laws. Every competitor follows the rules.
+            </p>
+          </div>
+
+          <div class="decree-chamber westeros-frame reveal">
+            <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+            <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+            <svg class="corner-ornament corner-bl" aria-hidden="true"><use href="#got-corner"/></svg>
+            <svg class="corner-ornament corner-br" aria-hidden="true"><use href="#got-corner"/></svg>
+
+            <div class="decree-toolbar">
+              <span class="decree-toolbar-note">Official Rulebook Decrees &bull; Select any scroll to unroll</span>
+              <button type="button" class="btn btn-outline-gold btn-sm" id="decree-toggle-all">
+                Expand All Decrees
+              </button>
+            </div>
+
+            <div class="decree-accordion" id="decree-accordion">
+              <!-- 1. TEAM FORMATION -->
+              <article class="decree-item is-open">
+                <button
+                  type="button"
+                  class="decree-trigger"
+                  aria-expanded="true"
+                  aria-controls="decree-panel-1"
+                  id="decree-btn-1"
+                >
+                  <span class="decree-trigger-left">
+                    <span class="decree-seal-numeral" aria-hidden="true">I</span>
+                    <span class="decree-cat-title">1. TEAM FORMATION</span>
+                  </span>
+                  <span class="decree-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="decree-body" id="decree-panel-1" role="region" aria-labelledby="decree-btn-1">
+                  <div class="decree-body-inner">
+                    <div class="decree-scroll-sheet">
+                      <ul class="decree-rule-list">
+                        <li>Each team must consist of 4&ndash;6 members.</li>
+                        <li>Participants from all academic streams and years are eligible.</li>
+                        <li>A participant cannot belong to multiple teams.</li>
+                        <li>Each team can work on only one problem statement.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 2. PROJECT GUIDELINES -->
+              <article class="decree-item">
+                <button
+                  type="button"
+                  class="decree-trigger"
+                  aria-expanded="false"
+                  aria-controls="decree-panel-2"
+                  id="decree-btn-2"
+                >
+                  <span class="decree-trigger-left">
+                    <span class="decree-seal-numeral" aria-hidden="true">II</span>
+                    <span class="decree-cat-title">2. PROJECT GUIDELINES</span>
+                  </span>
+                  <span class="decree-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="decree-body" id="decree-panel-2" role="region" aria-labelledby="decree-btn-2">
+                  <div class="decree-body-inner">
+                    <div class="decree-scroll-sheet">
+                      <ul class="decree-rule-list">
+                        <li>Hardware, software and prototypes are accepted.</li>
+                        <li>Implementation begins only after abstract shortlisting.</li>
+                        <li>All submissions and presentations are evaluated by judges from various disciplines.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 3. ABSTRACT SUBMISSION -->
+              <article class="decree-item">
+                <button
+                  type="button"
+                  class="decree-trigger"
+                  aria-expanded="false"
+                  aria-controls="decree-panel-3"
+                  id="decree-btn-3"
+                >
+                  <span class="decree-trigger-left">
+                    <span class="decree-seal-numeral" aria-hidden="true">III</span>
+                    <span class="decree-cat-title">3. ABSTRACT SUBMISSION</span>
+                  </span>
+                  <span class="decree-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="decree-body" id="decree-panel-3" role="region" aria-labelledby="decree-btn-3">
+                  <div class="decree-body-inner">
+                    <div class="decree-scroll-sheet">
+                      <ul class="decree-rule-list">
+                        <li>Abstract must not exceed one page.</li>
+                        <li>Only PDF format is supported.</li>
+                        <li>The selected problem statement cannot be changed.</li>
+                        <li>The problem must align with the given theme.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 4. EVALUATION -->
+              <article class="decree-item">
+                <button
+                  type="button"
+                  class="decree-trigger"
+                  aria-expanded="false"
+                  aria-controls="decree-panel-4"
+                  id="decree-btn-4"
+                >
+                  <span class="decree-trigger-left">
+                    <span class="decree-seal-numeral" aria-hidden="true">IV</span>
+                    <span class="decree-cat-title">4. EVALUATION</span>
+                  </span>
+                  <span class="decree-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="decree-body" id="decree-panel-4" role="region" aria-labelledby="decree-btn-4">
+                  <div class="decree-body-inner">
+                    <div class="decree-scroll-sheet">
+                      <ul class="decree-rule-list">
+                        <li>Day 1 evaluation by internal judges.</li>
+                        <li>Shortlisting for the final round.</li>
+                        <li>Final evaluation by industry experts.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 5. PRESENTATION -->
+              <article class="decree-item">
+                <button
+                  type="button"
+                  class="decree-trigger"
+                  aria-expanded="false"
+                  aria-controls="decree-panel-5"
+                  id="decree-btn-5"
+                >
+                  <span class="decree-trigger-left">
+                    <span class="decree-seal-numeral" aria-hidden="true">V</span>
+                    <span class="decree-cat-title">5. PRESENTATION</span>
+                  </span>
+                  <span class="decree-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="decree-body" id="decree-panel-5" role="region" aria-labelledby="decree-btn-5">
+                  <div class="decree-body-inner">
+                    <div class="decree-scroll-sheet">
+                      <ul class="decree-rule-list">
+                        <li>10 minutes for demonstration.</li>
+                        <li>3&ndash;5 minutes for Q&amp;A.</li>
+                        <li>All team members must be present.</li>
+                        <li>Active participation is positively considered.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 6. CODING AND SOFTWARE REGULATIONS -->
+              <article class="decree-item">
+                <button
+                  type="button"
+                  class="decree-trigger"
+                  aria-expanded="false"
+                  aria-controls="decree-panel-6"
+                  id="decree-btn-6"
+                >
+                  <span class="decree-trigger-left">
+                    <span class="decree-seal-numeral" aria-hidden="true">VI</span>
+                    <span class="decree-cat-title">6. CODING AND SOFTWARE REGULATIONS</span>
+                  </span>
+                  <span class="decree-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="decree-body" id="decree-panel-6" role="region" aria-labelledby="decree-btn-6">
+                  <div class="decree-body-inner">
+                    <div class="decree-scroll-sheet">
+                      <ul class="decree-rule-list">
+                        <li>Open-source libraries and licensed software are allowed.</li>
+                        <li>Plagiarism is strictly prohibited.</li>
+                        <li>Teams retain full intellectual property rights.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 7. WORKING MODEL -->
+              <article class="decree-item">
+                <button
+                  type="button"
+                  class="decree-trigger"
+                  aria-expanded="false"
+                  aria-controls="decree-panel-7"
+                  id="decree-btn-7"
+                >
+                  <span class="decree-trigger-left">
+                    <span class="decree-seal-numeral" aria-hidden="true">VII</span>
+                    <span class="decree-cat-title">7. WORKING MODEL</span>
+                  </span>
+                  <span class="decree-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="decree-body" id="decree-panel-7" role="region" aria-labelledby="decree-btn-7">
+                  <div class="decree-body-inner">
+                    <div class="decree-scroll-sheet">
+                      <ul class="decree-rule-list">
+                        <li>Working model must be operational.</li>
+                        <li>Teams must bring necessary equipment.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 8. COMMUNICATION AND COMPLIANCE -->
+              <article class="decree-item">
+                <button
+                  type="button"
+                  class="decree-trigger"
+                  aria-expanded="false"
+                  aria-controls="decree-panel-8"
+                  id="decree-btn-8"
+                >
+                  <span class="decree-trigger-left">
+                    <span class="decree-seal-numeral" aria-hidden="true">VIII</span>
+                    <span class="decree-cat-title">8. COMMUNICATION AND COMPLIANCE</span>
+                  </span>
+                  <span class="decree-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="decree-body" id="decree-panel-8" role="region" aria-labelledby="decree-btn-8">
+                  <div class="decree-body-inner">
+                    <div class="decree-scroll-sheet">
+                      <ul class="decree-rule-list">
+                        <li>Official updates go to the team leader&rsquo;s registered email and WhatsApp.</li>
+                        <li>Accurate contact details are required.</li>
+                        <li>No accommodation or transport will be provided.</li>
+                        <li>Strictly no refunds.</li>
+                        <li>Misconduct may result in disqualification.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="decree-footer">
+              <a
+                href="assets/docs/HackXelerate-2027-Rulebook.pdf"
+                download
+                class="btn btn-outline-gold btn-lg"
+                id="download-rulebook-btn"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3V15M12 15L7 10M12 15L17 10M4 19H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Download Official Rulebook PDF</span>
+              </a>
+              <span class="decree-status-note" id="rulebook-status-note">
+                Official 2027 Rulebook PDF will be linked here upon upload.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. MESSAGES FROM THE MAESTERS (FAQ) ==================== -->
+      <section id="faq" class="section faq-section">
+        <div class="container faq-layout">
+          <div class="faq-intro reveal">
+            <span class="section-kicker">Frequently Asked Questions</span>
+            <h2 class="section-title">MESSAGES FROM THE MAESTERS</h2>
+            <div class="royal-divider faq-divider" aria-hidden="true">
+              <span></span>
+              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span></span>
+            </div>
+            <p class="section-lead">
+              Answers sent by raven from the Citadel regarding eligibility, team structure, abstract submission, and evaluation.
+            </p>
+            <div class="faq-artwork-card westeros-frame">
+              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+              <img
+                src="assets/images/maester-crest.svg"
+                alt="Order of Maesters Emblem"
+                class="faq-artwork-img"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item is-open reveal">
+              <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-ans-1" id="faq-q-1">
+                <span class="faq-q-text"><span class="faq-q-num">01.</span> Who can participate?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" id="faq-ans-1" role="region" aria-labelledby="faq-q-1">
+                <div class="faq-answer-inner">
+                  <div class="faq-parchment-body">
+                    <p>Students from all academic streams and academic years are eligible.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-2" id="faq-q-2">
+                <span class="faq-q-text"><span class="faq-q-num">02.</span> How many members are allowed per team?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" id="faq-ans-2" role="region" aria-labelledby="faq-q-2">
+                <div class="faq-answer-inner">
+                  <div class="faq-parchment-body">
+                    <p>Each team must consist of 4&ndash;6 members.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-3" id="faq-q-3">
+                <span class="faq-q-text"><span class="faq-q-num">03.</span> Can a student participate in multiple teams?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" id="faq-ans-3" role="region" aria-labelledby="faq-q-3">
+                <div class="faq-answer-inner">
+                  <div class="faq-parchment-body">
+                    <p>No. A participant cannot be a member of multiple teams.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-4" id="faq-q-4">
+                <span class="faq-q-text"><span class="faq-q-num">04.</span> Can a team work on multiple problem statements?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" id="faq-ans-4" role="region" aria-labelledby="faq-q-4">
+                <div class="faq-answer-inner">
+                  <div class="faq-parchment-body">
+                    <p>No. Each team is permitted to work on only one problem statement.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-5" id="faq-q-5">
+                <span class="faq-q-text"><span class="faq-q-num">05.</span> What is the abstract submission format?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" id="faq-ans-5" role="region" aria-labelledby="faq-q-5">
+                <div class="faq-answer-inner">
+                  <div class="faq-parchment-body">
+                    <p>The abstract must be a maximum of one page and submitted in PDF format only.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-6" id="faq-q-6">
+                <span class="faq-q-text"><span class="faq-q-num">06.</span> Can the problem statement be changed after registration?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" id="faq-ans-6" role="region" aria-labelledby="faq-q-6">
+                <div class="faq-answer-inner">
+                  <div class="faq-parchment-body">
+                    <p>No. The same problem statement chosen during registration must be followed.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-7" id="faq-q-7">
+                <span class="faq-q-text"><span class="faq-q-num">07.</span> What happens after abstract shortlisting?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" id="faq-ans-7" role="region" aria-labelledby="faq-q-7">
+                <div class="faq-answer-inner">
+                  <div class="faq-parchment-body">
+                    <p>Shortlisted teams proceed to the next stage and must register by paying the applicable fee.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-8" id="faq-q-8">
+                <span class="faq-q-text"><span class="faq-q-num">08.</span> How long is the final presentation?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" id="faq-ans-8" role="region" aria-labelledby="faq-q-8">
+                <div class="faq-answer-inner">
+                  <div class="faq-parchment-body">
+                    <p>10 minutes for the demonstration and 3&ndash;5 minutes for Q&amp;A.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-9" id="faq-q-9">
+                <span class="faq-q-text"><span class="faq-q-num">09.</span> Is accommodation provided?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" id="faq-ans-9" role="region" aria-labelledby="faq-q-9">
+                <div class="faq-answer-inner">
+                  <div class="faq-parchment-body">
+                    <p>No accommodation or transport is provided. Refer to the official rules regarding accommodation arrangements after Round 1.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-10" id="faq-q-10">
+                <span class="faq-q-text"><span class="faq-q-num">10.</span> Is the registration fee refundable?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" id="faq-ans-10" role="region" aria-labelledby="faq-q-10">
+                <div class="faq-answer-inner">
+                  <div class="faq-parchment-body">
+                    <p>Strictly no refunds will be provided.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-11" id="faq-q-11">
+                <span class="faq-q-text"><span class="faq-q-num">11.</span> Can we use open-source libraries?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" id="faq-ans-11" role="region" aria-labelledby="faq-q-11">
+                <div class="faq-answer-inner">
+                  <div class="faq-parchment-body">
+                    <p>Yes. Open-source libraries, frameworks and licensed software are permitted.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-12" id="faq-q-12">
+                <span class="faq-q-text"><span class="faq-q-num">12.</span> Who evaluates the projects?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" id="faq-ans-12" role="region" aria-labelledby="faq-q-12">
+                <div class="faq-answer-inner">
+                  <div class="faq-parchment-body">
+                    <p>Internal judges evaluate Round 1, while industry experts evaluate the final round.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 9. SUMMON THE BANNERS (FINAL CTA) ==================== -->
+      <section class="section final-cta-section">
+        <div class="container">
+          <div class="final-cta-card westeros-frame reveal">
+            <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
+            <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
+            <svg class="corner-ornament corner-bl" aria-hidden="true"><use href="#got-corner"/></svg>
+            <svg class="corner-ornament corner-br" aria-hidden="true"><use href="#got-corner"/></svg>
+            <span class="section-kicker">VIII. Summon the Banners</span>
+            <h2 class="final-cta-title">The Throne Awaits Your Craft</h2>
+            <p class="final-cta-copy">
+              Gather your allies, sharpen your stack, and enter the arena at KPR Institute of Engineering and Technology.
+            </p>
+            <div class="final-cta-buttons">
+              <a
+                href="https://dossier.events/event/01a225f5-079e-7592-a199-fd4dee6158ae?src=copy"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-dragonfire btn-lg"
+              >
+                Register Now on Dossier
+              </a>
+              <a href="#rules" class="btn btn-outline-gold btn-lg" data-rulebook-link>
+                Read the Rulebook
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 10. SEND A RAVEN (FOOTER) ==================== -->
+    <footer id="contact" class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand-lockup">
+            <img
+              src="assets/images/crest-logo.svg"
+              alt="HackXelerate 2027 Crest"
+              class="brand-crest"
+              width="40"
+              height="40"
+            />
+            <span class="brand-text">
+              <span class="brand-title">HackXelerate 2027</span>
+              <span class="brand-sub">Dept. of CSBS &bull; KPRIET</span>
+            </span>
+          </div>
+          <p class="footer-address">
+            KPR Institute of Engineering and Technology,<br />
+            Avinashi Road, Arasur, Coimbatore &ndash; 641407, Tamil Nadu.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Navigate</h3>
+          <ul class="footer-list">
+            <li><a href="#about">About</a></li>
+            <li><a href="#event-details">Royal Summons</a></li>
+            <li><a href="#why-participate">Why Participate</a></li>
+            <li><a href="#gallery">Chronicle</a></li>
+            <li><a href="#event-journey">Event Journey</a></li>
+            <li><a href="#rules">Rules</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Coordinators</h3>
+          <ul class="footer-list footer-contacts" id="coordinators-list">
+            <li>Student Coordinators &mdash; <em>Updating from 2027 Rulebook</em></li>
+            <li>Faculty Advisors &mdash; <em>Dept. of CSBS, KPRIET</em></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Official Ravens</h3>
+          <ul class="footer-list">
+            <li>
+              <a href="mailto:hackxelerate@gmail.com">hackxelerate@gmail.com</a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/kprietonline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @kprietonline
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/vyabhatech"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @vyabhatech
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://dossier.events/event/01a225f5-079e-7592-a199-fd4dee6158ae?src=copy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Dossier Registration Portal
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <p>&copy; 2027 HackXelerate &bull; Department of CSBS, KPR Institute of Engineering and Technology.</p>
+          <p class="footer-theme-tag">Forged in HTML5, CSS3 &amp; Vanilla JS</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== LIGHTBOX MODAL (GALLERY) ==================== -->
+    <div
+      class="lightbox"
+      id="gallery-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-caption"
+      hidden
+    >
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <div class="lightbox-content">
+        <button
+          type="button"
+          class="lightbox-close"
+          id="lightbox-close-btn"
+          aria-label="Close gallery preview"
+          data-lightbox-close
+        >
+          &times;
+        </button>
+        <div class="lightbox-media" id="lightbox-media"></div>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    </div>
+
+    <!-- Vanilla JS Modules (defer works seamlessly on both HTTP servers and file://) -->
+    <script defer src="js/config.js"></script>
+    <script defer src="js/navigation.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/countdown.js"></script>
+    <script defer src="js/agenda.js"></script>
+    <script defer src="js/rules.js"></script>
+    <script defer src="js/faq.js"></script>
+    <script defer src="js/effects.js"></script>
+    <script defer src="js/main.js"></script>
+  </body>
+</html>

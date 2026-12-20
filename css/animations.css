@@ -1,0 +1,204 @@
+/* ==========================================================================
+   HackXelerate 2027 — Atmospheric Fog, Fire, Slow Zoom & Reveal Animations
+   ========================================================================== */
+
+/* Slow Cinematic Hero Background Zoom */
+.hero-bg-zoom {
+  animation: heroSlowZoom 28s ease-in-out infinite alternate;
+}
+
+@keyframes heroSlowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+/* Gold Glowing Title Breath */
+.hero-title-main {
+  animation: titleGoldGlow 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes titleGoldGlow {
+  0% {
+    filter: drop-shadow(0 6px 24px rgba(198, 161, 91, 0.26)) drop-shadow(0 18px 42px rgba(0, 0, 0, 0.95));
+  }
+  100% {
+    filter: drop-shadow(0 8px 38px rgba(224, 191, 126, 0.48)) drop-shadow(0 18px 42px rgba(0, 0, 0, 0.95));
+  }
+}
+
+/* Atmospheric Fog Drift */
+.realm-fog,
+.hero-fog-top,
+.hero-fog-bottom {
+  animation: fogDrift 26s ease-in-out infinite alternate;
+}
+
+.hero-fog-bottom {
+  animation-duration: 32s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes fogDrift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.02);
+    opacity: 0.9;
+  }
+}
+
+/* Equalizer Bars */
+.audio-toggle.is-playing .audio-bar {
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+
+.audio-toggle.is-playing .audio-bar:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.audio-toggle.is-playing .audio-bar:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.audio-toggle.is-playing .audio-bar:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+@keyframes eqPulse {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 13px;
+  }
+}
+
+/* Hero Initial Entrance Choreography */
+.reveal-on-load {
+  animation: fadeSlideUp 0.95s var(--ease-royal) both;
+}
+
+.reveal-on-load:nth-child(1) {
+  animation-delay: 0.08s;
+}
+
+.reveal-on-load:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.reveal-on-load:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.reveal-on-load:nth-child(4) {
+  animation-delay: 0.42s;
+}
+
+.reveal-on-load:nth-child(5) {
+  animation-delay: 0.52s;
+}
+
+.reveal-on-load:nth-child(6) {
+  animation-delay: 0.64s;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.78s var(--ease-royal),
+    transform 0.78s var(--ease-royal);
+}
+
+.reveal-left {
+  transform: translateX(-28px);
+}
+
+.reveal-right {
+  transform: translateX(28px);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.08s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.16s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.24s;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Scroll Cue Pulse */
+.scroll-cue-line {
+  animation: scrollDrop 2.4s ease-in-out infinite;
+}
+
+@keyframes scrollDrop {
+  0% {
+    transform: scaleY(0.4);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.35;
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-bg-zoom,
+  .hero-title-main,
+  .realm-fog,
+  .hero-fog-top,
+  .hero-fog-bottom,
+  .audio-bar,
+  .scroll-cue-line {
+    animation: none !important;
+  }
+
+  .reveal,
+  .reveal-on-load {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
