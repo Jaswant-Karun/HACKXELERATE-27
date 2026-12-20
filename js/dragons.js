@@ -1,8 +1,8 @@
 /**
- * HackXelerate 2027 — Articulated Photorealistic Dragon Flight Engine
- * Renders segmented dragon-body & dragon-wings RGBA textures onto Canvas
- * with asymmetric wingbeats, body lift heave, trailing tail sine wave,
- * smooth curved flight paths, cloud occlusion fades, and IntersectionObserver pausing.
+ * HackXelerate 2027 — Unified Continuous-Mesh Dragon Flight Engine
+ * Renders ONE single unbroken, full-anatomy dragon texture (dragon-complete.webp)
+ * with continuous C1 grid deformation so wings, shoulder joints, membranes,
+ * torso, and spiked tail animate together seamlessly with zero cuts or gaps.
  */
 (function () {
   const prefersReducedMotion = () =>
@@ -18,7 +18,7 @@
       baseY: 0.22,
       arcAmp: 0.055,
       beatSpeed: 3.1,
-      opacity: 0.72,
+      opacity: 0.78,
       startProgress: 0.18,
     },
     about: {
@@ -29,7 +29,7 @@
       baseY: 0.16,
       arcAmp: 0.04,
       beatSpeed: 3.5,
-      opacity: 0.56,
+      opacity: 0.58,
       startProgress: 0.62,
     },
     journey: {
@@ -40,7 +40,7 @@
       baseY: 0.18,
       arcAmp: 0.045,
       beatSpeed: 3.4,
-      opacity: 0.48,
+      opacity: 0.5,
       startProgress: 0.35,
     },
     bounty: {
@@ -51,7 +51,7 @@
       baseY: 0.29,
       arcAmp: 0.05,
       beatSpeed: 2.85,
-      opacity: 0.78,
+      opacity: 0.84,
       startProgress: 0.28,
     },
     register: {
@@ -62,7 +62,7 @@
       baseY: 0.18,
       arcAmp: 0.04,
       beatSpeed: 3.25,
-      opacity: 0.72,
+      opacity: 0.74,
       startProgress: 0.42,
     },
     footer: {
@@ -73,10 +73,15 @@
       baseY: 0.3,
       arcAmp: 0.035,
       beatSpeed: 3.3,
-      opacity: 0.44,
+      opacity: 0.46,
       startProgress: 0.54,
     },
   };
+
+  function smoothstep(e0, e1, val) {
+    const t = Math.max(0, Math.min(1, (val - e0) / (e1 - e0)));
+    return t * t * (3 - 2 * t);
+  }
 
   function loadImage(src) {
     return new Promise((resolve, reject) => {
@@ -91,17 +96,16 @@
     const canvases = [...document.querySelectorAll("[data-dragon-preset]")];
     if (!canvases.length) return;
 
-    Promise.all([
-      loadImage("assets/images/scenes/dragon-body.webp"),
-      loadImage("assets/images/scenes/dragon-wings.webp"),
-    ])
-      .then(([bodyImg, wingsImg]) => {
-        const tw = bodyImg.naturalWidth;
-        const th = bodyImg.naturalHeight;
-        const shoulderX = tw * 0.52;
-        const shoulderY = th * 0.59;
-        const tailSplitX = Math.round(tw * 0.38);
-        const tailSlices = 5;
+    loadImage("assets/images/scenes/dragon-complete.webp")
+      .then((dragonImg) => {
+        const tw = dragonImg.naturalWidth;
+        const th = dragonImg.naturalHeight;
+        const COLS = 20;
+        const ROWS = 12;
+
+        // Reusable typed vertex arrays to avoid per-frame GC allocations
+        const gridX = Array.from({ length: ROWS + 1 }, () => new Float32Array(COLS + 1));
+        const gridY = Array.from({ length: ROWS + 1 }, () => new Float32Array(COLS + 1));
 
         const isReduced = prefersReducedMotion();
         const controllers = [];
@@ -113,14 +117,16 @@
           if (!ctx) return;
 
           const state = {
+            presetKey,
             canvas,
             ctx,
             cfg,
             width: 0,
             height: 0,
             visible: false,
+            locked: false,
             progress: cfg.startProgress,
-            wingPhase: cfg.startProgress * 12,
+            wingPhase: cfg.startProgress * 10,
           };
 
           function resize() {
@@ -140,7 +146,7 @@
 
           ctx.clearRect(0, 0, width, height);
 
-          if (!isReduced) {
+          if (!isReduced && !state.locked) {
             state.wingPhase += dt * cfg.beatSpeed;
             const totalTravel = width + tw * 0.65;
             state.progress = (state.progress + (cfg.speed * dt) / Math.max(480, totalTravel)) % 1;
@@ -150,7 +156,6 @@
           const baseScale = isMobile ? cfg.scaleMobile : cfg.scaleDesktop;
           const dragonW = tw * baseScale;
 
-          // Position along curved sky flight path
           const span = width + dragonW * 1.45;
           const rawX = state.progress * span - dragonW * 0.72;
           const x = cfg.dir === 1 ? rawX : width - rawX;
@@ -160,22 +165,45 @@
           const slopeY = Math.cos(arcTheta) * (height * cfg.arcAmp) * 2 * Math.PI;
           const bankAngle = Math.max(-0.14, Math.min(0.14, (slopeY / span) * 1.25));
 
-          // Subtle natural cloud-band occlusion fade near screen edges & mid-sky drift
           const edgeFade = Math.min(
             1,
             Math.max(0, state.progress * 7),
             Math.max(0, (1 - state.progress) * 7)
           );
-          const cloudMist = 0.86 + 0.14 * Math.cos(state.progress * Math.PI * 3);
+          const cloudMist = 0.88 + 0.12 * Math.cos(state.progress * Math.PI * 3);
 
-          // Asymmetric natural wingbeat + torso heave + pitch
+          // Continuous asymmetric wingbeat phase
           const wp = state.wingPhase;
-          const flapWave = Math.sin(wp) - 0.14 * Math.sin(wp * 2);
-          // Smooth positive scale keeping shoulder joint rooted anatomically behind the spine (0.38 .. 1.06)
-          const wingScaleY = 0.72 + flapWave * 0.3;
-          const wingPitch = Math.cos(wp) * 0.065;
-          const bodyLift = -Math.sin(wp) * 7 * baseScale;
+          const flap = Math.sin(wp) - 0.14 * Math.sin(wp * 2);
+          const bodyLift = -Math.sin(wp) * 7.5 * baseScale;
           const bodyPitch = Math.cos(wp) * 0.032;
+
+          // Compute seamless deformed mesh vertices anchored at both shoulder sockets
+          for (let r = 0; r <= ROWS; r += 1) {
+            const v = r / ROWS;
+            for (let c = 0; c <= COLS; c += 1) {
+              const u = c / COLS;
+
+              // Head armor protection keeps skull proportions undistorted
+              const headGuard =
+                smoothstep(0.58, 0.66, u) *
+                smoothstep(0.86, 0.76, u) *
+                smoothstep(0.36, 0.48, v);
+
+              const wingHeight = smoothstep(0.52, 0.12, v) * (1 - 0.88 * headGuard);
+              const spanWeight = 0.25 + 0.75 * smoothstep(0.05, 0.44, Math.abs(u - 0.54));
+
+              // Trailing tail wave behind rear spine (u < 0.42, v > 0.40)
+              const tailWeight = smoothstep(0.42, 0.04, u) * smoothstep(0.4, 0.62, v);
+              const tailWave = Math.sin(wp - (0.42 - u) * 5.2) * 0.036 * tailWeight;
+
+              const dyNorm = flap * 0.165 * wingHeight * spanWeight + tailWave;
+              const dxNorm = -flap * 0.022 * Math.sign(u - 0.54) * wingHeight * spanWeight;
+
+              gridX[r][c] = (u + dxNorm - 0.5) * tw;
+              gridY[r][c] = (v + dyNorm - 0.5) * th;
+            }
+          }
 
           ctx.save();
           ctx.globalAlpha = cfg.opacity * edgeFade * cloudMist;
@@ -184,47 +212,36 @@
           ctx.rotate(bankAngle + bodyPitch);
           ctx.scale(baseScale, baseScale);
 
-          // Subtle ambient drop shadow under dragon in flight
           ctx.shadowColor = "rgba(4, 6, 10, 0.55)";
-          ctx.shadowBlur = 18;
-          ctx.shadowOffsetY = 12;
+          ctx.shadowBlur = 16;
+          ctx.shadowOffsetY = 10;
 
-          // 1. Draw articulated wings FIRST, pivoted at shoulder socket so wing root stays tucked cleanly behind body
-          ctx.save();
-          ctx.translate(shoulderX - tw / 2, shoulderY - th / 2);
-          ctx.rotate(wingPitch);
-          ctx.scale(1, Math.max(0.32, wingScaleY));
-          ctx.drawImage(
-            wingsImg,
-            0, 0, tw, th,
-            -shoulderX, -shoulderY, tw, th
-          );
-          ctx.restore();
+          const cellSrcW = tw / COLS;
+          const cellSrcH = th / ROWS;
 
-          // 2. Draw articulated trailing tail in 5 wave-lagged slices ON TOP (left 38%)
-          const sliceW = tailSplitX / tailSlices;
-          for (let s = 0; s < tailSlices; s += 1) {
-            const sx = s * sliceW;
-            const tailDist = 1 - s / tailSlices;
-            const waveY = Math.sin(wp - tailDist * 1.75) * (14 * tailDist);
-            ctx.drawImage(
-              bodyImg,
-              sx, 0, sliceW + 1.5, th,
-              sx - tw / 2, -th / 2 + waveY, sliceW + 1.5, th
-            );
+          // Render continuous quad strips with slight subpixel overlap (+0.9px) so zero seams can form
+          for (let r = 0; r < ROWS; r += 1) {
+            const sy = r * cellSrcH;
+            for (let c = 0; c < COLS; c += 1) {
+              const sx = c * cellSrcW;
+              const dx0 = gridX[r][c];
+              const dy0 = gridY[r][c];
+              const dx1 = gridX[r][c + 1];
+              const dy1 = gridY[r + 1][c];
+              const dw = Math.max(0.5, dx1 - dx0) + 0.9;
+              const dh = Math.max(0.5, dy1 - dy0) + 0.9;
+
+              ctx.drawImage(
+                dragonImg,
+                sx, sy, cellSrcW, cellSrcH,
+                dx0, dy0, dw, dh
+              );
+            }
           }
-
-          // 3. Draw armored chest, shoulder spine, legs, neck & head ON TOP (right 62%)
-          ctx.drawImage(
-            bodyImg,
-            tailSplitX, 0, tw - tailSplitX, th,
-            tailSplitX - tw / 2, -th / 2, tw - tailSplitX, th
-          );
 
           ctx.restore();
         }
 
-        // Only animate canvases currently intersecting the viewport
         if ("IntersectionObserver" in window) {
           const obs = new IntersectionObserver(
             (entries) => {
@@ -245,6 +262,17 @@
             if (isReduced) renderDragonFrame(c, 0);
           });
         }
+
+        window.HX27_Dragons._setFrame = function (presetKey, progress, wingPhase) {
+          controllers
+            .filter((c) => c.presetKey === presetKey)
+            .forEach((c) => {
+              c.locked = true;
+              c.progress = progress;
+              c.wingPhase = wingPhase;
+              renderDragonFrame(c, 0);
+            });
+        };
 
         if (isReduced) {
           controllers.forEach((c) => renderDragonFrame(c, 0));
@@ -276,7 +304,7 @@
         });
       })
       .catch(() => {
-        // Silent graceful fallback if dragon textures are absent
+        // Silent graceful fallback
       });
   }
 
