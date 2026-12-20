@@ -33,7 +33,8 @@
 
     if (!wrapper || !gridEl || !daysEl || !hoursEl || !minsEl || !secsEl) return;
 
-    const targetMs = new Date(config.countdownTarget).getTime();
+    const targetIso = config.countdownTarget || "2027-02-02T00:00:00+05:30";
+    const targetMs = new Date(targetIso).getTime();
     if (Number.isNaN(targetMs)) return;
 
     const completeText = config.countdownCompleteText || "THE BATTLE HAS BEGUN.";
@@ -77,6 +78,8 @@
     }
 
     stopTimer();
+    gridEl.hidden = false;
+    if (completeEl) completeEl.hidden = true;
     tick();
     if (targetMs - Date.now() > 0) {
       intervalId = setInterval(tick, 1000);
@@ -85,4 +88,10 @@
   }
 
   window.HX27_Countdown = { init: initCountdown };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCountdown, { once: true });
+  } else {
+    initCountdown();
+  }
 })();
