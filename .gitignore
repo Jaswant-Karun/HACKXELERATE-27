@@ -1,0 +1,14 @@
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Deployment & Local Environment
+.vercel/
+.env
+.env.*
+node_modules/
