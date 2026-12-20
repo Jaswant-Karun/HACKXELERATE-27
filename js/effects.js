@@ -51,9 +51,9 @@
     });
   }
 
-  function initEmberCanvas() {
+  function initEmberCanvas(canvasId, count) {
     if (prefersReducedMotion() || window.innerWidth < 768) return;
-    const canvas = document.getElementById("ember-canvas");
+    const canvas = document.getElementById(canvasId);
     if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
@@ -63,14 +63,18 @@
     let height = 0;
     let rafId = null;
 
-    const EMBER_COUNT = 34;
+    const EMBER_COUNT = count || 34;
     const embers = [];
 
     function resize() {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      width = canvas.width = parent.clientWidth;
-      height = canvas.height = parent.clientHeight;
+      if (canvasId === "global-ember-canvas") {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      } else {
+        const parent = canvas.parentElement;
+        width = canvas.width = (parent && parent.clientWidth) || window.innerWidth;
+        height = canvas.height = (parent && parent.clientHeight) || window.innerHeight;
+      }
     }
 
     function createEmber(startAtBottom) {
@@ -353,11 +357,42 @@
     initPastEventsGallery();
   }
 
+  function initParallaxScenes() {
+    if (prefersReducedMotion() || window.innerWidth < 1024) return;
+    const layers = document.querySelectorAll("[data-parallax-speed]");
+    if (!layers.length) return;
+
+    let ticking = false;
+    function updateParallax() {
+      ticking = false;
+      layers.forEach((layer) => {
+        const rect = layer.parentElement ? layer.parentElement.getBoundingClientRect() : layer.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
+        const speed = parseFloat(layer.getAttribute("data-parallax-speed")) || 0.1;
+        const offset = (rect.top * speed).toFixed(1);
+        layer.style.transform = `translate3d(0, ${offset}px, 0)`;
+      });
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateParallax);
+        }
+      },
+      { passive: true }
+    );
+  }
+
   window.HX27_Effects = {
     init: function () {
       initScrollReveals();
       initCardTilt();
-      initEmberCanvas();
+      initEmberCanvas("ember-canvas", 28);
+      initEmberCanvas("global-ember-canvas", 22);
+      initParallaxScenes();
       initLightbox();
       initMediaSlots();
     },
