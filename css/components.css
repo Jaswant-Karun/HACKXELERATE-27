@@ -552,6 +552,7 @@
   gap: clamp(0.65rem, 2vw, 1.35rem);
   width: 100%;
   max-width: 820px;
+  margin-top: 0.25rem;
 }
 
 .eyebrow-line {
@@ -579,7 +580,7 @@
 }
 
 .hero-title {
-  margin-top: 0.2rem;
+  margin-top: 0;
   line-height: 1.02;
 }
 
