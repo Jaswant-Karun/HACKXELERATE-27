@@ -2233,9 +2233,9 @@
 }
 
 .throne-cta-heading {
-  font-family: var(--font-ornate);
-  font-size: clamp(1.8rem, 5.5vw, 4.15rem);
-  font-weight: 900;
+  font-family: var(--font-section);
+  font-size: clamp(1.85rem, 5.5vw, 4.25rem);
+  font-weight: 800;
   letter-spacing: 0.07em;
   line-height: 1.05;
   background: linear-gradient(180deg, #fff7e5 0%, var(--parchment) 32%, var(--royal-gold-bright) 68%, var(--royal-gold) 100%);

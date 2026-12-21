@@ -68,7 +68,7 @@
 }
 
 .opportunity-title {
-  font-family: var(--font-display);
+  font-family: var(--font-section);
   font-size: clamp(1.65rem, 4.1vw, 3rem);
   font-weight: 800;
   line-height: 1.08;
