@@ -86,7 +86,16 @@
     const iframe = document.getElementById("venue-map-iframe");
     if (!iframe) return;
     const dataSrc = iframe.getAttribute("data-src");
+    const placeholder = document.getElementById("venue-map-placeholder");
     if (!dataSrc || iframe.getAttribute("src")) return;
+
+    iframe.addEventListener(
+      "load",
+      () => {
+        if (placeholder) placeholder.hidden = true;
+      },
+      { once: true }
+    );
 
     function loadMap() {
       if (iframe.getAttribute("src")) return;
