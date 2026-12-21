@@ -25,7 +25,7 @@
       points: [
         "Event Dates: 2nd February 2027 – 3rd February 2027",
         "Venue: KPR Institute of Engineering and Technology, Coimbatore",
-        "Registration Fee: ₹600 per participant",
+        "Registration Fee: ₹600 + taxes per participant",
         "Team Size: To Be Announced (official updates sent to team leaders)",
       ],
       jumpHref: "#event-details",
@@ -77,7 +77,7 @@
       body: "Your ideas, your kingdom, your legacy. Step forward with your team and claim your place at HackXelerate '27 on Dossier.",
       points: [
         "Confirmed Dates: 2–3 February 2027 • KPRIET, Coimbatore.",
-        "Registration Fee: ₹600 per participant via official Dossier event portal.",
+        "Registration Fee: ₹600 + taxes per participant via official Dossier event portal.",
         "No internal forms — all official entries redirect directly to Dossier.",
       ],
       jumpHref: "#register",

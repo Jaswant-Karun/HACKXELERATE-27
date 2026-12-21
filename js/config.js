@@ -29,9 +29,9 @@ window.HX27_CONFIG = {
     datesDisplay: "2nd February 2027 – 3rd February 2027",
     datesShort: "2–3 FEBRUARY 2027",
     datesTitleCase: "2–3 February 2027",
-    registrationFee: "₹600 per participant",
-    registrationFeeShort: "₹600",
-    registrationFeeHero: "REGISTRATION FEE: ₹600",
+    registrationFee: "₹600 + taxes per participant",
+    registrationFeeShort: "₹600 + taxes",
+    registrationFeeHero: "REGISTRATION FEE: ₹600 + TAXES",
 
     // Editable Unannounced Fields (null renders as "To Be Announced")
     teamSize: null,
