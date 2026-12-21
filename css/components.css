@@ -2478,6 +2478,58 @@
   gap: 0.6rem;
 }
 
+.footer-contacts {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.contact-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  clip-path: var(--bevel-sm);
+  border: 1px solid var(--border-gold);
+  background: rgba(18, 24, 34, 0.8);
+  color: var(--parchment);
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.contact-pill:hover,
+.contact-pill:focus-visible {
+  border-color: var(--royal-gold-bright);
+  background: rgba(198, 161, 91, 0.12);
+}
+
+.contact-pill-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-ivory);
+}
+
+.contact-pill-left svg {
+  width: 15px;
+  height: 15px;
+  color: var(--royal-gold-bright);
+  flex-shrink: 0;
+}
+
+.contact-pill-num {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--royal-gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
 .social-pill,
 .social-placeholder-pill {
   display: inline-flex;

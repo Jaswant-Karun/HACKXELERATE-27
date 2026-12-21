@@ -38,6 +38,12 @@ window.HX27_CONFIG = {
     registrationDeadline: null,
   },
 
+  contacts: [
+    { name: "Yazhini M", phone: "9845266374", tel: "+919845266374" },
+    { name: "Nethra L", phone: "9345833594", tel: "+919345833594" },
+    { name: "Dharaneesh T R", phone: "7200892702", tel: "+917200892702" },
+  ],
+
   rulebook: {
     path: "assets/docs/HackXelerate-2027-Rulebook.pdf",
     filename: "HackXelerate-2027-Rulebook.pdf",
