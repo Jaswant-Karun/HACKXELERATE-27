@@ -42,6 +42,7 @@
   --border-iron: rgba(245, 240, 230, 0.09);
 
   /* Medieval Typography Scale */
+  --font-hero: "Alverata", "Bona Nova SC", "Cinzel", Georgia, serif;
   --font-ornate: "Cinzel Decorative", "Cinzel", Georgia, serif;
   --font-display: "Cinzel", Georgia, "Times New Roman", serif;
   --font-editorial: "Cormorant Garamond", Georgia, serif;
