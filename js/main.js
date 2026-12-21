@@ -92,11 +92,19 @@
     if (window.HX27_Navigation) window.HX27_Navigation.init();
     if (window.HX27_Audio) window.HX27_Audio.init();
     if (window.HX27_Countdown) window.HX27_Countdown.init();
-    if (window.HX27_Board) window.HX27_Board.init();
-    if (window.HX27_Bounty) window.HX27_Bounty.init();
-    if (window.HX27_Dragons) window.HX27_Dragons.init();
-    if (window.HX27_Rules) window.HX27_Rules.init();
-    if (window.HX27_FAQ) window.HX27_FAQ.init();
-    if (window.HX27_Effects) window.HX27_Effects.init();
+
+    // Yield after first hero paint before hydrating lower-page sections & ambient layers
+    const initDeferredFeatures = () => {
+      if (window.HX27_Board) window.HX27_Board.init();
+      if (window.HX27_Bounty) window.HX27_Bounty.init();
+      if (window.HX27_Dragons) window.HX27_Dragons.init();
+      if (window.HX27_Rules) window.HX27_Rules.init();
+      if (window.HX27_FAQ) window.HX27_FAQ.init();
+      if (window.HX27_Effects) window.HX27_Effects.init();
+    };
+
+    requestAnimationFrame(() => {
+      setTimeout(initDeferredFeatures, 0);
+    });
   });
 })();

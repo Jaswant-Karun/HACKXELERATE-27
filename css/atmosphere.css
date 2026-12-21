@@ -285,8 +285,14 @@
     animation: none;
   }
 
+  .global-ember-canvas,
   .section-dragon-canvas {
     display: none;
+  }
+
+  body.is-hero-offscreen .mobile-dragon-sprite,
+  body.is-hero-offscreen .mobile-ember {
+    animation-play-state: paused;
   }
 
   .scene-photo {

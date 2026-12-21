@@ -220,6 +220,40 @@
   transform: translate3d(0, 0, 0);
 }
 
+/* Lightweight Heading Reveal (480ms single settle on viewport entry) */
+.section-header.reveal,
+.opportunity-header.reveal,
+.bounty-header.reveal,
+.venue-header.reveal {
+  transform: translate3d(0, 14px, 0) scale(0.985);
+  transition:
+    opacity 480ms var(--ease-royal),
+    transform 480ms var(--ease-royal);
+}
+
+.section-header.reveal .section-title,
+.opportunity-header.reveal .opportunity-title,
+.bounty-header.reveal .bounty-title,
+.venue-header.reveal .venue-title {
+  letter-spacing: 0.1em;
+  transition: letter-spacing 520ms var(--ease-royal);
+}
+
+.section-header.reveal.is-visible,
+.opportunity-header.reveal.is-visible,
+.bounty-header.reveal.is-visible,
+.venue-header.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.section-header.reveal.is-visible .section-title,
+.opportunity-header.reveal.is-visible .opportunity-title,
+.bounty-header.reveal.is-visible .bounty-title,
+.venue-header.reveal.is-visible .venue-title {
+  letter-spacing: 0.06em;
+}
+
 /* Section-by-Section Chapter Fade (Desktop & Mobile) */
 @keyframes chapterFadeIn {
   from {
@@ -328,11 +362,19 @@
   .section-fade.is-section-visible > .bounty-bg-layer,
   .section-fade.is-section-visible > .footer-skyline-backdrop,
   .section-fade.is-section-visible > .journey-map-bg {
-    animation-duration: 0.56s;
+    animation-duration: 0.48s;
   }
 
   .section-fade.is-section-visible > .container {
-    animation-duration: 0.56s, 0.56s;
+    animation-duration: 0.48s, 0.48s;
+  }
+
+  .section-header.reveal .section-title,
+  .opportunity-header.reveal .opportunity-title,
+  .bounty-header.reveal .bounty-title,
+  .venue-header.reveal .venue-title {
+    letter-spacing: 0.06em;
+    transition: none;
   }
 
   .reveal-left,

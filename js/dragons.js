@@ -93,24 +93,24 @@
   }
 
   function mountMobileDragons(canvases) {
-    // On mobile (<768px), replace 6 canvas mesh RAF loops with 2 lightweight GPU-gliding WebP silhouettes
-    canvases.forEach((canvas) => {
-      const preset = canvas.getAttribute("data-dragon-preset");
-      if (preset !== "hero" && preset !== "bounty") return;
-      const host = canvas.parentElement;
-      if (!host || host.querySelector(".mobile-dragon-sprite")) return;
+    // On mobile (<768px), show only ONE subtle distant dragon silhouette in Hero
+    const heroCanvas = canvases.find(
+      (canvas) => canvas.getAttribute("data-dragon-preset") === "hero"
+    );
+    if (!heroCanvas) return;
+    const host = heroCanvas.parentElement;
+    if (!host || host.querySelector(".mobile-dragon-sprite")) return;
 
-      const img = document.createElement("img");
-      img.src = "assets/images/scenes/dragon-mobile.webp";
-      img.alt = "";
-      img.width = 420;
-      img.height = 230;
-      img.decoding = "async";
-      img.loading = preset === "hero" ? "eager" : "lazy";
-      img.setAttribute("aria-hidden", "true");
-      img.className = `mobile-dragon-sprite mobile-dragon-sprite--${preset}`;
-      host.insertBefore(img, canvas);
-    });
+    const img = document.createElement("img");
+    img.src = "assets/images/scenes/dragon-mobile.webp";
+    img.alt = "";
+    img.width = 420;
+    img.height = 230;
+    img.decoding = "async";
+    img.loading = "lazy";
+    img.setAttribute("aria-hidden", "true");
+    img.className = "mobile-dragon-sprite mobile-dragon-sprite--hero";
+    host.insertBefore(img, heroCanvas);
   }
 
   function initDragons() {

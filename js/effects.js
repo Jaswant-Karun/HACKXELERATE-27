@@ -487,8 +487,25 @@
     );
   }
 
+  function initHeroOffscreenPause() {
+    if (window.innerWidth >= 768 || !("IntersectionObserver" in window)) return;
+    const hero = document.getElementById("home");
+    if (!hero) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          document.body.classList.toggle("is-hero-offscreen", !entry.isIntersecting);
+        });
+      },
+      { threshold: 0 }
+    );
+    obs.observe(hero);
+  }
+
   window.HX27_Effects = {
     init: function () {
+      initHeroOffscreenPause();
       initSectionFades();
       initScrollReveals();
       initVenueMap();
