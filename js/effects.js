@@ -82,6 +82,36 @@
     if (window.location.hash) revealAnchorTarget(window.location.hash);
   }
 
+  function initVenueMap() {
+    const iframe = document.getElementById("venue-map-iframe");
+    if (!iframe) return;
+    const dataSrc = iframe.getAttribute("data-src");
+    if (!dataSrc || iframe.getAttribute("src")) return;
+
+    function loadMap() {
+      if (iframe.getAttribute("src")) return;
+      requestAnimationFrame(() => {
+        iframe.setAttribute("src", dataSrc);
+      });
+    }
+
+    if (window.location.hash === "#venue" || !("IntersectionObserver" in window)) {
+      loadMap();
+      return;
+    }
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          obs.disconnect();
+          loadMap();
+        }
+      },
+      { rootMargin: "320px 0px" }
+    );
+    obs.observe(iframe.parentElement || iframe);
+  }
+
   function initCardTilt() {
     if (prefersReducedMotion() || window.innerWidth < 768) return;
     if (window.matchMedia && !window.matchMedia("(pointer: fine)").matches) return;
@@ -452,6 +482,7 @@
     init: function () {
       initSectionFades();
       initScrollReveals();
+      initVenueMap();
       initCardTilt();
       initEmberCanvas("ember-canvas", 28);
       initEmberCanvas("global-ember-canvas", 22);

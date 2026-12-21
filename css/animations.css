@@ -239,17 +239,27 @@
   }
 }
 
-.section-fade {
+.section-fade > .container,
+.section-fade > .section-scene-layer,
+.section-fade > .opportunity-bg-layer,
+.section-fade > .bounty-bg-layer,
+.section-fade > .footer-skyline-backdrop,
+.section-fade > .journey-map-bg {
   opacity: 0;
 }
 
-.section-fade.is-section-visible {
+.section-fade.is-section-visible > .section-scene-layer,
+.section-fade.is-section-visible > .opportunity-bg-layer,
+.section-fade.is-section-visible > .bounty-bg-layer,
+.section-fade.is-section-visible > .footer-skyline-backdrop,
+.section-fade.is-section-visible > .journey-map-bg {
   opacity: 1;
   animation: chapterFadeIn 0.68s var(--ease-royal) both;
 }
 
 .section-fade.is-section-visible > .container {
-  animation: chapterContainerRise 0.68s var(--ease-royal) both;
+  opacity: 1;
+  animation: chapterFadeIn 0.68s var(--ease-royal) both, chapterContainerRise 0.68s var(--ease-royal) both;
 }
 
 /* Iron Throne Fire Aura & Gold CTA Pulse */
@@ -313,12 +323,16 @@
 }
 
 @media (max-width: 767px) {
-  .section-fade.is-section-visible {
+  .section-fade.is-section-visible > .section-scene-layer,
+  .section-fade.is-section-visible > .opportunity-bg-layer,
+  .section-fade.is-section-visible > .bounty-bg-layer,
+  .section-fade.is-section-visible > .footer-skyline-backdrop,
+  .section-fade.is-section-visible > .journey-map-bg {
     animation-duration: 0.56s;
   }
 
   .section-fade.is-section-visible > .container {
-    animation-duration: 0.56s;
+    animation-duration: 0.56s, 0.56s;
   }
 
   .reveal-left,
@@ -424,8 +438,12 @@
 
   .reveal,
   .reveal-on-load,
-  .section-fade,
-  .section-fade.is-section-visible,
+  .section-fade > .container,
+  .section-fade > .section-scene-layer,
+  .section-fade > .opportunity-bg-layer,
+  .section-fade > .bounty-bg-layer,
+  .section-fade > .footer-skyline-backdrop,
+  .section-fade > .journey-map-bg,
   .section-fade.is-section-visible > .container {
     opacity: 1 !important;
     transform: none !important;
