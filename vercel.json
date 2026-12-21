@@ -4,7 +4,11 @@
   "rewrites": [
     {
       "source": "/assets/docs/HackXelerate-2027-Rulebook.pdf",
-      "destination": "/assets/docs/Updated_Rulebook_Team_Size_2_to_4.pdf"
+      "destination": "/assets/docs/KPRIET_Hackathon_Rulebook_Futura.pdf"
+    },
+    {
+      "source": "/assets/docs/Updated_Rulebook_Team_Size_2_to_4.pdf",
+      "destination": "/assets/docs/KPRIET_Hackathon_Rulebook_Futura.pdf"
     }
   ],
   "headers": [

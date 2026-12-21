@@ -45,7 +45,7 @@ window.HX27_CONFIG = {
   ],
 
   rulebook: {
-    path: "assets/docs/Updated_Rulebook_Team_Size_2_to_4.pdf",
+    path: "assets/docs/KPRIET_Hackathon_Rulebook_Futura.pdf",
     filename: "HackXelerate-2027-Rulebook.pdf",
     fileExists: true,
   },
