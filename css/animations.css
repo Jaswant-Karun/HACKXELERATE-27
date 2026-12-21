@@ -220,6 +220,25 @@
   transform: translate3d(0, 0, 0);
 }
 
+/* Section-by-Section Chapter Fade (Desktop & Mobile) */
+.section-fade {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-royal);
+}
+
+.section-fade > .container {
+  transform: translate3d(0, 18px, 0);
+  transition: transform 0.8s var(--ease-royal);
+}
+
+.section-fade.is-section-visible {
+  opacity: 1;
+}
+
+.section-fade.is-section-visible > .container {
+  transform: translate3d(0, 0, 0);
+}
+
 /* Iron Throne Fire Aura & Gold CTA Pulse */
 .throne-fire-glow {
   animation: throneFirePulse 6s ease-in-out infinite alternate;
@@ -281,6 +300,15 @@
 }
 
 @media (max-width: 767px) {
+  .section-fade {
+    transition: opacity 0.65s var(--ease-royal);
+  }
+
+  .section-fade > .container {
+    transform: translate3d(0, 12px, 0);
+    transition: transform 0.65s var(--ease-royal);
+  }
+
   .reveal-left,
   .reveal-right {
     transform: translateY(16px);
@@ -383,7 +411,9 @@
   }
 
   .reveal,
-  .reveal-on-load {
+  .reveal-on-load,
+  .section-fade,
+  .section-fade > .container {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;

@@ -260,10 +260,6 @@
           ctx.rotate(bankAngle + bodyPitch);
           ctx.scale(baseScale, baseScale);
 
-          ctx.shadowColor = "rgba(4, 6, 10, 0.55)";
-          ctx.shadowBlur = 16;
-          ctx.shadowOffsetY = 10;
-
           const cellSrcW = tw / COLS;
           const cellSrcH = th / ROWS;
 

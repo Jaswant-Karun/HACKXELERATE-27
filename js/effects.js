@@ -30,6 +30,58 @@
     targets.forEach((el) => observer.observe(el));
   }
 
+  function initSectionFades() {
+    const sections = [...document.querySelectorAll("main > .section:not(#home), footer.site-footer")];
+    if (sections.length === 0) return;
+
+    if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
+      sections.forEach((sec) => sec.classList.add("is-section-visible"));
+      return;
+    }
+
+    // Batch viewport reads before adding classes so initial load triggers zero forced reflow
+    const vh = window.innerHeight || 800;
+    const initiallyVisible = sections.map((sec) => {
+      const rect = sec.getBoundingClientRect();
+      return rect.top < vh * 0.96 && rect.bottom > 0;
+    });
+
+    sections.forEach((sec, idx) => {
+      sec.classList.add("section-fade");
+      if (initiallyVisible[idx]) {
+        sec.classList.add("is-section-visible");
+      }
+    });
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-section-visible", entry.isIntersecting);
+        });
+      },
+      { threshold: 0, rootMargin: "20px 0px -20px 0px" }
+    );
+
+    sections.forEach((sec) => sectionObserver.observe(sec));
+
+    // Ensure direct anchor navigation reveals target section immediately
+    function revealAnchorTarget(hash) {
+      if (!hash || hash.length < 2) return;
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return;
+      const chapter = target.closest("main > .section, footer.site-footer") || target;
+      chapter.classList.add("is-section-visible");
+    }
+
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (link) revealAnchorTarget(link.getAttribute("href"));
+    });
+
+    window.addEventListener("hashchange", () => revealAnchorTarget(window.location.hash));
+    if (window.location.hash) revealAnchorTarget(window.location.hash);
+  }
+
   function initCardTilt() {
     if (prefersReducedMotion() || window.innerWidth < 768) return;
     if (window.matchMedia && !window.matchMedia("(pointer: fine)").matches) return;
@@ -398,6 +450,7 @@
 
   window.HX27_Effects = {
     init: function () {
+      initSectionFades();
       initScrollReveals();
       initCardTilt();
       initEmberCanvas("ember-canvas", 28);
