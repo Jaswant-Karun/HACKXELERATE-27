@@ -24,7 +24,7 @@
           }
         });
       },
-      { threshold: 0.01, rootMargin: "80px 0px 80px 0px" }
+      { threshold: 0.01, rootMargin: "220px 0px 220px 0px" }
     );
 
     targets.forEach((el) => observer.observe(el));

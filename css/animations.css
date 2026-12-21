@@ -281,6 +281,11 @@
 }
 
 @media (max-width: 767px) {
+  .reveal-left,
+  .reveal-right {
+    transform: translateY(16px);
+  }
+
   .reveal-on-load {
     opacity: 1 !important;
     transform: none !important;
