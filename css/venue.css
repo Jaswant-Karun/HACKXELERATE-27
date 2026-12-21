@@ -206,8 +206,18 @@
   color: #1c130a;
 }
 
+.venue-location-box {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.8rem;
+  border: 1px solid rgba(72, 46, 18, 0.32);
+  background: rgba(255, 248, 232, 0.4);
+}
+
 .venue-location-name {
-  margin-top: 0.65rem;
   font-family: var(--font-display);
   font-size: 0.84rem;
   font-weight: 700;
@@ -216,12 +226,12 @@
 }
 
 .venue-address {
-  margin-top: 0.4rem;
+  margin-top: 0.32rem;
   font-family: var(--font-editorial);
   font-style: normal;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 600;
-  line-height: 1.48;
+  line-height: 1.45;
   color: #2c1e11;
 }
 

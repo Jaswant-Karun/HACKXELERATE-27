@@ -2396,6 +2396,32 @@
   color: var(--text-ash);
 }
 
+.footer-location-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--royal-gold-bright);
+  transition: color var(--transition-fast);
+}
+
+.footer-location-link svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.footer-location-link:hover,
+.footer-location-link:focus-visible {
+  color: var(--parchment);
+  text-decoration: underline;
+}
+
 /* College & CSBS Branding Placeholder Badges */
 .footer-branding-slots {
   display: flex;
