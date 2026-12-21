@@ -33,30 +33,34 @@
     <link rel="icon" type="image/svg+xml" href="assets/images/crest-logo.svg" />
     <link rel="apple-touch-icon" href="assets/images/crest-logo.svg" />
 
-    <!-- Preload Key Visuals for Instant Appearance -->
-    <link rel="preload" as="image" href="assets/images/hero-fallback.jpg" fetchpriority="high" />
-    <link rel="preload" as="image" href="assets/images/banners/about-castle.jpg" />
-    <link rel="preload" as="image" href="assets/images/banners/iron-throne.jpg" />
+    <!-- Preload Responsive Hero LCP Visual Only -->
+    <link
+      rel="preload"
+      as="image"
+      href="assets/images/hero-fallback.webp"
+      imagesrcset="assets/images/hero-fallback-768.webp 768w, assets/images/hero-fallback.webp 1437w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
 
-    <!-- Medieval & Editorial Typography: Cinzel Decorative + Cinzel + Cormorant Garamond + Caveat Handwriting + UI -->
+    <!-- Medieval & Editorial Typography (Trimmed Weights, Non-Render-Blocking Load) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
-    <!-- CSS3 Architecture -->
-    <link rel="stylesheet" href="css/tokens.css?v=2027.10" />
-    <link rel="stylesheet" href="css/base.css?v=2027.10" />
-    <link rel="stylesheet" href="css/components.css?v=2027.13" />
-    <link rel="stylesheet" href="css/board.css?v=2027.10" />
-    <link rel="stylesheet" href="css/opportunity.css?v=2027.10" />
-    <link rel="stylesheet" href="css/bounty.css?v=2027.15" />
-    <link rel="stylesheet" href="css/venue.css?v=2027.15" />
-    <link rel="stylesheet" href="css/atmosphere.css?v=2027.15" />
-    <link rel="stylesheet" href="css/rain.css?v=2027.10" />
-    <link rel="stylesheet" href="css/animations.css?v=2027.10" />
+    <!-- CSS3 Architecture (Combined Minified Bundle built from modular css/*.css sources) -->
+    <link rel="stylesheet" href="css/bundle.min.css?v=2027.17" />
 
     <!-- Validated Event Structured Data (verified official fields only) -->
     <script type="application/ld+json">
@@ -136,7 +140,7 @@
     <!-- ==================== HEADER / NAVIGATION ==================== -->
     <header class="site-header" id="site-header">
       <nav class="nav-shell container" aria-label="Primary Navigation">
-        <a href="#home" class="brand-lockup" aria-label="HackXelerate '27 Home">
+        <a href="#home" class="brand-lockup" aria-label="KPRIET CSBS HackXelerate '27 Home">
           <img
             src="assets/images/crest-logo.svg"
             alt="KPRIET CSBS HackXelerate '27 Crest"
@@ -263,23 +267,24 @@
       <section id="home" class="hero-section">
         <div class="hero-media-layer" aria-hidden="true">
           <div class="hero-bg-zoom">
-            <img
-              id="hero-fallback-img"
-              src="assets/images/hero-fallback.jpg"
-              alt=""
-              class="hero-fallback-img"
-              width="1437"
-              height="787"
-              loading="eager"
-              fetchpriority="high"
-              decoding="sync"
-            />
-            <img
-              src="assets/images/hero-backdrop.svg"
-              alt=""
-              class="hero-backdrop-default"
-              loading="lazy"
-            />
+            <picture>
+              <source
+                type="image/webp"
+                srcset="assets/images/hero-fallback-768.webp 768w, assets/images/hero-fallback.webp 1437w"
+                sizes="100vw"
+              />
+              <img
+                id="hero-fallback-img"
+                src="assets/images/hero-fallback.jpg"
+                alt=""
+                class="hero-fallback-img"
+                width="1437"
+                height="787"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
             <video
               id="hero-bg-video"
               class="hero-video"
@@ -287,7 +292,7 @@
               loop
               playsinline
               preload="none"
-              poster="assets/images/hero-fallback.jpg"
+              data-poster="assets/images/hero-fallback.webp"
               data-video-src="assets/videos/hero-background.mp4"
             ></video>
           </div>
@@ -297,6 +302,13 @@
           <div class="hero-fog-layer hero-fog-top"></div>
           <div class="hero-fog-layer hero-fog-bottom"></div>
           <canvas id="ember-canvas" class="ember-canvas"></canvas>
+          <div class="mobile-embers" aria-hidden="true">
+            <span class="mobile-ember"></span>
+            <span class="mobile-ember"></span>
+            <span class="mobile-ember"></span>
+            <span class="mobile-ember"></span>
+            <span class="mobile-ember"></span>
+          </div>
         </div>
 
         <div class="hero-content container">
@@ -380,7 +392,7 @@
           </blockquote>
         </div>
 
-        <a href="#case-board" class="scroll-cue" aria-label="Scroll to The Royal Mystery Investigation Board">
+        <a href="#case-board" class="scroll-cue" aria-label="Open Case Board — Scroll to Investigation Board">
           <span class="scroll-cue-text">Open Case Board</span>
           <span class="scroll-cue-line" aria-hidden="true"></span>
         </a>
@@ -389,14 +401,23 @@
       <!-- ==================== 1B. THE ROYAL MYSTERY — INVESTIGATION BOARD ==================== -->
       <section id="case-board" class="section case-board-section" aria-labelledby="case-board-heading">
         <div class="section-scene-layer" aria-hidden="true">
-          <img
-            src="assets/images/scenes/war-chamber.jpg"
-            alt=""
-            class="scene-photo scene-photo--war-chamber"
-            data-parallax-speed="0.06"
-            loading="eager"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/images/scenes/war-chamber-640.webp 640w, assets/images/scenes/war-chamber.webp 1344w"
+              sizes="(max-width: 767px) 100vw, 1344px"
+            />
+            <img
+              src="assets/images/scenes/war-chamber.jpg"
+              alt=""
+              class="scene-photo scene-photo--war-chamber"
+              data-parallax-speed="0.06"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <div class="scene-scrim scene-scrim--war-chamber"></div>
           <div class="scene-lighting-warm"></div>
         </div>
@@ -475,11 +496,21 @@
                   >
                     <span class="board-pin board-pin--steel" id="pin-exhibit-a" aria-hidden="true"></span>
                     <div class="exhibit-photo-frame">
-                      <img
-                        src="assets/images/banners/about-castle.jpg"
-                        alt="Exhibit A: Medieval citadel representing HackXelerate '27 at KPRIET"
-                        loading="eager"
-                      />
+                      <picture>
+                        <source
+                          type="image/webp"
+                          srcset="assets/images/banners/about-castle-640.webp 640w, assets/images/banners/about-castle.webp 1342w"
+                          sizes="(max-width: 767px) 88vw, 320px"
+                        />
+                        <img
+                          src="assets/images/banners/about-castle.jpg"
+                          alt="Exhibit A: Medieval citadel representing HackXelerate '27 at KPRIET"
+                          width="1342"
+                          height="687"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </picture>
                       <span class="exhibit-stamp">EXHIBIT A</span>
                     </div>
                     <p class="exhibit-caption">The Venue &bull; KPRIET, Coimbatore</p>
@@ -551,11 +582,21 @@
                   >
                     <span class="board-pin" id="pin-exhibit-b" aria-hidden="true"></span>
                     <div class="exhibit-photo-frame">
-                      <img
-                        src="assets/images/banners/iron-throne.jpg"
-                        alt="Exhibit B: The Iron Throne arena representing final evaluation"
-                        loading="eager"
-                      />
+                      <picture>
+                        <source
+                          type="image/webp"
+                          srcset="assets/images/banners/iron-throne-640.webp 640w, assets/images/banners/iron-throne.webp 1467w"
+                          sizes="(max-width: 767px) 88vw, 320px"
+                        />
+                        <img
+                          src="assets/images/banners/iron-throne.jpg"
+                          alt="Exhibit B: The Iron Throne arena representing final evaluation"
+                          width="1467"
+                          height="822"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </picture>
                       <span class="exhibit-stamp">EXHIBIT B</span>
                     </div>
                     <p class="exhibit-caption">Target: Claim the Iron Throne</p>
@@ -743,14 +784,23 @@
       <!-- ==================== 2. ABOUT SECTION ==================== -->
       <section id="about" class="section realm-section">
         <div class="section-scene-layer" aria-hidden="true">
-          <img
-            src="assets/images/banners/about-castle.jpg"
-            alt=""
-            class="scene-photo scene-photo--about-castle"
-            data-parallax-speed="0.05"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/images/banners/about-castle-640.webp 640w, assets/images/banners/about-castle.webp 1342w"
+              sizes="(max-width: 767px) 100vw, 1342px"
+            />
+            <img
+              src="assets/images/banners/about-castle.jpg"
+              alt=""
+              class="scene-photo scene-photo--about-castle"
+              data-parallax-speed="0.05"
+              width="1342"
+              height="687"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <div class="scene-scrim scene-scrim--about-castle"></div>
           <div class="scene-lighting-warm"></div>
         </div>
@@ -775,25 +825,23 @@
               <svg class="corner-ornament corner-br" aria-hidden="true"><use href="#got-corner"/></svg>
 
               <div class="castle-media-arch">
-                <img
-                  id="about-castle-img"
-                  src="assets/images/banners/about-castle.jpg"
-                  alt="HackXelerate 2027 Medieval Castle"
-                  class="castle-img-uploaded"
-                  width="1342"
-                  height="687"
-                  loading="eager"
-                  decoding="sync"
-                />
-                <img
-                  src="assets/images/realm-citadel.svg"
-                  alt="Medieval Citadel of HackXelerate 2027"
-                  class="castle-img-default"
-                  width="800"
-                  height="960"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="assets/images/banners/about-castle-640.webp 640w, assets/images/banners/about-castle.webp 1342w"
+                    sizes="(max-width: 767px) 92vw, 480px"
+                  />
+                  <img
+                    id="about-castle-img"
+                    src="assets/images/banners/about-castle.jpg"
+                    alt="HackXelerate 2027 Medieval Castle"
+                    class="castle-img-uploaded"
+                    width="1342"
+                    height="687"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
                 <div class="castle-mist-overlay" aria-hidden="true"></div>
               </div>
 
@@ -857,15 +905,22 @@
         aria-labelledby="opportunity-title"
       >
         <div class="opportunity-bg-layer" aria-hidden="true">
-          <img
-            src="assets/images/banners/castle-courtyard-rain.jpg"
-            alt=""
-            class="opportunity-bg-img"
-            width="800"
-            height="800"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/images/banners/castle-courtyard-rain-640.webp 640w, assets/images/banners/castle-courtyard-rain.webp 800w"
+              sizes="100vw"
+            />
+            <img
+              src="assets/images/banners/castle-courtyard-rain.jpg"
+              alt=""
+              class="opportunity-bg-img"
+              width="800"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <div class="opportunity-scrim"></div>
           <div class="opportunity-fog"></div>
         </div>
@@ -1002,15 +1057,22 @@
         aria-labelledby="bounty-title"
       >
         <div class="bounty-bg-layer" aria-hidden="true">
-          <img
-            src="assets/images/banners/castle-courtyard-rain.jpg"
-            alt=""
-            class="bounty-bg-img"
-            width="800"
-            height="800"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/images/banners/castle-courtyard-rain-640.webp 640w, assets/images/banners/castle-courtyard-rain.webp 800w"
+              sizes="100vw"
+            />
+            <img
+              src="assets/images/banners/castle-courtyard-rain.jpg"
+              alt=""
+              class="bounty-bg-img"
+              width="800"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <div class="bounty-scrim"></div>
           <div class="bounty-fog"></div>
           <div class="bounty-dragonfire-glow"></div>
@@ -1121,14 +1183,23 @@
       <!-- ==================== 3. EVENT DETAILS — THE ROYAL SUMMONS ==================== -->
       <section id="event-details" class="section summons-section">
         <div class="section-scene-layer" aria-hidden="true">
-          <img
-            src="assets/images/scenes/storm-citadel.jpg"
-            alt=""
-            class="scene-photo scene-photo--storm-citadel"
-            data-parallax-speed="0.05"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/images/scenes/storm-citadel-640.webp 640w, assets/images/scenes/storm-citadel.webp 1152w"
+              sizes="(max-width: 767px) 100vw, 1152px"
+            />
+            <img
+              src="assets/images/scenes/storm-citadel.jpg"
+              alt=""
+              class="scene-photo scene-photo--storm-citadel"
+              data-parallax-speed="0.05"
+              width="1152"
+              height="896"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <div class="scene-scrim scene-scrim--storm-citadel"></div>
           <div class="scene-lighting-storm"></div>
         </div>
@@ -1261,14 +1332,23 @@
       <!-- ==================== 4. WHY PARTICIPATE — CLAIM YOUR PLACE IN THE KINGDOM ==================== -->
       <section id="why-participate" class="section why-section">
         <div class="section-scene-layer" aria-hidden="true">
-          <img
-            src="assets/images/scenes/grand-hall.jpg"
-            alt=""
-            class="scene-photo scene-photo--grand-hall"
-            data-parallax-speed="0.05"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/images/scenes/grand-hall-640.webp 640w, assets/images/scenes/grand-hall.webp 1344w"
+              sizes="(max-width: 767px) 100vw, 1344px"
+            />
+            <img
+              src="assets/images/scenes/grand-hall.jpg"
+              alt=""
+              class="scene-photo scene-photo--grand-hall"
+              data-parallax-speed="0.05"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <div class="scene-scrim scene-scrim--grand-hall"></div>
           <div class="scene-lighting-warm"></div>
         </div>
@@ -1454,14 +1534,23 @@
       <!-- ==================== 5. THE CHRONICLE (PREVIOUS YEAR GALLERY) ==================== -->
       <section id="gallery" class="section chronicle-section">
         <div class="section-scene-layer" aria-hidden="true">
-          <img
-            src="assets/images/scenes/kingdom-skyline.jpg"
-            alt=""
-            class="scene-photo scene-photo--kingdom-skyline"
-            data-parallax-speed="0.04"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/images/scenes/kingdom-skyline-640.webp 640w, assets/images/scenes/kingdom-skyline.webp 1344w"
+              sizes="(max-width: 767px) 100vw, 1344px"
+            />
+            <img
+              src="assets/images/scenes/kingdom-skyline.jpg"
+              alt=""
+              class="scene-photo scene-photo--kingdom-skyline"
+              data-parallax-speed="0.04"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <div class="scene-scrim scene-scrim--kingdom-skyline"></div>
           <div class="scene-lighting-storm"></div>
         </div>
@@ -1516,17 +1605,40 @@
       <!-- ==================== 6. THE COMPETITION JOURNEY — THE PATH TO THE IRON THRONE ==================== -->
       <section id="event-journey" class="section journey-section">
         <div class="section-scene-layer" aria-hidden="true">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/images/scenes/kingdom-skyline-640.webp 640w, assets/images/scenes/kingdom-skyline.webp 1344w"
+              sizes="(max-width: 767px) 100vw, 1344px"
+            />
+            <img
+              src="assets/images/scenes/kingdom-skyline.jpg"
+              alt=""
+              class="scene-photo scene-photo--kingdom-skyline"
+              data-parallax-speed="0.05"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <div class="scene-scrim scene-scrim--kingdom-skyline"></div>
+        </div>
+        <picture class="journey-map-bg" aria-hidden="true">
+          <source
+            type="image/webp"
+            srcset="assets/images/kingdom-map-480.webp 480w, assets/images/kingdom-map-opt.webp 705w"
+            sizes="100vw"
+          />
           <img
-            src="assets/images/scenes/kingdom-skyline.jpg"
+            src="assets/images/kingdom-map.webp"
             alt=""
-            class="scene-photo scene-photo--kingdom-skyline"
-            data-parallax-speed="0.05"
+            width="705"
+            height="822"
             loading="lazy"
             decoding="async"
           />
-          <div class="scene-scrim scene-scrim--kingdom-skyline"></div>
-        </div>
-        <div class="journey-map-bg" aria-hidden="true"></div>
+        </picture>
         <canvas class="section-dragon-canvas" data-dragon-preset="journey" aria-hidden="true"></canvas>
         <div class="container">
           <div class="section-header reveal">
@@ -1642,14 +1754,23 @@
       <!-- ==================== 7. RULES AND REGULATIONS — THE KING'S DECREE ==================== -->
       <section id="rules" class="section decree-section">
         <div class="section-scene-layer" aria-hidden="true">
-          <img
-            src="assets/images/scenes/war-chamber.jpg"
-            alt=""
-            class="scene-photo scene-photo--council-rules"
-            data-parallax-speed="0.05"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/images/scenes/war-chamber-640.webp 640w, assets/images/scenes/war-chamber.webp 1344w"
+              sizes="(max-width: 767px) 100vw, 1344px"
+            />
+            <img
+              src="assets/images/scenes/war-chamber.jpg"
+              alt=""
+              class="scene-photo scene-photo--council-rules"
+              data-parallax-speed="0.05"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <div class="scene-scrim scene-scrim--council-rules"></div>
           <div class="scene-lighting-warm"></div>
         </div>
@@ -1939,14 +2060,23 @@
       <!-- ==================== 8. MESSAGES FROM THE MAESTERS (FAQ) ==================== -->
       <section id="faq" class="section faq-section">
         <div class="section-scene-layer" aria-hidden="true">
-          <img
-            src="assets/images/scenes/royal-library.jpg"
-            alt=""
-            class="scene-photo scene-photo--royal-library"
-            data-parallax-speed="0.05"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/images/scenes/royal-library-640.webp 640w, assets/images/scenes/royal-library.webp 1344w"
+              sizes="(max-width: 767px) 100vw, 1344px"
+            />
+            <img
+              src="assets/images/scenes/royal-library.jpg"
+              alt=""
+              class="scene-photo scene-photo--royal-library"
+              data-parallax-speed="0.05"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <div class="scene-scrim scene-scrim--royal-library"></div>
           <div class="scene-lighting-warm"></div>
         </div>
@@ -1971,7 +2101,7 @@
                 class="faq-artwork-img"
                 width="420"
                 height="420"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </div>
@@ -2160,25 +2290,23 @@
 
             <!-- Iron Throne Visual & Dragonfire Atmosphere -->
             <div class="throne-visual-layer" aria-hidden="true">
-              <img
-                id="throne-bg-img"
-                src="assets/images/banners/iron-throne.jpg"
-                alt=""
-                class="throne-img-uploaded"
-                width="1467"
-                height="822"
-                loading="eager"
-                decoding="sync"
-              />
-              <img
-                src="assets/images/iron-throne.svg"
-                alt=""
-                class="throne-img-default"
-                width="900"
-                height="720"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/images/banners/iron-throne-640.webp 640w, assets/images/banners/iron-throne.webp 1467w"
+                  sizes="(max-width: 767px) 92vw, 1140px"
+                />
+                <img
+                  id="throne-bg-img"
+                  src="assets/images/banners/iron-throne.jpg"
+                  alt=""
+                  class="throne-img-uploaded"
+                  width="1467"
+                  height="822"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <div class="throne-fire-glow"></div>
               <canvas class="section-dragon-canvas" data-dragon-preset="register" aria-hidden="true"></canvas>
               <div class="throne-vignette"></div>
@@ -2251,14 +2379,23 @@
         aria-labelledby="venue-title"
       >
         <div class="section-scene-layer" aria-hidden="true">
-          <img
-            src="assets/images/scenes/rainy-citadel-street.jpg"
-            alt=""
-            class="scene-photo scene-photo--venue-street"
-            data-parallax-speed="0.05"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/images/scenes/rainy-citadel-street-640.webp 640w, assets/images/scenes/rainy-citadel-street.webp 1344w"
+              sizes="(max-width: 767px) 100vw, 1344px"
+            />
+            <img
+              src="assets/images/scenes/rainy-citadel-street.jpg"
+              alt=""
+              class="scene-photo scene-photo--venue-street"
+              data-parallax-speed="0.05"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <div class="scene-scrim scene-scrim--venue-street"></div>
         </div>
 
@@ -2473,13 +2610,22 @@
     <!-- ==================== 10. MEDIEVAL CITADEL FOOTER ==================== -->
     <footer id="contact" class="site-footer">
       <div class="footer-skyline-backdrop" aria-hidden="true">
-        <img
-          src="assets/images/scenes/kingdom-skyline.jpg"
-          alt=""
-          class="scene-photo scene-photo--kingdom-footer"
-          loading="lazy"
-          decoding="async"
-        />
+        <picture>
+          <source
+            type="image/webp"
+            srcset="assets/images/scenes/kingdom-skyline-640.webp 640w, assets/images/scenes/kingdom-skyline.webp 1344w"
+            sizes="(max-width: 767px) 100vw, 1344px"
+          />
+          <img
+            src="assets/images/scenes/kingdom-skyline.jpg"
+            alt=""
+            class="scene-photo scene-photo--kingdom-footer"
+            width="1344"
+            height="756"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
         <div class="scene-scrim scene-scrim--footer-skyline"></div>
       </div>
       <canvas class="section-dragon-canvas" data-dragon-preset="footer" aria-hidden="true"></canvas>
@@ -2493,6 +2639,8 @@
               class="brand-crest"
               width="44"
               height="44"
+              loading="lazy"
+              decoding="async"
             />
             <span class="brand-text">
               <span class="brand-title">HACKXELERATE &rsquo;27</span>
@@ -2702,16 +2850,16 @@
     </div>
 
     <!-- Vanilla JS Modules (defer works seamlessly on both HTTP servers and file://) -->
-    <script defer src="js/config.js?v=2027.7"></script>
-    <script defer src="js/navigation.js?v=2027.7"></script>
-    <script defer src="js/audio.js?v=2027.7"></script>
-    <script defer src="js/countdown.js?v=2027.7"></script>
-    <script defer src="js/board.js?v=2027.7"></script>
-    <script defer src="js/bounty.js?v=2027.7"></script>
-    <script defer src="js/rules.js?v=2027.7"></script>
-    <script defer src="js/faq.js?v=2027.7"></script>
-    <script defer src="js/effects.js?v=2027.10"></script>
-    <script defer src="js/dragons.js?v=2027.12"></script>
-    <script defer src="js/main.js?v=2027.10"></script>
+    <script defer src="js/config.js?v=2027.17"></script>
+    <script defer src="js/navigation.js?v=2027.17"></script>
+    <script defer src="js/audio.js?v=2027.17"></script>
+    <script defer src="js/countdown.js?v=2027.17"></script>
+    <script defer src="js/board.js?v=2027.17"></script>
+    <script defer src="js/bounty.js?v=2027.17"></script>
+    <script defer src="js/rules.js?v=2027.17"></script>
+    <script defer src="js/faq.js?v=2027.17"></script>
+    <script defer src="js/effects.js?v=2027.17"></script>
+    <script defer src="js/dragons.js?v=2027.17"></script>
+    <script defer src="js/main.js?v=2027.17"></script>
   </body>
 </html>

@@ -123,7 +123,7 @@
   background:
     linear-gradient(to right, rgba(205, 182, 140, 0.14) 1px, transparent 1px) 0 0 / 56px 56px,
     linear-gradient(to bottom, rgba(205, 182, 140, 0.14) 1px, transparent 1px) 0 0 / 56px 56px,
-    url("../assets/images/kingdom-map.webp") center / cover no-repeat,
+    url("../assets/images/kingdom-map-480.webp") center / cover no-repeat,
     #d5bf94;
   filter: sepia(0.55) contrast(1.06) brightness(0.76);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
@@ -707,6 +707,13 @@
 
 /* ---------- Tablet & Desktop Spatial Investigation Board Grid ---------- */
 @media (min-width: 768px) {
+  .board-map-backdrop {
+    background-image:
+      linear-gradient(to right, rgba(205, 182, 140, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(205, 182, 140, 0.14) 1px, transparent 1px),
+      url("../assets/images/kingdom-map-opt.webp");
+  }
+
   .board-magnifier-badge {
     display: block;
   }
@@ -946,5 +953,48 @@
   .board-doc,
   .date-slip {
     transition: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .mystery-board-frame {
+    border-width: 5px;
+    padding: 0.75rem;
+  }
+
+  .mystery-board-canvas {
+    padding: 0.85rem 0.65rem;
+    min-height: 0;
+  }
+
+  .board-map-note {
+    font-size: 0.95rem;
+  }
+
+  .board-thread-line {
+    filter: none;
+  }
+
+  .board-threads-svg.has-focus .board-thread-line.is-active {
+    filter: none;
+  }
+
+  .dossier-backdrop {
+    backdrop-filter: none;
+    background: rgba(5, 7, 10, 0.92);
+  }
+
+  .tilt-left-sm,
+  .tilt-left-md {
+    transform: rotate(-0.6deg);
+  }
+
+  .tilt-right-sm,
+  .tilt-right-md {
+    transform: rotate(0.6deg);
+  }
+
+  .board-notes-cluster {
+    grid-template-columns: 1fr;
   }
 }

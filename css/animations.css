@@ -275,16 +275,79 @@
   }
 }
 
-/* Mobile Performance: Pause continuous ambient background animations below 768px */
+/* Lightweight CSS-only Embers for Mobile Hero (<768px) */
+.mobile-embers {
+  display: none;
+}
+
 @media (max-width: 767px) {
+  .reveal-on-load {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .hero-title-main {
+    animation: none !important;
+    filter: drop-shadow(0 4px 14px rgba(198, 161, 91, 0.34));
+  }
+
   .hero-bg-zoom,
   .hero-vignette,
   .hero-countdown,
   .realm-fog,
   .hero-fog-top,
   .hero-fog-bottom,
-  .throne-fire-glow {
+  .throne-fire-glow,
+  .btn-royal-gold-glow {
     animation: none !important;
+  }
+
+  .hero-bg-zoom {
+    will-change: auto !important;
+  }
+
+  .mobile-embers {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .mobile-ember {
+    position: absolute;
+    bottom: -12px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #e0bf7e;
+    opacity: 0;
+    animation: mobileEmberRise 7s linear infinite;
+  }
+
+  .mobile-ember:nth-child(1) { left: 14%; animation-delay: 0s; animation-duration: 6.5s; }
+  .mobile-ember:nth-child(2) { left: 32%; animation-delay: 1.8s; animation-duration: 7.5s; background: #c95244; }
+  .mobile-ember:nth-child(3) { left: 54%; animation-delay: 0.7s; animation-duration: 6.8s; }
+  .mobile-ember:nth-child(4) { left: 73%; animation-delay: 2.9s; animation-duration: 8s; background: #a8c0d8; }
+  .mobile-ember:nth-child(5) { left: 86%; animation-delay: 1.2s; animation-duration: 7.2s; }
+}
+
+@keyframes mobileEmberRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(14px, -72vh, 0) scale(0.35);
+    opacity: 0;
   }
 }
 
@@ -305,8 +368,13 @@
   .btn-royal-gold-glow,
   .audio-bar,
   .scroll-cue-line,
-  .countdown-value.is-ticking {
+  .countdown-value.is-ticking,
+  .mobile-ember {
     animation: none !important;
+  }
+
+  .mobile-embers {
+    display: none !important;
   }
 
   .reveal,

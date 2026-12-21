@@ -1592,11 +1592,18 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: url("../assets/images/kingdom-map.webp") center / cover no-repeat;
   opacity: 0.1;
   -webkit-mask-image: radial-gradient(ellipse 86% 78% at 50% 50%, #000 32%, transparent 86%);
   mask-image: radial-gradient(ellipse 86% 78% at 50% 50%, #000 32%, transparent 86%);
   pointer-events: none;
+  overflow: hidden;
+}
+
+.journey-map-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .westeros-journey-map {
@@ -2691,5 +2698,107 @@
 
   .mobile-menu-btn {
     display: none;
+  }
+}
+
+/* ---------- Mobile GPU, Typography & Touch Optimizations (<768px) ---------- */
+@media (max-width: 767px) {
+  .site-header.is-scrolled,
+  .mobile-drawer-backdrop,
+  .hero-countdown,
+  .lightbox-backdrop,
+  .throne-summary-pill {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .hero-countdown {
+    background: linear-gradient(175deg, rgba(14, 19, 28, 0.94) 0%, rgba(8, 11, 16, 0.98) 100%);
+    padding: 0.95rem 0.85rem 1.05rem;
+  }
+
+  .hero-fog-layer {
+    filter: none;
+    opacity: 0.65;
+  }
+
+  .summons-card,
+  .royal-banner-card,
+  .checkpoint-card {
+    will-change: auto;
+  }
+
+  .hero-section {
+    padding-block: calc(var(--header-height) + 1.5rem) 4rem;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+  }
+
+  .decree-trigger,
+  .faq-question,
+  .btn,
+  .footer-list a {
+    min-height: 44px;
+  }
+
+  .journey-map-bg {
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 0.08;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-title-main {
+    font-size: clamp(1.38rem, 7vw, 1.95rem);
+    letter-spacing: 0.03em;
+  }
+
+  .hero-tagline {
+    font-size: 0.86rem;
+    letter-spacing: 0.14em;
+  }
+
+  .countdown-heading {
+    letter-spacing: 0.14em;
+    gap: 0.45rem;
+  }
+
+  .countdown-heading::before,
+  .countdown-heading::after {
+    width: 14px;
+  }
+
+  .journey-spine {
+    left: 22px;
+  }
+
+  .checkpoint-medallion {
+    left: 0;
+    width: 44px;
+    height: 44px;
+  }
+
+  .checkpoint-medallion svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .journey-checkpoint {
+    padding-left: 58px;
+  }
+
+  .journey-checkpoint::before {
+    left: 44px;
+    width: 14px;
   }
 }

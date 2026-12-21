@@ -116,7 +116,7 @@
   position: relative;
   padding: clamp(1.1rem, 2.6vw, 1.55rem);
   background:
-    url("../assets/images/scenes/bounty-parchment.jpg") center / cover no-repeat,
+    url("../assets/images/scenes/bounty-parchment.webp") center / cover no-repeat,
     #dec493;
   color: #181007;
   box-shadow:
@@ -433,6 +433,16 @@
   .bounty-poster-float {
     animation: none;
     transform: none;
+    filter: none;
+  }
+
+  .bounty-poster {
+    background-image: url("../assets/images/scenes/bounty-parchment-540.webp");
+  }
+
+  .bounty-fog {
+    filter: none;
+    opacity: 0.65;
   }
 }
 

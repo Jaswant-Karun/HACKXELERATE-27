@@ -121,9 +121,25 @@
 }
 
 @media (max-width: 767px) {
-  .rain-sheet--near { opacity: 0.16; }
-  .rain-sheet--mid { opacity: 0.1; }
-  .rain-sheet--far { display: none; }
+  .rain-sheet--near {
+    inset: -12% -10%;
+    top: -12%;
+    left: -10%;
+    width: 120%;
+    height: 124%;
+    opacity: 0.14;
+  }
+
+  .rain-sheet--near::before {
+    will-change: auto;
+    animation-duration: 1.25s;
+  }
+
+  .rain-sheet--mid,
+  .rain-sheet--far,
+  .rain-droplet {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

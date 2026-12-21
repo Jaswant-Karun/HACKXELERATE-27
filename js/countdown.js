@@ -14,10 +14,6 @@
     const formatted = pad(nextValue);
     if (el.textContent !== formatted) {
       el.textContent = formatted;
-      el.classList.remove("is-ticking");
-      // Force minimal reflow for subtle numeral tick transition
-      void el.offsetWidth;
-      el.classList.add("is-ticking");
     }
   }
 

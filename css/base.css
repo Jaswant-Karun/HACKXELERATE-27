@@ -291,3 +291,31 @@ ol {
 .text-winter {
   color: var(--winter-frost);
 }
+
+@media (max-width: 767px) {
+  .realm-fog {
+    filter: none;
+    opacity: 0.72;
+  }
+
+  .container {
+    width: min(100% - 1.5rem, var(--container-max));
+  }
+
+  /* Defer offscreen section layout/paint on mobile until near viewport */
+  #about,
+  #case-opportunity,
+  #bounty,
+  #event-details,
+  #why-participate,
+  #gallery,
+  #event-journey,
+  #rules,
+  #faq,
+  #register,
+  #venue,
+  .site-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
+}

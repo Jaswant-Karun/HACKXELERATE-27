@@ -92,9 +92,35 @@
     });
   }
 
+  function mountMobileDragons(canvases) {
+    // On mobile (<768px), replace 6 canvas mesh RAF loops with 2 lightweight GPU-gliding WebP silhouettes
+    canvases.forEach((canvas) => {
+      const preset = canvas.getAttribute("data-dragon-preset");
+      if (preset !== "hero" && preset !== "bounty") return;
+      const host = canvas.parentElement;
+      if (!host || host.querySelector(".mobile-dragon-sprite")) return;
+
+      const img = document.createElement("img");
+      img.src = "assets/images/scenes/dragon-mobile.webp";
+      img.alt = "";
+      img.width = 420;
+      img.height = 230;
+      img.decoding = "async";
+      img.loading = preset === "hero" ? "eager" : "lazy";
+      img.setAttribute("aria-hidden", "true");
+      img.className = `mobile-dragon-sprite mobile-dragon-sprite--${preset}`;
+      host.insertBefore(img, canvas);
+    });
+  }
+
   function initDragons() {
     const canvases = [...document.querySelectorAll("[data-dragon-preset]")];
     if (!canvases.length) return;
+
+    if (window.innerWidth < 768) {
+      mountMobileDragons(canvases);
+      return;
+    }
 
     loadImage("assets/images/scenes/dragon-complete.webp")
       .then((dragonImg) => {
@@ -116,7 +142,7 @@
           const ctx = canvas.getContext("2d");
           if (!ctx) return;
 
-          const state = {
+          controllers.push({
             presetKey,
             canvas,
             ctx,
@@ -127,18 +153,40 @@
             locked: false,
             progress: cfg.startProgress,
             wingPhase: cfg.startProgress * 10,
-          };
-
-          function resize() {
-            const parent = canvas.parentElement;
-            state.width = canvas.width = (parent && parent.clientWidth) || window.innerWidth;
-            state.height = canvas.height = (parent && parent.clientHeight) || 600;
-          }
-
-          resize();
-          window.addEventListener("resize", resize);
-          controllers.push(state);
+          });
         });
+
+        function resizeAll() {
+          // Batch all layout reads before writing canvas dimensions (eliminates forced reflow)
+          const dims = controllers.map((ctrl) => {
+            const parent = ctrl.canvas.parentElement;
+            return {
+              w: (parent && parent.clientWidth) || window.innerWidth,
+              h: (parent && parent.clientHeight) || 600,
+            };
+          });
+          controllers.forEach((ctrl, idx) => {
+            ctrl.width = ctrl.canvas.width = dims[idx].w;
+            ctrl.height = ctrl.canvas.height = dims[idx].h;
+          });
+        }
+
+        requestAnimationFrame(() => {
+          resizeAll();
+          if (isReduced) {
+            controllers.forEach((c) => renderDragonFrame(c, 0));
+          }
+        });
+
+        let resizeTimer = null;
+        window.addEventListener(
+          "resize",
+          () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => requestAnimationFrame(resizeAll), 120);
+          },
+          { passive: true }
+        );
 
         function renderDragonFrame(state, dt) {
           const { ctx, cfg, width, height } = state;

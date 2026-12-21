@@ -432,6 +432,30 @@
   color: var(--parchment);
 }
 
+@media (max-width: 767px) {
+  .venue-panel-shadow {
+    filter: none;
+    box-shadow: 0 14px 26px rgba(0, 0, 0, 0.76);
+  }
+
+  .venue-parchment--torn-a,
+  .venue-parchment--torn-b {
+    transform: none;
+    clip-path: none;
+    padding: 1.5rem 1.15rem;
+  }
+
+  .venue-map-frame {
+    min-height: 280px;
+  }
+
+  .venue-maps-btn {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+  }
+}
+
 /* ---------- Tablet & Desktop Side-by-Side Layout ---------- */
 @media (min-width: 768px) {
   .venue-panels-grid {

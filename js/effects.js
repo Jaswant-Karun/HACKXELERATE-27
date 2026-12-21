@@ -31,7 +31,7 @@
   }
 
   function initCardTilt() {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || window.innerWidth < 768) return;
     if (window.matchMedia && !window.matchMedia("(pointer: fine)").matches) return;
 
     const cards = document.querySelectorAll("[data-tilt]");
@@ -225,11 +225,21 @@
 
     const heroVideo = document.getElementById("hero-bg-video");
     const mediaConfig = (window.HX27_CONFIG || {}).media || {};
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+    const isMobileViewport = window.innerWidth < 768;
 
-    if (!heroVideo || !mediaConfig.heroVideoEnabled || !mediaConfig.heroVideo || prefersReducedMotion()) {
+    if (
+      !heroVideo ||
+      !mediaConfig.heroVideoEnabled ||
+      !mediaConfig.heroVideo ||
+      isMobileViewport ||
+      saveData ||
+      prefersReducedMotion()
+    ) {
       return;
     }
 
+    heroVideo.poster = heroVideo.getAttribute("data-poster") || mediaConfig.heroFallback || "";
     heroVideo.src = mediaConfig.heroVideo;
 
     const activateVideo = () => {

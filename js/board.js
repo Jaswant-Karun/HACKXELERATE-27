@@ -148,19 +148,24 @@
     const svg = document.getElementById("board-threads-svg");
     if (!canvas || !svg) return;
 
+    // Batch all DOM geometry reads before SVG DOM mutations to prevent forced reflows
     const canvasRect = canvas.getBoundingClientRect();
     if (!canvasRect.width || !canvasRect.height) return;
 
-    svg.setAttribute("viewBox", `0 0 ${canvasRect.width} ${canvasRect.height}`);
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-
+    const measuredEdges = [];
     THREAD_EDGES.forEach((edge) => {
       const fromEl = document.getElementById(edge.from);
       const toEl = document.getElementById(edge.to);
       if (!fromEl || !toEl) return;
+      measuredEdges.push({
+        edge,
+        r1: fromEl.getBoundingClientRect(),
+        r2: toEl.getBoundingClientRect(),
+      });
+    });
 
-      const r1 = fromEl.getBoundingClientRect();
-      const r2 = toEl.getBoundingClientRect();
+    const frag = document.createDocumentFragment();
+    measuredEdges.forEach(({ edge, r1, r2 }) => {
       const x1 = r1.left - canvasRect.left + r1.width / 2;
       const y1 = r1.top - canvasRect.top + r1.height / 2;
       const x2 = r2.left - canvasRect.left + r2.width / 2;
@@ -174,8 +179,12 @@
       path.setAttribute("d", `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
       path.setAttribute("class", `board-thread-line${edge.dashed ? " is-dashed" : ""}`);
       path.dataset.pins = `${edge.from},${edge.to}`;
-      svg.appendChild(path);
+      frag.appendChild(path);
     });
+
+    svg.setAttribute("viewBox", `0 0 ${canvasRect.width} ${canvasRect.height}`);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.appendChild(frag);
   }
 
   function initBoardHoverHighlight() {
@@ -287,24 +296,54 @@
   }
 
   let initialized = false;
+  let hasEnteredViewport = false;
+
+  function scheduleThreadDraw() {
+    if (!hasEnteredViewport) return;
+    requestAnimationFrame(drawCrimsonThreads);
+  }
 
   function initInvestigationBoard() {
-    drawCrimsonThreads();
-    if (initialized) return;
+    if (initialized) {
+      scheduleThreadDraw();
+      return;
+    }
     initialized = true;
 
     initBoardHoverHighlight();
     initDossierModal();
 
-    let resizeTimer = null;
-    window.addEventListener("resize", () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(drawCrimsonThreads, 90);
-    });
+    const boardSection = document.getElementById("case-board");
+    if (boardSection && "IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            hasEnteredViewport = true;
+            obs.disconnect();
+            scheduleThreadDraw();
+          }
+        },
+        { rootMargin: "350px 0px" }
+      );
+      obs.observe(boardSection);
+    } else {
+      hasEnteredViewport = true;
+      window.addEventListener("load", scheduleThreadDraw, { once: true });
+    }
 
-    window.addEventListener("load", drawCrimsonThreads, { once: true });
+    let resizeTimer = null;
+    window.addEventListener(
+      "resize",
+      () => {
+        if (!hasEnteredViewport) return;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(scheduleThreadDraw, 120);
+      },
+      { passive: true }
+    );
+
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(drawCrimsonThreads).catch(() => {});
+      document.fonts.ready.then(scheduleThreadDraw).catch(() => {});
     }
   }
 

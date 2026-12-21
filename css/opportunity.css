@@ -246,6 +246,31 @@
 }
 
 /* ---------- Responsive Grid Breakpoints ---------- */
+@media (max-width: 679px) {
+  .opportunity-fog {
+    filter: none;
+    opacity: 0.65;
+  }
+
+  .opp-card-shadow {
+    filter: none;
+  }
+
+  .opp-card {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.56);
+    padding: 1.85rem 1.25rem 1.5rem;
+  }
+
+  .opp-card--a,
+  .opp-card--b,
+  .opp-card--c,
+  .opp-card--d,
+  .opp-card--e,
+  .opp-card--f {
+    transform: rotate(0deg);
+  }
+}
+
 @media (min-width: 680px) {
   .opp-exhibits-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
