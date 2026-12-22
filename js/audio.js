@@ -23,7 +23,14 @@
     toggleBtn.hidden = false;
     toggleBtn.disabled = false;
     toggleBtn.removeAttribute("aria-hidden");
-    audioEl.src = config.audioSrc;
+    // Do not download the 34 MB soundtrack during page load. It is attached
+    // only when the visitor explicitly starts playback.
+    const loadAudio = () => {
+      if (!audioEl.src) {
+        audioEl.src = config.audioSrc;
+        audioEl.load();
+      }
+    };
 
     const labelEl = toggleBtn.querySelector(".audio-label");
     const prefersReduced =
@@ -45,11 +52,14 @@
     }
 
     const saved = localStorage.getItem(STORAGE_KEY);
-    const allowAutoplay = saved !== "off" && !prefersReduced;
+    // Ambient audio is opt-in: downloading it during startup makes the page
+    // compete with the hero and image resources on slower connections.
+    const allowAutoplay = false;
     updateUI(false, allowAutoplay);
 
     function startPlayback() {
       if (isPlaying || !allowAutoplay) return;
+      loadAudio();
       audioEl
         .play()
         .then(() => {
@@ -77,6 +87,7 @@
         localStorage.setItem(STORAGE_KEY, "off");
         updateUI(false, false);
       } else {
+        loadAudio();
         audioEl.autoplay = false;
         audioEl
           .play()

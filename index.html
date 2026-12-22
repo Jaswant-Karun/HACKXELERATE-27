@@ -47,14 +47,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wght@700&family=Caveat:wght@700&family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=League+Spartan:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Tektur:wght@700;800&display=swap"
+href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wght@700&family=Caveat:wght@700&family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=League+Spartan:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Tektur:wght@700;800&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wght@700&family=Caveat:wght@700&family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=League+Spartan:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Tektur:wght@700;800&display=swap"
+href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wght@700&family=Caveat:wght@700&family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=League+Spartan:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Tektur:wght@700;800&display=swap"
         rel="stylesheet"
       />
     </noscript>
@@ -68,7 +68,7 @@ href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wg
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript><link rel="stylesheet" href="css/rest.min.css?v=2027.39" /></noscript>
-    <link rel="stylesheet" href="css/theme-overrides.css?v=2027.41" />
+    <link rel="stylesheet" href="css/theme-overrides.css?v=2027.45" />
 
     <!-- Validated Event Structured Data (verified official fields only) -->
     <script type="application/ld+json">
@@ -262,7 +262,7 @@ href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wg
     </aside>
 
     <!-- Ambient Sound Element (Phase 5: attach assets/audio/theme.mp3) -->
-    <audio id="bg-audio" loop preload="auto"></audio>
+    <audio id="bg-audio" loop preload="none"></audio>
 
     <main id="main-content">
       <!-- ==================== 1. HERO SECTION ==================== -->
@@ -2091,11 +2091,11 @@ href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wg
               <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
               <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
               <img
-                src="assets/images/maester-crest.svg"
-                alt="Order of Maesters Emblem"
+                src="assets/images/message-card.jpg"
+                alt="A golden sunset over the Maesters' coastal city"
                 class="faq-artwork-img"
-                width="420"
-                height="420"
+                width="736"
+                height="1308"
                 loading="lazy"
                 decoding="async"
               />
@@ -2291,81 +2291,93 @@ href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wg
           </div>
 
           <div class="sponsors-grid">
-            <article class="sponsor-card westeros-frame reveal" data-tilt>
-              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
-              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
-              <svg class="corner-ornament corner-bl" aria-hidden="true"><use href="#got-corner"/></svg>
-              <svg class="corner-ornament corner-br" aria-hidden="true"><use href="#got-corner"/></svg>
-
-              <div class="sponsor-emblem-frame">
-                <picture>
-                  <source type="image/webp" srcset="assets/images/sponsors/dossier-nexus.webp" />
-                  <img
-                    src="assets/images/sponsors/dossier-nexus.png"
-                    alt="dossier.nexus Sponsor Logo"
-                    class="sponsor-logo-img"
-                    width="480"
-                    height="260"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+            <article class="sponsor-card sponsor-card--editorial reveal" data-tilt>
+              <div class="sponsor-card-art">
+                <div class="sponsor-card-sky" aria-hidden="true"></div>
+                <span class="sponsor-card-tagline">Royal Patron &middot; 01</span>
+                <div class="sponsor-emblem-frame">
+                  <picture>
+                    <source type="image/webp" srcset="assets/images/sponsors/dossier-nexus.webp" />
+                    <img
+                      src="assets/images/sponsors/dossier-nexus.png"
+                      alt="dossier.nexus Sponsor Logo"
+                      class="sponsor-logo-img"
+                      width="480"
+                      height="260"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </div>
               </div>
               <div class="sponsor-meta">
                 <h3 class="sponsor-name">dossier.nexus</h3>
-                <span class="sponsor-role">Official Event Sponsor</span>
+                <p class="sponsor-role">Backing student builders and bold innovation at HackXelerate &rsquo;27.</p>
+                <span class="sponsor-pill">Official Event Sponsor</span>
+                <div class="sponsor-card-footer" aria-hidden="true">
+                  <span class="sponsor-footer-brand">hackxelerate &rsquo;27</span>
+                  <span class="sponsor-footer-tags">realm <span class="sponsor-spark"></span> patron <span class="sponsor-spark"></span> ally</span>
+                </div>
               </div>
             </article>
 
-            <article class="sponsor-card westeros-frame reveal reveal-delay-1" data-tilt>
-              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
-              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
-              <svg class="corner-ornament corner-bl" aria-hidden="true"><use href="#got-corner"/></svg>
-              <svg class="corner-ornament corner-br" aria-hidden="true"><use href="#got-corner"/></svg>
-
-              <div class="sponsor-emblem-frame">
-                <picture>
-                  <source type="image/webp" srcset="assets/images/sponsors/reccsar.webp" />
-                  <img
-                    src="assets/images/sponsors/reccsar.png"
-                    alt="Reccsar Private Limited Sponsor Logo"
-                    class="sponsor-logo-img"
-                    width="480"
-                    height="260"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+            <article class="sponsor-card sponsor-card--editorial reveal reveal-delay-1" data-tilt>
+              <div class="sponsor-card-art">
+                <div class="sponsor-card-sky" aria-hidden="true"></div>
+                <span class="sponsor-card-tagline">Royal Patron &middot; 02</span>
+                <div class="sponsor-emblem-frame">
+                  <picture>
+                    <source type="image/webp" srcset="assets/images/sponsors/reccsar.webp" />
+                    <img
+                      src="assets/images/sponsors/reccsar.png"
+                      alt="Reccsar Private Limited Sponsor Logo"
+                      class="sponsor-logo-img"
+                      width="480"
+                      height="260"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </div>
               </div>
               <div class="sponsor-meta">
                 <h3 class="sponsor-name">Reccsar Private Limited</h3>
-                <span class="sponsor-role">Official Event Sponsor</span>
+                <p class="sponsor-role">Backing student builders and bold innovation at HackXelerate &rsquo;27.</p>
+                <span class="sponsor-pill">Official Event Sponsor</span>
+                <div class="sponsor-card-footer" aria-hidden="true">
+                  <span class="sponsor-footer-brand">hackxelerate &rsquo;27</span>
+                  <span class="sponsor-footer-tags">realm <span class="sponsor-spark"></span> patron <span class="sponsor-spark"></span> ally</span>
+                </div>
               </div>
             </article>
 
-            <article class="sponsor-card westeros-frame reveal reveal-delay-2" data-tilt>
-              <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
-              <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
-              <svg class="corner-ornament corner-bl" aria-hidden="true"><use href="#got-corner"/></svg>
-              <svg class="corner-ornament corner-br" aria-hidden="true"><use href="#got-corner"/></svg>
-
-              <div class="sponsor-emblem-frame">
-                <picture>
-                  <source type="image/webp" srcset="assets/images/sponsors/intellura.webp" />
-                  <img
-                    src="assets/images/sponsors/intellura.png"
-                    alt="Intellura Strategic Ventures FZ-LLC Sponsor Logo"
-                    class="sponsor-logo-img"
-                    width="480"
-                    height="260"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+            <article class="sponsor-card sponsor-card--editorial reveal reveal-delay-2" data-tilt>
+              <div class="sponsor-card-art">
+                <div class="sponsor-card-sky" aria-hidden="true"></div>
+                <span class="sponsor-card-tagline">Royal Patron &middot; 03</span>
+                <div class="sponsor-emblem-frame">
+                  <picture>
+                    <source type="image/webp" srcset="assets/images/sponsors/intellura.webp" />
+                    <img
+                      src="assets/images/sponsors/intellura.png"
+                      alt="Intellura Strategic Ventures FZ-LLC Sponsor Logo"
+                      class="sponsor-logo-img"
+                      width="480"
+                      height="260"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </div>
               </div>
               <div class="sponsor-meta">
                 <h3 class="sponsor-name">Intellura Strategic Ventures FZ-LLC</h3>
-                <span class="sponsor-role">Official Event Sponsor</span>
+                <p class="sponsor-role">Backing student builders and bold innovation at HackXelerate &rsquo;27.</p>
+                <span class="sponsor-pill">Official Event Sponsor</span>
+                <div class="sponsor-card-footer" aria-hidden="true">
+                  <span class="sponsor-footer-brand">hackxelerate &rsquo;27</span>
+                  <span class="sponsor-footer-tags">realm <span class="sponsor-spark"></span> patron <span class="sponsor-spark"></span> ally</span>
+                </div>
               </div>
             </article>
           </div>
@@ -2825,7 +2837,11 @@ href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wg
       <div class="footer-bottom">
         <div class="container footer-bottom-inner">
           <p>&copy; 2027 HackXelerate | All Rights Reserved.</p>
-          <p class="footer-theme-tag">Department of CSBS &bull; KPRIET, Coimbatore</p>
+          <div class="footer-socials" aria-label="HackXelerate contact and social handles">
+            <a href="mailto:hackxelerate@gmail.com">hackxelerate@gmail.com</a>
+            <span>kprietonline</span>
+            <span>vyabhatech</span>
+          </div>
         </div>
       </div>
     </footer>

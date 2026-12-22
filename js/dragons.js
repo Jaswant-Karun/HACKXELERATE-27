@@ -126,8 +126,10 @@
       .then((dragonImg) => {
         const tw = dragonImg.naturalWidth;
         const th = dragonImg.naturalHeight;
-        const COLS = 20;
-        const ROWS = 12;
+        // Keep the mesh detailed enough for a smooth silhouette without
+        // spending a full frame on hundreds of drawImage calls per dragon.
+        const COLS = 14;
+        const ROWS = 8;
 
         // Reusable typed vertex arrays to avoid per-frame GC allocations
         const gridX = Array.from({ length: ROWS + 1 }, () => new Float32Array(COLS + 1));
@@ -354,9 +356,6 @@
 
   window.HX27_Dragons = { init: initDragons };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initDragons, { once: true });
-  } else {
-    initDragons();
-  }
+  // The application entrypoint owns initialization. Running this module here
+  // as well created a second animation loop and duplicate canvas controllers.
 })();

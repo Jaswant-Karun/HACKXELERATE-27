@@ -220,6 +220,26 @@
     draw();
     window.addEventListener("resize", resize);
 
+    // Stop section particles when their canvas is outside the viewport.
+    // The fixed global layer remains active, but the hero layer should not
+    // consume a frame while the visitor is reading lower sections.
+    if (canvasId !== "global-ember-canvas" && "IntersectionObserver" in window) {
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting && rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            } else if (entry.isIntersecting && !rafId && !document.hidden) {
+              draw();
+            }
+          });
+        },
+        { rootMargin: "120px 0px" }
+      );
+      sectionObserver.observe(canvas.parentElement || canvas);
+    }
+
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && rafId) {
         cancelAnimationFrame(rafId);
