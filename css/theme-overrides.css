@@ -2883,6 +2883,89 @@ body {
   color: #ffffff !important;
 }
 
+/* Add a refined luxury editorial style to the hero statement. */
+.hero-tagline {
+  font-family: var(--font-editorial) !important;
+  font-size: clamp(1.05rem, 2.35vw, 1.65rem);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f2f1ed !important;
+}
+
+/* Accent only the EXHIBIT A–F label text in the About cards. */
+.opp-exhibit-label > span:not(.opp-red-square) {
+  color: #ffffff !important;
+  text-shadow: none;
+}
+
+.opp-card-title {
+  color: #ffffff !important;
+  text-shadow: none;
+}
+
+.opp-card-body {
+  color: #ff7184 !important;
+  text-shadow: 0 1px 5px rgba(113, 0, 20, 0.24);
+}
+
+/* Use the crimson accent for Royal Summons card headings and registry text. */
+.summons-value,
+.realm-badge {
+  color: #ff7184 !important;
+  text-shadow: 0 2px 12px rgba(255, 113, 132, 0.28);
+}
+
+.realm-badge {
+  color: #ffffff !important;
+  text-shadow: none;
+}
+
+.ledger-value {
+  color: #ff7184 !important;
+  text-shadow: 0 1px 5px rgba(113, 0, 20, 0.24);
+}
+
+/* Accent only the descriptions inside the Claim Your Place cards. */
+.why-section .banner-desc {
+  color: #ff7184 !important;
+  text-shadow: 0 1px 5px rgba(113, 0, 20, 0.24);
+}
+
+/* Gallery footage now lives inside the Chronicle Vault card as its backdrop. */
+.chronicle-vault-notice {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.chronicle-vault-notice::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(22, 22, 22, 0.22), rgba(22, 22, 22, 0.68));
+  pointer-events: none;
+}
+
+.chronicle-vault-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 1;
+  filter: none;
+  pointer-events: none;
+}
+
+.chronicle-vault-notice > :not(.chronicle-vault-bg) {
+  position: relative;
+  z-index: 2;
+}
+
 /* Match the season CTA to the header Register Now button. */
 .btn-outline-gold[data-registration-link] {
   min-height: 42px;
