@@ -2510,3 +2510,24 @@ body {
   color: var(--palette-espresso) !important;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
 }
+
+/* Use the same balanced line-and-diamond divider between every main section. */
+.section + .section::before {
+  top: 0;
+  width: min(100% - 2.25rem, 460px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(224, 191, 126, 0.72), transparent);
+}
+
+.section + .section::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  z-index: 7;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--palette-tan);
+  pointer-events: none;
+}
