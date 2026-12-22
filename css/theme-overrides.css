@@ -1144,6 +1144,136 @@ body {
   filter: saturate(0.92) contrast(1.04) brightness(0.82);
 }
 
+/* Consistent footer contact styling and readable contrast. */
+.site-footer,
+.site-footer .footer-bottom {
+  background: #2b1b12 !important;
+  color: var(--text-ivory) !important;
+}
+
+.site-footer .footer-heading,
+.site-footer .footer-contact-label {
+  color: var(--royal-gold-bright) !important;
+  font-family: var(--font-ui) !important;
+}
+
+.site-footer .contact-pill,
+.site-footer .contact-pill-num,
+.site-footer .footer-bottom-inner,
+.site-footer .footer-socials {
+  color: var(--text-ivory) !important;
+  font-family: var(--font-ui) !important;
+}
+
+.site-footer .contact-pill-num,
+.site-footer .footer-socials a {
+  color: var(--parchment) !important;
+}
+
+.site-footer .footer-socials a:hover,
+.site-footer .footer-socials a:focus-visible,
+.site-footer .contact-pill:hover,
+.site-footer .contact-pill:focus-visible {
+  color: var(--royal-gold-bright) !important;
+}
+
+.site-footer .footer-contact-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Compact, centered contact block between the footer content and footer bottom. */
+.site-footer .footer-grid {
+  padding-block: 0.65rem 0.45rem;
+}
+
+.site-footer .footer-grid > .footer-col:last-child {
+  width: min(100%, 520px);
+  text-align: center;
+}
+
+.site-footer .footer-heading {
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.site-footer .footer-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.site-footer .contact-pill {
+  min-height: 0;
+  line-height: 1.35;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.site-footer .footer-bottom-inner {
+  padding-block: 0.65rem 0.85rem;
+}
+
+.site-footer .footer-socials {
+  gap: 0.25rem;
+}
+
+.footer-announcement {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  width: 100%;
+  border-block: 1px solid rgba(224, 191, 126, 0.28);
+  background: #2b1b12;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.footer-announcement-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-width: max-content;
+  padding-block: 0.55rem;
+  color: var(--royal-gold-bright);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: footerAnnouncementScroll 24s linear infinite;
+}
+
+.footer-announcement a {
+  color: inherit;
+}
+
+.footer-announcement a:hover,
+.footer-announcement a:focus-visible {
+  color: var(--text-ivory);
+}
+
+@keyframes footerAnnouncementScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-announcement-track {
+    animation: none;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 @media (max-width: 767px) {
   .faq-artwork-img {
     height: 300px;
@@ -1459,6 +1589,25 @@ body {
   letter-spacing: 0.02em !important;
 }
 
+.hero-title-x {
+  display: inline-block;
+  margin-inline: 0.015em;
+  font-size: 1.2em;
+  line-height: 0.82;
+  font-weight: 900;
+  background: linear-gradient(180deg, #fff7e5 0%, var(--parchment) 24%, var(--royal-gold-bright) 52%, var(--royal-gold) 78%, #8f6b29 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 16px rgba(224, 191, 126, 0.36));
+}
+
+@media (max-width: 420px) {
+  .hero-title-x {
+    font-size: 1.12em;
+  }
+}
+
 .eyebrow-text {
   font-size: clamp(0.68rem, 1.2vw, 0.86rem) !important;
   font-weight: 600 !important;
@@ -1528,6 +1677,31 @@ body {
 
 .decree-section .decree-rule-list {
   line-height: 1.75;
+}
+
+/* Clean, modern typography for the Official Realm Registry details. */
+.summons-pending-ledger .realm-badge,
+.summons-pending-ledger .ledger-label,
+.summons-pending-ledger .ledger-value {
+  font-family: var(--font-ui) !important;
+}
+
+.summons-pending-ledger .realm-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.summons-pending-ledger .ledger-label {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.summons-pending-ledger .ledger-value {
+  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.45;
 }
 
 /* Modern registration fee pill for the front-page hero. */
@@ -2111,6 +2285,72 @@ body {
   letter-spacing: 0.015em;
 }
 
+/* Keep FAQ expand controls simple and unobtrusive. */
+.faq-section .faq-icon,
+.faq-section .faq-item.is-open .faq-icon {
+  width: auto;
+  height: auto;
+  min-width: 1.25rem;
+  border: 0;
+  border-radius: 0;
+  clip-path: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--royal-gold-bright);
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1;
+  transform: none;
+}
+
+/* Use the same simple text-only expand symbol for the rulebook decrees. */
+.decree-section .decree-chevron,
+.decree-section .decree-item.is-open .decree-chevron {
+  width: auto;
+  height: auto;
+  min-width: 1.25rem;
+  border: 0;
+  border-radius: 0;
+  clip-path: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--royal-gold-bright);
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1;
+  transform: none;
+}
+
+/* Clean modern type for every card in CLAIM YOUR PLACE IN THE KINGDOM. */
+.why-section .royal-banner-card,
+.why-section .banner-realm-tag,
+.why-section .banner-title,
+.why-section .banner-desc,
+.why-section .banner-numeral {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif !important;
+}
+
+.why-section .banner-realm-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.why-section .banner-title {
+  font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+  font-weight: 750;
+  letter-spacing: 0.035em;
+}
+
+.why-section .banner-desc {
+  font-size: clamp(0.96rem, 1.3vw, 1.06rem);
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: 0.005em;
+}
+
 .faq-section .faq-parchment-body p {
   font-size: clamp(0.98rem, 1.25vw, 1.08rem);
   font-weight: 500;
@@ -2185,6 +2425,33 @@ body {
   font-size: clamp(1.08rem, 1.45vw, 1.2rem);
   font-weight: 600;
   line-height: 1.5;
+}
+
+/* Keep the six journey cards clean and modern across all responsive overrides. */
+.why-section .banner-realm-tag,
+.why-section .banner-title,
+.why-section .banner-desc {
+  font-family: var(--font-ui) !important;
+}
+
+.why-section .banner-realm-tag {
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.why-section .banner-title {
+  font-size: clamp(1.05rem, 1.7vw, 1.28rem);
+  font-weight: 750;
+  letter-spacing: 0.035em;
+}
+
+.why-section .banner-desc {
+  font-size: clamp(0.96rem, 1.35vw, 1.08rem);
+  font-weight: 500;
+  line-height: 1.62;
+  letter-spacing: 0.005em;
 }
 
 /* Final registration fee styling: match the Register Now button exactly. */
