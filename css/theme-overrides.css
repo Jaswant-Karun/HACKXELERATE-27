@@ -1177,6 +1177,48 @@ body {
   color: var(--royal-gold-bright) !important;
 }
 
+/* Clean separator above Contact Us: evenly aligned lines with a centered diamond. */
+.footer-divider-band {
+  padding-block: 0.85rem;
+  background: #2b1b12;
+  border-top: 1px solid rgba(224, 191, 126, 0.2);
+  border-bottom: 1px solid rgba(224, 191, 126, 0.28);
+}
+
+.footer-divider-band .container {
+  width: min(100% - 2.25rem, var(--container-max));
+}
+
+.footer-royal-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: min(100%, 460px);
+  max-width: none;
+  margin: 0 auto;
+}
+
+.footer-royal-divider > span:not(.plain-arrow) {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(224, 191, 126, 0.72));
+}
+
+.footer-royal-divider > span:last-child {
+  background: linear-gradient(90deg, rgba(224, 191, 126, 0.72), transparent);
+}
+
+.footer-royal-divider .plain-arrow {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  margin: 0;
+  transform: rotate(45deg);
+  background: var(--palette-tan);
+  color: transparent;
+  font-size: 0;
+}
+
 .site-footer .footer-contact-label {
   font-size: 0.72rem;
   font-weight: 700;
