@@ -1539,6 +1539,16 @@ body {
   border-radius: 5px;
 }
 
+/* Keep only the sound symbol visible in the header. */
+#audio-toggle .audio-label {
+  display: none !important;
+}
+
+#audio-toggle {
+  min-width: 44px;
+  padding-inline: 0.65rem;
+}
+
 @media (max-width: 600px) {
   .decree-trigger::after {
     content: "POSTER";
