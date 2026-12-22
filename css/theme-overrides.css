@@ -2966,6 +2966,230 @@ body {
   z-index: 2;
 }
 
+/* Event Journey agenda layout inspired by the supplied reference. */
+.journey-section {
+  background: #161616 !important;
+}
+
+.journey-section .section-scene-layer {
+  opacity: 0.08;
+}
+
+.journey-section .section-header {
+  max-width: 760px;
+  margin-bottom: 2.5rem;
+}
+
+.journey-section .section-title {
+  font-family: var(--font-ui) !important;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: none;
+}
+
+.journey-section .section-title::first-letter {
+  color: #ffffff;
+}
+
+.journey-section .section-lead {
+  max-width: 620px;
+  margin-inline: auto;
+  color: #bdbdbd;
+  font-family: var(--font-ui) !important;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.westeros-journey-map {
+  width: min(100%, 760px);
+  margin-inline: auto;
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+}
+
+.journey-spine,
+.journey-checkpoint::before,
+.journey-checkpoint .checkpoint-medallion {
+  display: none;
+}
+
+.journey-checkpoint,
+.journey-checkpoint.checkpoint-left,
+.journey-checkpoint.checkpoint-right {
+  padding: 0;
+  transform: none;
+}
+
+.journey-section .checkpoint-card {
+  min-height: 0;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #202020, #191919) !important;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+.journey-section .checkpoint-card::after,
+.journey-section .checkpoint-card .corner-ornament {
+  display: none;
+}
+
+.journey-section .checkpoint-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 113, 132, 0.45) !important;
+  background: linear-gradient(135deg, #252525, #1c1c1c) !important;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.38);
+}
+
+.journey-section .checkpoint-meta {
+  margin-bottom: 0.7rem;
+}
+
+.journey-section .checkpoint-stage-tag {
+  padding: 0.28rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: #252b34;
+  color: #d9e3ef;
+  font-family: var(--font-ui) !important;
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+
+.journey-section .checkpoint-realm {
+  color: #a8a8a8;
+  font-family: var(--font-ui) !important;
+  font-size: 0.75rem;
+  font-style: normal;
+}
+
+.journey-section .checkpoint-title {
+  margin-bottom: 0.65rem;
+  color: #ffffff;
+  font-family: var(--font-ui) !important;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.journey-section .checkpoint-list {
+  gap: 0.35rem;
+}
+
+.journey-section .checkpoint-list li {
+  padding-left: 0;
+  color: #bdbdbd;
+  font-family: var(--font-ui) !important;
+  font-size: 0.84rem;
+}
+
+.journey-section .checkpoint-list li::before {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .journey-section .section-title {
+    font-size: clamp(1.55rem, 8vw, 2.25rem);
+  }
+
+  .journey-section .checkpoint-card {
+    padding: 1.1rem;
+    border-radius: 13px;
+  }
+
+  .journey-section .checkpoint-meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Premium event-flow finish: layered cards, stage markers, and refined accents. */
+.westeros-journey-map {
+  counter-reset: journey-stage;
+  position: relative;
+}
+
+.journey-checkpoint {
+  counter-increment: journey-stage;
+  position: relative;
+}
+
+.journey-section .checkpoint-card {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 113, 132, 0.1), transparent 32%),
+    linear-gradient(135deg, rgba(38, 38, 38, 0.98), rgba(22, 22, 22, 0.98)) !important;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.journey-section .checkpoint-card::before {
+  content: counter(journey-stage, decimal-leading-zero);
+  position: absolute;
+  top: 1.05rem;
+  right: 1.25rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgba(255, 113, 132, 0.48);
+  border-radius: 50%;
+  background: rgba(113, 0, 20, 0.34);
+  color: #ff9aaa;
+  font-family: var(--font-ui) !important;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 0 5px rgba(255, 113, 132, 0.04), 0 8px 18px rgba(0, 0, 0, 0.24);
+}
+
+.journey-section .checkpoint-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: block;
+  height: 3px;
+  border: 0;
+  background: linear-gradient(90deg, #710014, #ff7184 48%, transparent 100%);
+  pointer-events: none;
+}
+
+.journey-section .checkpoint-meta,
+.journey-section .checkpoint-title,
+.journey-section .checkpoint-list {
+  position: relative;
+  z-index: 2;
+  padding-right: 3rem;
+}
+
+.journey-section .checkpoint-stage-tag {
+  border: 1px solid rgba(255, 113, 132, 0.28);
+  background: rgba(113, 0, 20, 0.22);
+  color: #ff9aaa;
+}
+
+.journey-section .checkpoint-card:hover::before {
+  border-color: #ff7184;
+  background: rgba(113, 0, 20, 0.62);
+  color: #ffffff;
+}
+
+.journey-section .checkpoint-card-finale {
+  border-color: rgba(255, 113, 132, 0.35) !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 113, 132, 0.2), transparent 36%),
+    linear-gradient(135deg, rgba(47, 22, 28, 0.98), rgba(22, 22, 22, 0.98)) !important;
+}
+
 /* Match the season CTA to the header Register Now button. */
 .btn-outline-gold[data-registration-link] {
   min-height: 42px;
