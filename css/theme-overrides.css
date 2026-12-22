@@ -3325,11 +3325,8 @@ body {
 
 /* Light illustrated footer background with high-contrast typography. */
 .site-footer {
-  background:
-    linear-gradient(90deg, rgba(22, 22, 22, 0.2) 0%, rgba(22, 22, 22, 0.96) 38%, rgba(22, 22, 22, 0.96) 62%, rgba(22, 22, 22, 0.2) 100%),
-    url("../assets/images/Footer above 1.jpg") left center / 50% 100% no-repeat,
-    url("../assets/images/FOOTER ABOVE 2.jpg") right center / 50% 100% no-repeat,
-    #161616 !important;
+  background: #161616 !important;
+  background-image: none !important;
   color: #f2f1ed !important;
   border-top: 1px solid rgba(242, 241, 237, 0.2) !important;
 }
