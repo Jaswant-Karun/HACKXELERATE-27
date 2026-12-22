@@ -12,3 +12,5 @@ desktop.ini
 .env
 .env.*
 node_modules/
+localhost-server.log
+localhost-server-error.log

@@ -30,8 +30,8 @@
     />
     <meta name="theme-color" content="#080b10" />
 
-    <link rel="icon" type="image/svg+xml" href="assets/images/crest-logo.svg" />
-    <link rel="apple-touch-icon" href="assets/images/crest-logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="assets/images/hackxelerate-logo.svg" />
+    <link rel="apple-touch-icon" href="assets/images/hackxelerate-logo.svg" />
 
     <!-- Preload Responsive Hero LCP Visual Only -->
     <link
@@ -47,14 +47,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bona+Nova+SC:wght@700&family=Caveat:wght@700&family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;600;700&family=Tektur:wght@700;800&display=swap"
+href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wght@700&family=Caveat:wght@700&family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=League+Spartan:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Tektur:wght@700;800&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Bona+Nova+SC:wght@700&family=Caveat:wght@700&family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;600;700&family=Tektur:wght@700;800&display=swap"
+href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wght@700&family=Caveat:wght@700&family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=League+Spartan:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Tektur:wght@700;800&display=swap"
         rel="stylesheet"
       />
     </noscript>
@@ -68,6 +68,7 @@
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript><link rel="stylesheet" href="css/rest.min.css?v=2027.39" /></noscript>
+    <link rel="stylesheet" href="css/theme-overrides.css?v=2027.41" />
 
     <!-- Validated Event Structured Data (verified official fields only) -->
     <script type="application/ld+json">
@@ -124,32 +125,12 @@
       </defs>
     </svg>
 
-    <!-- Atmospheric Westeros Fog & Stone Texture -->
-    <div class="realm-atmosphere" aria-hidden="true">
-      <div class="realm-fog"></div>
-      <div class="realm-grain"></div>
-    </div>
-
-    <!-- Global Embers & Subtle Wind-Driven Storm Rain Behind Content -->
-    <canvas id="global-ember-canvas" class="global-ember-canvas" aria-hidden="true"></canvas>
-
-    <div class="global-rain-layer" id="global-rain-layer" aria-hidden="true">
-      <div class="rain-sheet rain-sheet--near"></div>
-      <div class="rain-sheet rain-sheet--mid"></div>
-      <div class="rain-sheet rain-sheet--far"></div>
-      <span class="rain-droplet rain-droplet--1"></span>
-      <span class="rain-droplet rain-droplet--2"></span>
-      <span class="rain-droplet rain-droplet--3"></span>
-      <span class="rain-droplet rain-droplet--4"></span>
-      <span class="rain-droplet rain-droplet--5"></span>
-    </div>
-
     <!-- ==================== HEADER / NAVIGATION ==================== -->
     <header class="site-header" id="site-header">
       <nav class="nav-shell container" aria-label="Primary Navigation">
         <a href="#home" class="brand-lockup" aria-label="KPRIET CSBS HackXelerate '27 Home">
           <img
-            src="assets/images/crest-logo.svg"
+            src="assets/images/hackxelerate-logo.svg"
             alt="KPRIET CSBS HackXelerate '27 Crest"
             class="brand-crest"
             width="44"
@@ -164,7 +145,6 @@
         <div class="nav-right">
           <ul class="nav-links" id="nav-links">
             <li><a href="#home" class="nav-link is-active">Home</a></li>
-            <li><a href="#case-board" class="nav-link">Case Board</a></li>
             <li><a href="#about" class="nav-link">About</a></li>
             <li><a href="#event-journey" class="nav-link">Event Journey</a></li>
             <li><a href="#rules" class="nav-link">Rules</a></li>
@@ -202,6 +182,15 @@
               <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
+            </a>
+
+            <a
+              href="assets/docs/KPRIET_Hackathon_Rulebook_Futura.pdf"
+              download="HackXelerate-2027-Rulebook.pdf"
+              class="nav-rulebook-btn"
+              data-rulebook-link
+            >
+              Rulebook
             </a>
 
             <button
@@ -245,7 +234,6 @@
       </div>
       <ul class="mobile-nav-list">
         <li><a href="#home" class="mobile-nav-link">Home</a></li>
-        <li><a href="#case-board" class="mobile-nav-link">Case Board</a></li>
         <li><a href="#about" class="mobile-nav-link">About</a></li>
         <li><a href="#event-journey" class="mobile-nav-link">Event Journey</a></li>
         <li><a href="#rules" class="mobile-nav-link">Rules</a></li>
@@ -281,48 +269,19 @@
       <section id="home" class="hero-section">
         <div class="hero-media-layer" aria-hidden="true">
           <div class="hero-bg-zoom">
-            <picture>
-              <source
-                type="image/webp"
-                srcset="assets/images/hero-fallback-768.webp 768w, assets/images/hero-fallback.webp 1437w"
-                sizes="100vw"
-              />
-              <img
-                id="hero-fallback-img"
-                src="assets/images/hero-fallback.jpg"
-                alt=""
-                class="hero-fallback-img"
-                width="1437"
-                height="787"
-                loading="eager"
-                fetchpriority="high"
-                decoding="sync"
-              />
-            </picture>
             <video
-              id="hero-bg-video"
               class="hero-video"
+              autoplay
               muted
               loop
               playsinline
-              preload="none"
-              data-poster="assets/images/hero-fallback.webp"
-              data-video-src="assets/videos/hero-background.mp4"
-            ></video>
+              preload="metadata"
+              aria-hidden="true"
+            >
+              <source src="assets/videos/VIDEO FRONT.webm" type="video/webm" />
+            </video>
           </div>
           <div class="hero-vignette"></div>
-          <div class="hero-lightning"></div>
-          <canvas class="section-dragon-canvas" data-dragon-preset="hero" aria-hidden="true"></canvas>
-          <div class="hero-fog-layer hero-fog-top"></div>
-          <div class="hero-fog-layer hero-fog-bottom"></div>
-          <canvas id="ember-canvas" class="ember-canvas"></canvas>
-          <div class="mobile-embers" aria-hidden="true">
-            <span class="mobile-ember"></span>
-            <span class="mobile-ember"></span>
-            <span class="mobile-ember"></span>
-            <span class="mobile-ember"></span>
-            <span class="mobile-ember"></span>
-          </div>
         </div>
 
         <div class="hero-content container">
@@ -341,7 +300,7 @@
 
           <div class="hero-divider royal-divider reveal-on-load" aria-hidden="true">
             <span></span>
-            <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+            <span class="plain-arrow" aria-hidden="true">→</span>
             <span></span>
           </div>
 
@@ -364,7 +323,7 @@
             id="hero-countdown"
             aria-label="Countdown to HackXelerate 2027"
           >
-            <p class="countdown-heading">THE COUNTDOWN TO THE BATTLE BEGINS</p>
+            <p class="countdown-heading">TO BEGIN THE EVENT</p>
             <div class="countdown-grid" id="countdown-grid" role="timer" aria-live="off">
               <div class="countdown-unit">
                 <span class="countdown-value" id="cd-days">00</span>
@@ -390,15 +349,6 @@
           </div>
 
           <div class="hero-actions reveal-on-load">
-            <a
-              href="#case-board"
-              class="btn btn-outline-gold btn-lg hero-btn-secondary"
-            >
-              <span>INSPECT CASE FILE</span>
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 5V19M12 19L5 12M12 19L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
           </div>
 
           <blockquote class="realm-quote realm-quote--hero reveal-on-load">
@@ -425,7 +375,6 @@
               src="assets/images/scenes/war-chamber.jpg"
               alt=""
               class="scene-photo scene-photo--war-chamber"
-              data-parallax-speed="0.06"
               width="1344"
               height="756"
               loading="lazy"
@@ -444,7 +393,7 @@
             </h2>
             <div class="royal-divider" aria-hidden="true">
               <span></span>
-              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span class="plain-arrow" aria-hidden="true">→</span>
               <span></span>
             </div>
             <p class="board-subtitle-banner">THE KINGDOM NEEDS INNOVATORS.</p>
@@ -500,7 +449,7 @@
 
               <!-- Organic Investigation Board Artifacts -->
               <div class="board-layout-grid">
-                <!-- Exhibit A: The Citadel -->
+                THE ROYAL SUMMONS
                 <div class="board-slot-exhibit-a" data-pin-id="pin-exhibit-a">
                   <button
                     type="button"
@@ -798,15 +747,14 @@
         <div class="section-scene-layer" aria-hidden="true">
           <picture>
             <source
-              type="image/webp"
-              srcset="assets/images/banners/about-castle-640.webp 640w, assets/images/banners/about-castle.webp 1342w"
+              type="image/jpeg"
+              srcset="assets/images/about-castle.jpg"
               sizes="(max-width: 767px) 100vw, 1342px"
             />
             <img
-              src="assets/images/banners/about-castle.jpg"
+              src="assets/images/about-castle.jpg"
               alt=""
               class="scene-photo scene-photo--about-castle"
-              data-parallax-speed="0.05"
               width="1342"
               height="687"
               loading="lazy"
@@ -816,14 +764,13 @@
           <div class="scene-scrim scene-scrim--about-castle"></div>
           <div class="scene-lighting-warm"></div>
         </div>
-        <canvas class="section-dragon-canvas" data-dragon-preset="about" aria-hidden="true"></canvas>
         <div class="container">
           <div class="section-header reveal">
             <span class="section-kicker">THE KINGDOM OF INNOVATION</span>
             <h2 class="section-title">WHERE IDEAS RISE AND INNOVATION RULES.</h2>
             <div class="royal-divider" aria-hidden="true">
               <span></span>
-              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span class="plain-arrow" aria-hidden="true">→</span>
               <span></span>
             </div>
           </div>
@@ -839,13 +786,13 @@
               <div class="castle-media-arch">
                 <picture>
                   <source
-                    type="image/webp"
-                    srcset="assets/images/banners/about-castle-640.webp 640w, assets/images/banners/about-castle.webp 1342w"
+                    type="image/jpeg"
+                    srcset="assets/images/about-castle.jpg"
                     sizes="(max-width: 767px) 92vw, 480px"
                   />
                   <img
                     id="about-castle-img"
-                    src="assets/images/banners/about-castle.jpg"
+                    src="assets/images/about-castle.jpg"
                     alt="HackXelerate 2027 Medieval Castle"
                     class="castle-img-uploaded"
                     width="1342"
@@ -1087,9 +1034,7 @@
           </picture>
           <div class="bounty-scrim"></div>
           <div class="bounty-fog"></div>
-          <div class="bounty-dragonfire-glow"></div>
         </div>
-        <canvas class="section-dragon-canvas" data-dragon-preset="bounty" aria-hidden="true"></canvas>
 
         <div class="container">
           <header class="bounty-header reveal">
@@ -1118,7 +1063,7 @@
                     id="bounty-pool-trigger"
                     aria-expanded="false"
                     aria-controls="bounty-positions-grid"
-                    aria-label="Total Prize Pool 50,000 Rupees. Hover or activate to reveal First Prize 25,000, Second Prize 15,000, and Third Prize 10,000."
+                    aria-label="Total Prize Pool 50,000 Rupees. Hover or activate to reveal First Prize 25,000, Second Prize 10,000, Mr. Xelerate 3,000, Ms. Xelerate 3,000, ZenithXelerate 3,000, In-House Warrior 3,000, and Best Alumni 3,000."
                   >
                     <span class="bounty-pool-label">TOTAL PRIZE POOL</span>
 
@@ -1134,10 +1079,6 @@
                         </div>
                         <div class="bounty-split-mini">
                           <span class="split-mini-rank">2ND PLACE</span>
-                          <span class="split-mini-val">&#8377;15,000</span>
-                        </div>
-                        <div class="bounty-split-mini">
-                          <span class="split-mini-rank">3RD PLACE</span>
                           <span class="split-mini-val">&#8377;10,000</span>
                         </div>
                       </div>
@@ -1168,15 +1109,47 @@
                       <span class="place-label">2ND PLACE</span>
                       <div class="place-amount-wrap">
                         <span class="place-masked" aria-hidden="true">&#10022; Challenger</span>
-                        <span class="place-revealed">&#8377;15,000</span>
+                        <span class="place-revealed">&#8377;10,000</span>
                       </div>
                     </div>
 
                     <div class="bounty-place-card">
-                      <span class="place-label">3RD PLACE</span>
+                      <span class="place-label">MR. XELERATE</span>
                       <div class="place-amount-wrap">
-                        <span class="place-masked" aria-hidden="true">&#10022; Contender</span>
-                        <span class="place-revealed">&#8377;10,000</span>
+                        <span class="place-masked" aria-hidden="true">&#10022; Special Award</span>
+                        <span class="place-revealed">&#8377;3,000</span>
+                      </div>
+                    </div>
+
+                    <div class="bounty-place-card">
+                      <span class="place-label">MS. XELERATE</span>
+                      <div class="place-amount-wrap">
+                        <span class="place-masked" aria-hidden="true">&#10022; Special Award</span>
+                        <span class="place-revealed">&#8377;3,000</span>
+                      </div>
+                    </div>
+
+                    <div class="bounty-place-card">
+                      <span class="place-label">ZENITHXELERATE</span>
+                      <div class="place-amount-wrap">
+                        <span class="place-masked" aria-hidden="true">&#10022; Special Award</span>
+                        <span class="place-revealed">&#8377;3,000</span>
+                      </div>
+                    </div>
+
+                    <div class="bounty-place-card">
+                      <span class="place-label">IN-HOUSE WARRIOR</span>
+                      <div class="place-amount-wrap">
+                        <span class="place-masked" aria-hidden="true">&#10022; Special Award</span>
+                        <span class="place-revealed">&#8377;3,000</span>
+                      </div>
+                    </div>
+
+                    <div class="bounty-place-card">
+                      <span class="place-label">BEST ALUMNI</span>
+                      <div class="place-amount-wrap">
+                        <span class="place-masked" aria-hidden="true">&#10022; Special Award</span>
+                        <span class="place-revealed">&#8377;3,000</span>
                       </div>
                     </div>
                   </div>
@@ -1205,7 +1178,6 @@
               src="assets/images/scenes/storm-citadel.jpg"
               alt=""
               class="scene-photo scene-photo--storm-citadel"
-              data-parallax-speed="0.05"
               width="1152"
               height="896"
               loading="lazy"
@@ -1221,7 +1193,7 @@
             <h2 class="section-title">THE ROYAL SUMMONS</h2>
             <div class="royal-divider" aria-hidden="true">
               <span></span>
-              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span class="plain-arrow" aria-hidden="true">→</span>
               <span></span>
             </div>
             <p class="section-lead">
@@ -1354,7 +1326,6 @@
               src="assets/images/scenes/grand-hall.jpg"
               alt=""
               class="scene-photo scene-photo--grand-hall"
-              data-parallax-speed="0.05"
               width="1344"
               height="756"
               loading="lazy"
@@ -1370,7 +1341,7 @@
             <h2 class="section-title">CLAIM YOUR PLACE IN THE KINGDOM</h2>
             <div class="royal-divider" aria-hidden="true">
               <span></span>
-              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span class="plain-arrow" aria-hidden="true">→</span>
               <span></span>
             </div>
             <p class="section-lead">
@@ -1556,7 +1527,6 @@
               src="assets/images/scenes/kingdom-skyline.jpg"
               alt=""
               class="scene-photo scene-photo--kingdom-skyline"
-              data-parallax-speed="0.04"
               width="1344"
               height="756"
               loading="lazy"
@@ -1572,7 +1542,7 @@
             <h2 class="section-title">THE CHRONICLE VAULT</h2>
             <div class="royal-divider" aria-hidden="true">
               <span></span>
-              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span class="plain-arrow" aria-hidden="true">→</span>
               <span></span>
             </div>
             <p class="section-lead">
@@ -1627,7 +1597,6 @@
               src="assets/images/scenes/kingdom-skyline.jpg"
               alt=""
               class="scene-photo scene-photo--kingdom-skyline"
-              data-parallax-speed="0.05"
               width="1344"
               height="756"
               loading="lazy"
@@ -1651,14 +1620,13 @@
             decoding="async"
           />
         </picture>
-        <canvas class="section-dragon-canvas" data-dragon-preset="journey" aria-hidden="true"></canvas>
         <div class="container">
           <div class="section-header reveal">
             <span class="section-kicker">The Competition Journey</span>
             <h2 class="section-title">THE PATH TO THE IRON THRONE</h2>
             <div class="royal-divider" aria-hidden="true">
               <span></span>
-              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span class="plain-arrow" aria-hidden="true">→</span>
               <span></span>
             </div>
             <p class="section-lead">
@@ -1721,7 +1689,7 @@
                 <ul class="checkpoint-list">
                   <li>On-campus evaluation.</li>
                   <li>Internal judges assess the developed demo model or prototype.</li>
-                  <li>Selected teams advance to the final round.</li>
+                  <li>All teams advance to the final round.</li>
                 </ul>
               </div>
             </article>
@@ -1776,7 +1744,6 @@
               src="assets/images/scenes/war-chamber.jpg"
               alt=""
               class="scene-photo scene-photo--council-rules"
-              data-parallax-speed="0.05"
               width="1344"
               height="756"
               loading="lazy"
@@ -1792,7 +1759,7 @@
             <h2 class="section-title">THE KING&rsquo;S DECREE</h2>
             <div class="royal-divider" aria-hidden="true">
               <span></span>
-              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span class="plain-arrow" aria-hidden="true">→</span>
               <span></span>
             </div>
             <p class="section-lead">
@@ -1823,6 +1790,7 @@
                 <button
                   type="button"
                   class="decree-trigger"
+                  data-rule-poster="assets/videos/RULE 1.jpeg"
                   aria-expanded="true"
                   aria-controls="decree-panel-1"
                   id="decree-btn-1"
@@ -1852,6 +1820,7 @@
                 <button
                   type="button"
                   class="decree-trigger"
+                  data-rule-poster="assets/videos/RULE 2.jpeg"
                   aria-expanded="false"
                   aria-controls="decree-panel-2"
                   id="decree-btn-2"
@@ -1880,6 +1849,7 @@
                 <button
                   type="button"
                   class="decree-trigger"
+                  data-rule-poster="assets/videos/RULE 3.jpeg"
                   aria-expanded="false"
                   aria-controls="decree-panel-3"
                   id="decree-btn-3"
@@ -1909,6 +1879,7 @@
                 <button
                   type="button"
                   class="decree-trigger"
+                  data-rule-poster="assets/videos/RULE 4.jpeg"
                   aria-expanded="false"
                   aria-controls="decree-panel-4"
                   id="decree-btn-4"
@@ -1937,6 +1908,7 @@
                 <button
                   type="button"
                   class="decree-trigger"
+                  data-rule-poster="assets/videos/RULE 5.jpeg"
                   aria-expanded="false"
                   aria-controls="decree-panel-5"
                   id="decree-btn-5"
@@ -1966,6 +1938,7 @@
                 <button
                   type="button"
                   class="decree-trigger"
+                  data-rule-poster=""
                   aria-expanded="false"
                   aria-controls="decree-panel-6"
                   id="decree-btn-6"
@@ -1994,6 +1967,7 @@
                 <button
                   type="button"
                   class="decree-trigger"
+                  data-rule-poster="assets/videos/RULE 7.jpeg"
                   aria-expanded="false"
                   aria-controls="decree-panel-7"
                   id="decree-btn-7"
@@ -2021,6 +1995,7 @@
                 <button
                   type="button"
                   class="decree-trigger"
+                  data-rule-poster="assets/videos/RULE 8.jpeg"
                   aria-expanded="false"
                   aria-controls="decree-panel-8"
                   id="decree-btn-8"
@@ -2067,6 +2042,17 @@
         </div>
       </section>
 
+      <div class="rule-poster-modal" id="rule-poster-modal" hidden>
+        <div class="rule-poster-backdrop" data-rule-poster-close></div>
+        <div class="rule-poster-dialog" role="dialog" aria-modal="true" aria-labelledby="rule-poster-title">
+          <div class="rule-poster-dialog-header">
+            <h2 id="rule-poster-title">Rule poster</h2>
+            <button type="button" class="rule-poster-close" data-rule-poster-close aria-label="Close rule poster">&times;</button>
+          </div>
+          <div class="rule-poster-frame" id="rule-poster-frame"></div>
+        </div>
+      </div>
+
       <!-- ==================== 8. MESSAGES FROM THE MAESTERS (FAQ) ==================== -->
       <section id="faq" class="section faq-section">
         <div class="section-scene-layer" aria-hidden="true">
@@ -2080,7 +2066,6 @@
               src="assets/images/scenes/royal-library.jpg"
               alt=""
               class="scene-photo scene-photo--royal-library"
-              data-parallax-speed="0.05"
               width="1344"
               height="756"
               loading="lazy"
@@ -2096,7 +2081,7 @@
             <h2 class="section-title">MESSAGES FROM THE MAESTERS</h2>
             <div class="royal-divider faq-divider" aria-hidden="true">
               <span></span>
-              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span class="plain-arrow" aria-hidden="true">→</span>
               <span></span>
             </div>
             <p class="section-lead">
@@ -2297,7 +2282,7 @@
             <h2 class="section-title">SPONSORS OF THE REALM</h2>
             <div class="royal-divider" aria-hidden="true">
               <span></span>
-              <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+              <span class="plain-arrow" aria-hidden="true">→</span>
               <span></span>
             </div>
             <p class="section-lead">
@@ -2415,8 +2400,6 @@
                   decoding="async"
                 />
               </picture>
-              <div class="throne-fire-glow"></div>
-              <canvas class="section-dragon-canvas" data-dragon-preset="register" aria-hidden="true"></canvas>
               <div class="throne-vignette"></div>
             </div>
 
@@ -2426,7 +2409,7 @@
 
               <div class="royal-divider" aria-hidden="true">
                 <span></span>
-                <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+                <span class="plain-arrow" aria-hidden="true">→</span>
                 <span></span>
               </div>
 
@@ -2497,7 +2480,6 @@
               src="assets/images/scenes/rainy-citadel-street.jpg"
               alt=""
               class="scene-photo scene-photo--venue-street"
-              data-parallax-speed="0.05"
               width="1344"
               height="756"
               loading="lazy"
@@ -2553,7 +2535,7 @@
                           rel="noopener noreferrer"
                           class="transit-dir-link"
                         >
-                          KPRIET Location &nearr;
+                          KPRIET Location &rarr;
                         </a>
                       </div>
                     </div>
@@ -2577,7 +2559,7 @@
                             rel="noopener noreferrer"
                             class="transit-dir-link"
                           >
-                            Airport Directions &nearr;
+                            Airport Directions &rarr;
                           </a>
                         </div>
                       </li>
@@ -2598,7 +2580,7 @@
                             rel="noopener noreferrer"
                             class="transit-dir-link"
                           >
-                            Railway Directions &nearr;
+                            Railway Directions &rarr;
                           </a>
                         </div>
                       </li>
@@ -2619,7 +2601,7 @@
                             rel="noopener noreferrer"
                             class="transit-dir-link"
                           >
-                            Bus Stop Directions &nearr;
+                            Bus Stop Directions &rarr;
                           </a>
                         </div>
                       </li>
@@ -2685,7 +2667,7 @@
       <div class="container">
         <div class="royal-divider footer-royal-divider">
           <span></span>
-          <svg class="royal-divider-crest"><use href="#got-sword-crest"/></svg>
+          <span class="plain-arrow" aria-hidden="true">→</span>
           <span></span>
         </div>
       </div>
@@ -2693,32 +2675,12 @@
 
     <!-- ==================== 10. MEDIEVAL CITADEL FOOTER ==================== -->
     <footer id="contact" class="site-footer">
-      <div class="footer-skyline-backdrop" aria-hidden="true">
-        <picture>
-          <source
-            type="image/webp"
-            srcset="assets/images/scenes/kingdom-skyline-640.webp 640w, assets/images/scenes/kingdom-skyline.webp 1344w"
-            sizes="(max-width: 767px) 100vw, 1344px"
-          />
-          <img
-            src="assets/images/scenes/kingdom-skyline.jpg"
-            alt=""
-            class="scene-photo scene-photo--kingdom-footer"
-            width="1344"
-            height="756"
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-        <div class="scene-scrim scene-scrim--footer-skyline"></div>
-      </div>
-      <canvas class="section-dragon-canvas" data-dragon-preset="footer" aria-hidden="true"></canvas>
       <div class="footer-battlement-trim" aria-hidden="true"></div>
       <div class="container footer-grid">
         <div class="footer-brand">
           <div class="brand-lockup">
             <img
-              src="assets/images/crest-logo.svg"
+            src="assets/images/hackxelerate-logo.svg"
               alt="HackXelerate '27 Crest"
               class="brand-crest"
               width="44"
@@ -2750,7 +2712,7 @@
               <path d="M12 21C12 21 19 15 19 10C19 6.1 15.9 3 12 3C8.1 3 5 6.1 5 10C5 15 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
               <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"/>
             </svg>
-            <span>KPRIET Location &nearr;</span>
+            <span>KPRIET Location &rarr;</span>
           </a>
 
           <!-- Official College & CSBS Department Branding Placeholders -->
@@ -2809,7 +2771,6 @@
         <div class="footer-col">
           <h3 class="footer-heading">The Citadel</h3>
           <ul class="footer-list">
-            <li><a href="#case-board">Investigation Board</a></li>
             <li><a href="#event-details">The Royal Summons</a></li>
             <li><a href="#why-participate">Why Participate</a></li>
             <li><a href="#gallery">The Chronicle</a></li>

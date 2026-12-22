@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="title desc">
+  <title id="title">HackXelerate</title>
+  <desc id="desc">HackXelerate geometric red mark and wordmark</desc>
+  <g fill="#8b1721">
+    <rect x="255" y="18" width="68" height="48"/>
+    <rect x="390" y="18" width="68" height="48"/>
+    <rect x="255" y="66" width="203" height="68"/>
+    <rect x="255" y="134" width="68" height="48"/>
+    <rect x="390" y="134" width="68" height="48"/>
+  </g>
+  <text x="34" y="238" font-family="Arial Black, Arial, sans-serif" font-size="64" font-weight="900" letter-spacing="-3" fill="#000">HACK</text>
+  <text x="255" y="238" font-family="Arial Black, Arial, sans-serif" font-size="64" font-weight="900" letter-spacing="-3" fill="#8b1721">X</text>
+  <text x="305" y="238" font-family="Arial Black, Arial, sans-serif" font-size="64" font-weight="900" letter-spacing="-3" fill="#000">ELERATE</text>
+</svg>

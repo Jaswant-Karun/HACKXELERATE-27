@@ -1,0 +1,1581 @@
+/* HackXelerate palette and static surface overrides. */
+:root {
+  --palette-charcoal: #534b4f;
+  --palette-brown: #4b3621;
+  --palette-espresso: #2c1608;
+  --palette-tan: #b38b6d;
+  --palette-sage: #939a89;
+
+  --bg-obsidian: var(--palette-espresso);
+  --bg-nightwatch: var(--palette-brown);
+  --bg-stone: var(--palette-charcoal);
+  --bg-iron: var(--palette-sage);
+  --bg-glass: rgba(44, 22, 8, 0.94);
+  --royal-gold: var(--palette-tan);
+  --royal-gold-bright: #d3ad8e;
+  --royal-gold-aged: #7d5d45;
+  --royal-gold-wash: rgba(179, 139, 109, 0.16);
+  --dragon-red: var(--palette-charcoal);
+  --dragon-red-deep: var(--palette-brown);
+  --dragon-red-ember: var(--palette-tan);
+  --dragon-red-wash: rgba(83, 75, 79, 0.22);
+  --winter-blue: var(--palette-sage);
+  --winter-frost: #c9cfc0;
+  --winter-mist: rgba(147, 154, 137, 0.16);
+  --parchment: #eadfd4;
+  --parchment-aged: #d3ad8e;
+  --parchment-ink: #2c1608;
+  --parchment-wash: rgba(234, 223, 212, 0.1);
+  --text-ivory: #f6f1eb;
+  --text-ash: #d5cdc5;
+  --text-slate: #b7b0aa;
+  --border-gold: rgba(179, 139, 109, 0.42);
+  --border-gold-strong: rgba(211, 173, 142, 0.78);
+  --border-winter: rgba(147, 154, 137, 0.42);
+  --border-dragon: rgba(83, 75, 79, 0.56);
+  --border-iron: rgba(234, 223, 212, 0.14);
+  --shadow-gold: 0 0 32px rgba(179, 139, 109, 0.2);
+  --shadow-dragon: 0 12px 34px rgba(44, 22, 8, 0.42);
+  --shadow-winter: 0 0 36px rgba(147, 154, 137, 0.18);
+}
+
+html,
+body {
+  background: var(--palette-espresso);
+  cursor: auto !important;
+}
+
+a,
+button,
+[role="button"] {
+  cursor: pointer !important;
+}
+
+body {
+  background-image: linear-gradient(180deg, var(--palette-espresso) 0%, var(--palette-brown) 52%, var(--palette-espresso) 100%);
+}
+
+/* Keep all background layers static or absent. */
+.realm-atmosphere,
+.global-ember-canvas,
+.global-rain-layer,
+.section-dragon-canvas,
+.ember-canvas,
+.mobile-embers,
+.hero-lightning,
+.hero-fog-layer,
+.bounty-dragonfire-glow,
+.throne-fire-glow,
+.footer-skyline-backdrop {
+  display: none !important;
+  animation: none !important;
+}
+
+.hero-bg-zoom,
+.hero-title-main,
+.hero-vignette,
+.hero-countdown,
+.bounty-poster-float,
+.scroll-cue-line {
+  animation: none !important;
+}
+
+.hero-bg-zoom {
+  transform: none !important;
+}
+
+.hero-video {
+  top: 50% !important;
+  left: 50% !important;
+  width: 100vh !important;
+  height: 100vw !important;
+  opacity: 1 !important;
+  transition: none !important;
+  transform: translate(-50%, -50%) rotate(-90deg) !important;
+  transform-origin: center center;
+}
+
+/* Overscan the rotated hero video so no viewport gaps appear at the edges. */
+.hero-media-layer,
+.hero-bg-zoom {
+  overflow: hidden !important;
+}
+
+.hero-video {
+  width: 110vh !important;
+  height: 110vw !important;
+  object-fit: cover !important;
+  transform: translate(-50%, -50%) rotate(-90deg) scale(1.34) !important;
+}
+
+.site-header {
+  background: rgba(44, 22, 8, 0.97) !important;
+  border-bottom: 1px solid var(--border-gold) !important;
+  box-shadow: 0 8px 24px rgba(44, 22, 8, 0.28);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.site-header.is-scrolled {
+  background: rgba(44, 22, 8, 0.97) !important;
+  border-bottom-color: var(--border-gold) !important;
+}
+
+.site-header .brand-text,
+.site-header .nav-link {
+  text-shadow: none;
+}
+
+.brand-crest {
+  width: 150px;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+.brand-text .brand-title {
+  display: none;
+}
+
+.plain-arrow {
+  display: inline-block;
+  color: var(--palette-tan);
+  font-size: 1.25rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.btn-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+/* Remove expensive blur/drop-shadow layers from cards and panels. */
+.westeros-frame,
+.opp-card-shadow,
+.venue-panel-shadow,
+.bounty-poster,
+.hero-countdown,
+.mobile-drawer-backdrop {
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Keep static photography light enough for smooth scrolling. */
+.scene-photo,
+.journey-map-bg img,
+.bounty-bg-img {
+  filter: none !important;
+  will-change: auto !important;
+}
+
+.journey-map-bg,
+.scroll-cue {
+  display: none !important;
+}
+
+.reveal,
+.reveal-on-load,
+.section-fade > .container,
+.section-fade > .section-scene-layer {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (max-width: 540px) {
+  .brand-crest {
+    width: 132px;
+    height: 48px;
+  }
+}
+
+.nav-rulebook-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0.55rem 0.4rem;
+  color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.84rem;
+  font-weight: 400;
+  border-bottom: 1px solid transparent;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.nav-rulebook-btn:hover,
+.nav-rulebook-btn:focus-visible {
+  color: var(--palette-tan);
+  border-bottom-color: var(--palette-tan);
+}
+
+.nav-register-btn,
+.nav-rulebook-btn {
+  min-height: 42px;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid var(--palette-tan);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--palette-tan), #d2aa88);
+  color: #fff !important;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.84rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  box-shadow: 0 7px 18px rgba(44, 22, 8, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.nav-register-btn:hover,
+.nav-register-btn:focus-visible,
+.nav-rulebook-btn:hover,
+.nav-rulebook-btn:focus-visible {
+  transform: translateY(-2px);
+  background: var(--palette-espresso);
+  color: #fff !important;
+  border-color: var(--palette-tan);
+  box-shadow: 0 10px 22px rgba(44, 22, 8, 0.42);
+}
+
+/* Premium countdown treatment. */
+.hero-countdown {
+  width: min(100%, 680px);
+  padding: 1.35rem 1.45rem 1.45rem;
+  border: 1px solid rgba(211, 173, 142, 0.7);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(44, 22, 8, 0.94), rgba(83, 75, 79, 0.86));
+  box-shadow: 0 18px 40px rgba(20, 9, 3, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.hero-countdown::before {
+  inset: 7px;
+  border: 1px solid rgba(234, 223, 212, 0.18);
+  border-radius: 14px;
+}
+
+.countdown-heading {
+  margin-bottom: 1rem;
+  color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+}
+
+.countdown-unit {
+  min-height: 96px;
+  padding: 0.9rem 0.7rem;
+  border: 1px solid rgba(211, 173, 142, 0.45);
+  border-radius: 14px;
+  background: rgba(44, 22, 8, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 18px rgba(20, 9, 3, 0.24);
+}
+
+.countdown-value {
+  color: #fff;
+  font-family: "League Spartan", Arial, sans-serif;
+  font-size: clamp(1.9rem, 4vw, 2.65rem);
+  font-weight: 500;
+  text-shadow: 0 3px 14px rgba(20, 9, 3, 0.7);
+}
+
+#case-board {
+  display: none !important;
+}
+
+/* Modern About cards. */
+.about-layout {
+  gap: clamp(1.25rem, 3vw, 2.4rem);
+}
+
+.castle-showcase,
+.parchment-panel,
+.parchment-mini-panel {
+  border: 1px solid rgba(211, 173, 142, 0.48) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg, rgba(83, 75, 79, 0.94), rgba(44, 22, 8, 0.96)) !important;
+  box-shadow: 0 18px 36px rgba(20, 9, 3, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+  clip-path: none !important;
+}
+
+.castle-showcase {
+  overflow: hidden;
+  padding: 0.65rem;
+}
+
+.castle-media-arch {
+  min-height: 300px;
+  border-radius: 17px;
+  overflow: hidden;
+  background: var(--palette-espresso);
+}
+
+.castle-img-uploaded {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+  filter: none !important;
+}
+
+.castle-caption-bar {
+  padding: 1rem 0.6rem 0.35rem;
+  background: transparent !important;
+}
+
+.parchment-panel,
+.parchment-mini-panel {
+  padding: clamp(1.25rem, 2.2vw, 2rem) !important;
+}
+
+.parchment-panel:hover,
+.parchment-mini-panel:hover {
+  border-color: var(--palette-tan) !important;
+  transform: translateY(-3px);
+}
+
+.parchment-label,
+.pillar-numeral {
+  color: var(--palette-tan) !important;
+}
+
+.parchment-panel p,
+.parchment-mini-panel p {
+  color: rgba(246, 241, 235, 0.82) !important;
+}
+
+/* Montserrat exhibit cards for the Kingdom's Opportunity section. */
+.opportunity-section {
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.opportunity-section .opportunity-title,
+.opportunity-section .opportunity-file-tag,
+.opportunity-section .opp-exhibit-label,
+.opportunity-section .opp-card-title,
+.opportunity-section .opp-card-body {
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.opp-exhibits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.opp-card,
+.opp-card--torn-a,
+.opp-card--torn-b {
+  transform: none !important;
+  padding: 0 !important;
+}
+
+.opp-card::before,
+.opp-card::after,
+.opp-tape {
+  display: none !important;
+}
+
+.opp-card-shadow {
+  height: 100%;
+  padding: 0 !important;
+  border: 1px solid rgba(211, 173, 142, 0.48);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(83, 75, 79, 0.94), rgba(44, 22, 8, 0.96));
+  box-shadow: 0 16px 30px rgba(20, 9, 3, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.opp-card:hover .opp-card-shadow {
+  transform: translateY(-5px);
+  border-color: var(--palette-tan);
+  box-shadow: 0 22px 36px rgba(20, 9, 3, 0.48), 0 0 20px rgba(179, 139, 109, 0.12);
+}
+
+.opp-paper {
+  min-height: 230px;
+  padding: 1.4rem !important;
+  border: 0 !important;
+  border-radius: 18px;
+  background: transparent !important;
+}
+
+.opp-exhibit-label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--palette-tan) !important;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.opp-red-square {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--palette-tan) !important;
+}
+
+.opp-card-title {
+  margin-top: 1rem;
+  color: #fff !important;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+}
+
+.opp-card-body {
+  margin-top: 0.8rem;
+  color: rgba(246, 241, 235, 0.78) !important;
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .opp-exhibits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .opp-exhibits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Final countdown adjustments: no center seam, event name heading. */
+.countdown-value::after {
+  display: none !important;
+}
+
+/* Distinct royal bounty treatment. */
+.bounty-section {
+  background: linear-gradient(180deg, rgba(44, 22, 8, 0.18), rgba(83, 75, 79, 0.32));
+}
+
+.bounty-bg-layer {
+  background: url("../assets/images/royal-bounty.jpg") center top / cover no-repeat !important;
+}
+
+.bounty-bg-layer picture {
+  display: none !important;
+}
+
+.bounty-header {
+  text-align: center;
+}
+
+.bounty-title {
+  color: #fff !important;
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: clamp(2rem, 5vw, 4rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em !important;
+}
+
+.bounty-file-tag,
+.bounty-issued-dept {
+  font-family: "Montserrat", Arial, sans-serif !important;
+  letter-spacing: 0.16em;
+}
+
+.bounty-stage {
+  display: flex;
+  justify-content: center;
+}
+
+.bounty-poster-float {
+  width: min(100%, 650px);
+}
+
+.bounty-poster {
+  border: 1px solid rgba(211, 173, 142, 0.82) !important;
+  border-radius: 6px !important;
+  background: linear-gradient(160deg, #2c1608 0%, #4b3621 52%, #2c1608 100%) !important;
+  box-shadow: 0 24px 48px rgba(20, 9, 3, 0.6), inset 0 0 0 6px rgba(44, 22, 8, 0.7), inset 0 0 0 7px rgba(211, 173, 142, 0.22) !important;
+  clip-path: none !important;
+}
+
+.bounty-inner-border {
+  margin: 1rem;
+  padding: 1.7rem 1.4rem 1.25rem;
+  border: 1px solid rgba(211, 173, 142, 0.5);
+  border-radius: 3px;
+}
+
+.bounty-poster-heading {
+  color: #fff !important;
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: 1.55rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.2em !important;
+}
+
+.bounty-pool-trigger {
+  border: 1px solid rgba(211, 173, 142, 0.48) !important;
+  border-radius: 14px !important;
+  background: rgba(44, 22, 8, 0.62) !important;
+}
+
+.bounty-pool-label,
+.bounty-reward-tag,
+.place-label,
+.bounty-issued-main {
+  font-family: "Montserrat", Arial, sans-serif !important;
+  letter-spacing: 0.14em;
+}
+
+.bounty-total-amount,
+.split-mini-val,
+.place-revealed {
+  color: #fff !important;
+  font-family: "League Spartan", Arial, sans-serif !important;
+}
+
+.bounty-positions-grid {
+  gap: 0.75rem !important;
+}
+
+.bounty-place-card {
+  border: 1px solid rgba(211, 173, 142, 0.36) !important;
+  border-radius: 10px !important;
+  background: rgba(44, 22, 8, 0.64) !important;
+}
+
+.bounty-section .bounty-header,
+.bounty-section .bounty-header *,
+.bounty-section .bounty-poster,
+.bounty-section .bounty-poster *,
+.bounty-section .bounty-place-card,
+.bounty-section .bounty-place-card * {
+  color: #fff !important;
+}
+
+/* Match Royal Summons typography to the Royal Bounty hierarchy. */
+.summons-section .section-title {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em;
+}
+
+/* Match the About heading to the Royal Summons typography. */
+.realm-section .section-title {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em;
+}
+
+/* Dark four-panel countdown treatment based on the latest reference. */
+.hero-countdown {
+  width: min(100%, 720px) !important;
+  padding: 1.7rem 1.1rem 1.25rem !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #090909 !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5) !important;
+}
+
+.hero-countdown::before {
+  display: none !important;
+}
+
+.countdown-heading {
+  margin-bottom: 1.35rem !important;
+  color: #f2f2f2 !important;
+  font-family: "Montserrat", Arial, sans-serif !important;
+  font-size: clamp(1.65rem, 4vw, 2.35rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.countdown-heading::before,
+.countdown-heading::after {
+  display: none !important;
+}
+
+.countdown-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: clamp(0.55rem, 2.4vw, 1.35rem) !important;
+  align-items: start;
+}
+
+.countdown-sep {
+  display: none !important;
+}
+
+.countdown-grid .countdown-unit,
+.countdown-grid .countdown-unit:last-of-type {
+  display: flex !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border: 1px solid #222226 !important;
+  border-radius: 9px !important;
+  background: #151519 !important;
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.035) !important;
+  overflow: hidden;
+}
+
+.countdown-grid .countdown-unit::after {
+  display: none !important;
+}
+
+.countdown-value {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 108px;
+  padding: 0.7rem 0.25rem;
+  color: #f1f1f3 !important;
+  font-family: "Montserrat", Arial, sans-serif !important;
+  font-size: clamp(2.1rem, 5vw, 3.65rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1 !important;
+  text-shadow: none !important;
+  background: linear-gradient(180deg, #1c1c21, #111114) !important;
+}
+
+.countdown-value::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.78);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.countdown-name {
+  width: 100%;
+  padding: 0.72rem 0.25rem 0.8rem;
+  color: #e5e5e7 !important;
+  font-family: "Montserrat", Arial, sans-serif !important;
+  font-size: clamp(0.58rem, 1.3vw, 0.76rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-align: center;
+  background: #151519;
+}
+
+@media (max-width: 560px) {
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+  }
+
+  .countdown-value {
+    min-height: 88px;
+  }
+}
+
+.summons-section .section-lead,
+.summons-section .summons-label {
+  font-family: "Montserrat", Arial, sans-serif !important;
+}
+
+.summons-section .summons-value {
+  font-family: "League Spartan", Arial, sans-serif !important;
+  font-weight: 500;
+}
+
+.summons-section .section-scene-layer {
+  background: url("../assets/images/royal-summons.jpg") center center / cover no-repeat !important;
+}
+
+.summons-section .section-scene-layer picture {
+  display: none !important;
+}
+
+/* Flip-clock countdown inspired by the supplied reference. */
+.hero-countdown {
+  width: min(100%, 650px);
+  padding: 1.35rem 1rem 1.15rem;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: rgba(18, 18, 18, 0.88) !important;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45) !important;
+}
+
+.hero-countdown::before {
+  display: none;
+}
+
+.countdown-heading {
+  margin-bottom: 1.1rem;
+  color: #fff !important;
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: clamp(1.2rem, 2.8vw, 1.8rem) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.countdown-grid {
+  display: flex !important;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(0.75rem, 3vw, 2rem);
+}
+
+.countdown-unit {
+  min-width: 112px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  gap: 0.55rem;
+}
+
+.countdown-value {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 86px;
+  overflow: hidden;
+  border: 1px solid #a4a4a4;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f6f6f6 0%, #d7d7d7 47%, #242424 48%, #101010 53%, #d2d2d2 54%, #f5f5f5 100%);
+  color: #272727 !important;
+  font-family: "League Spartan", Arial, sans-serif !important;
+  font-size: clamp(2.4rem, 6vw, 4rem) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 2px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 5px 0 #777, 0 10px 16px rgba(0, 0, 0, 0.38), inset 0 1px 0 #fff;
+}
+
+.countdown-value::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(20, 20, 20, 0.78);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.countdown-name {
+  color: #fff !important;
+  font-family: "Montserrat", Arial, sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.12em !important;
+}
+
+.countdown-sep {
+  display: none !important;
+}
+
+.countdown-grid .countdown-unit:last-of-type {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .countdown-grid {
+    gap: 0.55rem;
+  }
+
+  .countdown-unit {
+    min-width: 0 !important;
+  }
+
+  .countdown-value {
+    width: clamp(76px, 26vw, 100px);
+    height: clamp(66px, 21vw, 80px);
+    font-size: clamp(2rem, 11vw, 3rem) !important;
+  }
+}
+
+/* Use the Royal Bounty heading style for the requested section titles. */
+.why-section .section-title,
+.chronicle-section .section-title,
+.journey-section .section-title,
+#rules .section-title,
+.sponsors-section .section-title {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em;
+}
+
+/* Match the Kingdom's Opportunity heading to the Royal Bounty typography. */
+.opportunity-section .opportunity-title {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em;
+}
+
+/* Rulebook-aligned Event Journey: three clear progression stages. */
+.journey-section {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(179, 139, 109, 0.16), transparent 34%),
+    linear-gradient(180deg, rgba(44, 22, 8, 0.2), rgba(8, 11, 16, 0.92));
+}
+
+.journey-section .section-header {
+  max-width: 820px;
+}
+
+.journey-section .section-kicker {
+  color: var(--palette-tan) !important;
+}
+
+.journey-section .section-lead {
+  max-width: 680px;
+  margin-inline: auto;
+  color: rgba(246, 241, 235, 0.82) !important;
+}
+
+.westeros-journey-map {
+  position: relative;
+  display: grid;
+  gap: 2.25rem;
+  max-width: 980px;
+  margin-inline: auto;
+  padding-block: 1.25rem 0.5rem;
+}
+
+.journey-spine {
+  position: absolute;
+  top: 2.25rem;
+  bottom: 2.25rem;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent, var(--palette-tan) 8%, var(--palette-tan) 92%, transparent);
+  box-shadow: 0 0 18px rgba(179, 139, 109, 0.42);
+}
+
+.journey-checkpoint {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr);
+  align-items: center;
+  min-height: 180px;
+}
+
+.journey-checkpoint .checkpoint-card {
+  grid-column: 1;
+  width: min(100%, 430px);
+  padding: 1.45rem 1.55rem;
+  border: 1px solid rgba(179, 139, 109, 0.55) !important;
+  border-radius: 4px !important;
+  background: linear-gradient(145deg, rgba(44, 22, 8, 0.9), rgba(24, 18, 17, 0.96)) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(246, 241, 235, 0.1) !important;
+}
+
+.journey-checkpoint.checkpoint-right .checkpoint-card {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.checkpoint-medallion {
+  grid-column: 2;
+  grid-row: 1;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--palette-tan);
+  border-radius: 50%;
+  background: #2c1608;
+  color: #f6f1eb;
+  box-shadow: 0 0 0 7px rgba(44, 22, 8, 0.86), 0 0 24px rgba(179, 139, 109, 0.35);
+}
+
+.checkpoint-medallion svg {
+  width: 25px;
+  height: 25px;
+}
+
+.checkpoint-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.8rem;
+  border-bottom: 1px solid rgba(179, 139, 109, 0.3);
+  padding-bottom: 0.75rem;
+}
+
+.checkpoint-stage-tag,
+.checkpoint-realm {
+  font-family: "Montserrat", Arial, sans-serif !important;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.checkpoint-stage-tag {
+  color: var(--palette-tan) !important;
+}
+
+.checkpoint-realm {
+  color: rgba(246, 241, 235, 0.58) !important;
+}
+
+.checkpoint-title {
+  margin-top: 1rem;
+  color: #fff !important;
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em;
+}
+
+.checkpoint-list {
+  margin-top: 0.9rem;
+  padding-left: 1.1rem;
+  color: rgba(246, 241, 235, 0.78) !important;
+  font-family: "Montserrat", Arial, sans-serif !important;
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.checkpoint-list li {
+  list-style: "→  ";
+  padding-left: 0.25rem;
+}
+
+.checkpoint-card-finale {
+  border-color: rgba(198, 161, 91, 0.82) !important;
+  background: linear-gradient(145deg, rgba(92, 30, 24, 0.9), rgba(44, 22, 8, 0.96)) !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), 0 0 30px rgba(158, 57, 48, 0.2) !important;
+}
+
+.checkpoint-card-finale .checkpoint-stage-tag {
+  color: #e0bf7e !important;
+}
+
+@media (max-width: 767px) {
+  .westeros-journey-map {
+    gap: 1.25rem;
+    padding-left: 2.25rem;
+  }
+
+  .journey-spine {
+    left: 0.9rem;
+    transform: none;
+  }
+
+  .journey-checkpoint,
+  .journey-checkpoint.checkpoint-right {
+    display: block;
+    min-height: 0;
+  }
+
+  .journey-checkpoint .checkpoint-medallion,
+  .journey-checkpoint.checkpoint-right .checkpoint-medallion {
+    position: absolute;
+    top: 1.1rem;
+    left: -2.25rem;
+    width: 42px;
+    height: 42px;
+  }
+
+  .journey-checkpoint .checkpoint-card,
+  .journey-checkpoint.checkpoint-right .checkpoint-card {
+    width: 100%;
+    justify-self: auto;
+    padding: 1.2rem 1.05rem;
+  }
+}
+
+.countdown-name {
+  color: var(--palette-tan);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+}
+
+.countdown-sep {
+  color: var(--palette-tan);
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+@media (max-width: 767px) {
+  .nav-rulebook-btn {
+    display: none;
+  }
+
+  .hero-countdown {
+    padding: 1.1rem 0.85rem 1.2rem;
+  }
+}
+
+.mobile-drawer {
+  background: var(--palette-brown) !important;
+}
+
+.hero-vignette {
+  background: linear-gradient(180deg, rgba(44, 22, 8, 0.34), rgba(44, 22, 8, 0.84) 78%, var(--palette-espresso) 100%);
+}
+
+.site-footer {
+  background: var(--palette-brown) !important;
+  border-top: 1px solid var(--border-gold);
+}
+
+.footer-bottom {
+  background: var(--palette-espresso) !important;
+  border-top-color: var(--border-gold) !important;
+}
+
+.westeros-frame,
+.parchment-mini-panel,
+.faq-item,
+.decree-item,
+.hero-countdown,
+.countdown-unit {
+  background: var(--palette-charcoal);
+}
+
+.btn-dragonfire {
+  background: var(--palette-tan);
+  color: var(--palette-espresso);
+  border-color: var(--palette-tan);
+}
+
+.btn-outline-gold,
+.btn-ghost {
+  background: transparent;
+  color: var(--parchment);
+  border-color: var(--border-gold-strong);
+}
+
+/* Refined navigation shell. */
+.site-header {
+  height: 88px;
+  padding: 0.7rem 0;
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+.nav-shell {
+  position: relative;
+  min-height: 68px;
+  padding: 0.45rem 0.7rem 0.45rem 1rem;
+  border: 1px solid rgba(179, 139, 109, 0.5);
+  border-radius: 18px;
+  background: linear-gradient(110deg, rgba(44, 22, 8, 0.98), rgba(75, 54, 33, 0.94));
+  box-shadow: 0 12px 30px rgba(20, 9, 3, 0.42), inset 0 1px 0 rgba(234, 223, 212, 0.1);
+}
+
+.brand-lockup {
+  gap: 0.8rem;
+  min-width: 150px;
+}
+
+.brand-crest {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  padding: 4px;
+  border: 1px solid rgba(179, 139, 109, 0.65);
+  border-radius: 10px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.site-header .nav-link,
+.site-header .brand-sub,
+.site-header .nav-register-btn,
+.mobile-menu-btn {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+}
+
+.brand-text .brand-sub {
+  color: var(--palette-tan);
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+}
+
+.nav-right {
+  gap: 1rem;
+}
+
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 0.7rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.nav-link {
+  padding: 0.48rem 0.2rem;
+  color: #fff !important;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.nav-link::after {
+  display: none;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.is-active {
+  color: #fff !important;
+  background: transparent;
+  box-shadow: inset 0 -2px 0 var(--palette-tan);
+}
+
+.site-header .brand-sub {
+  color: #fff !important;
+}
+
+.nav-register-btn {
+  min-height: 42px;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid var(--palette-tan);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--palette-tan), #d2aa88);
+  color: var(--palette-espresso);
+  letter-spacing: 0.12em;
+  font-weight: 400;
+  box-shadow: 0 7px 18px rgba(44, 22, 8, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.nav-register-btn:hover,
+.nav-register-btn:focus-visible {
+  transform: translateY(-2px);
+  background: var(--palette-espresso);
+  color: var(--palette-tan);
+  border-color: var(--palette-tan);
+}
+
+.mobile-menu-btn {
+  border-radius: 10px;
+  background: rgba(44, 22, 8, 0.55);
+}
+
+@media (max-width: 1079px) {
+  .site-header {
+    padding-inline: 0.65rem;
+  }
+
+  .nav-shell {
+    width: 100%;
+  }
+
+  .nav-links {
+    position: static;
+    transform: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .site-header {
+    height: 78px;
+    padding: 0.55rem 0.45rem;
+  }
+
+  .nav-shell {
+    min-height: 60px;
+    padding: 0.35rem 0.45rem 0.35rem 0.65rem;
+    border-radius: 14px;
+  }
+
+  .brand-lockup {
+    min-width: 0;
+  }
+
+  .brand-crest {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+}
+
+/* Countdown final override: keep live values visible above legacy styles. */
+.hero-countdown {
+  background: #090909 !important;
+  border: 0 !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5) !important;
+}
+
+.countdown-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: clamp(0.55rem, 2.4vw, 1.35rem) !important;
+}
+
+.countdown-grid .countdown-unit,
+.countdown-grid .countdown-unit:last-of-type {
+  display: flex !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 1px solid #222226 !important;
+  border-radius: 9px !important;
+  background: #151519 !important;
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.42) !important;
+}
+
+.countdown-value {
+  display: grid !important;
+  position: relative !important;
+  place-items: center !important;
+  width: 100% !important;
+  min-height: 108px !important;
+  padding: 0.7rem 0.25rem !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #f1f1f3 !important;
+  background: linear-gradient(180deg, #1c1c21, #111114) !important;
+  box-shadow: none !important;
+  font-family: "Montserrat", Arial, sans-serif !important;
+  font-size: clamp(2.1rem, 5vw, 3.65rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1 !important;
+  text-shadow: none !important;
+}
+
+.countdown-value::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 1px !important;
+  transform: translateY(-50%) !important;
+  background: rgba(0, 0, 0, 0.78) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.035) !important;
+}
+
+.countdown-name {
+  color: #e5e5e7 !important;
+  background: #151519 !important;
+}
+
+@media (max-width: 560px) {
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .countdown-value {
+    min-height: 88px !important;
+  }
+}
+
+/* Clean modern typography for the front-page hero content. */
+.hero-title-main,
+.eyebrow-text,
+.hero-tagline,
+.hero-supporting,
+.hero-date,
+.hero-venue,
+.hero-fee-badge {
+  font-family: "Montserrat", Arial, sans-serif !important;
+}
+
+.hero-title-main {
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.eyebrow-text {
+  font-size: clamp(0.68rem, 1.2vw, 0.86rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1.6 !important;
+}
+
+.hero-tagline {
+  font-size: clamp(1rem, 2vw, 1.4rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+}
+
+.hero-supporting {
+  font-size: clamp(0.94rem, 1.45vw, 1.12rem) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.65 !important;
+}
+
+.hero-date {
+  font-size: clamp(1rem, 1.8vw, 1.28rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+}
+
+.hero-venue {
+  font-size: clamp(0.68rem, 1.15vw, 0.82rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+}
+
+.hero-fee-badge {
+  font-size: clamp(0.7rem, 1.2vw, 0.82rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+}
+
+/* Royal Bounty typography hierarchy for Chronicle Vault and King's Decree cards. */
+.chronicle-section .chronicle-vault-notice,
+.decree-section .decree-chamber,
+.decree-section .decree-item {
+  font-family: "Playfair Display", Georgia, serif !important;
+}
+
+.chronicle-section .vault-title,
+.decree-section .decree-cat-title {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em;
+}
+
+.chronicle-section .realm-badge,
+.chronicle-section .vault-copy,
+.chronicle-section .btn,
+.decree-section .decree-toolbar-note,
+.decree-section .decree-rule-list,
+.decree-section .decree-body,
+.decree-section .decree-trigger {
+  font-family: "Montserrat", Arial, sans-serif !important;
+}
+
+.decree-section .decree-trigger {
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+}
+
+.decree-section .decree-rule-list {
+  line-height: 1.75;
+}
+
+/* Modern registration fee pill for the front-page hero. */
+.hero-fee-badge {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.45rem !important;
+  min-height: 46px;
+  padding: 0.7rem 1.35rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 999px !important;
+  clip-path: none !important;
+  background: linear-gradient(135deg, #7c3aed 0%, #c026d3 48%, #ec4899 100%) !important;
+  color: #fff !important;
+  font-family: "Montserrat", Arial, sans-serif !important;
+  font-size: clamp(0.7rem, 1.2vw, 0.82rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  box-shadow: 0 10px 26px rgba(192, 38, 211, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.hero-fee-badge:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 32px rgba(236, 72, 153, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+}
+.bounty-split-view {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: stretch;
+  gap: 0.75rem !important;
+}
+
+.bounty-split-view .bounty-split-mini {
+  flex: 0 1 240px;
+  width: min(100%, 240px);
+}
+
+@media (max-width: 480px) {
+  .bounty-split-view {
+    flex-wrap: wrap;
+  }
+
+  .bounty-split-view .bounty-split-mini {
+    flex-basis: 42%;
+  }
+}
+
+/* Rule poster viewer */
+.decree-trigger {
+  position: relative;
+}
+
+.decree-trigger::after {
+  content: "VIEW POSTER";
+  margin-left: auto;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid rgba(224, 191, 126, 0.34);
+  border-radius: 999px;
+  color: var(--royal-gold-bright);
+  font-family: var(--font-ui);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.72;
+  transition: opacity 180ms ease, background-color 180ms ease;
+}
+
+.decree-trigger:hover::after,
+.decree-trigger:focus-visible::after {
+  opacity: 1;
+  background: rgba(198, 161, 91, 0.14);
+}
+
+.rule-poster-modal[hidden] {
+  display: none;
+}
+
+.rule-poster-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.rule-poster-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 5, 8, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.rule-poster-dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 760px);
+  max-height: 94vh;
+  overflow: hidden;
+  border: 1px solid var(--border-gold-strong);
+  border-radius: 14px;
+  background: #121822;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.78), 0 0 36px rgba(198, 161, 91, 0.18);
+}
+
+.rule-poster-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border-gold);
+  background: linear-gradient(135deg, #24190e, #151b25);
+}
+
+.rule-poster-dialog-header h2 {
+  color: var(--text-ivory);
+  font-family: var(--font-display);
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rule-poster-close {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--border-gold);
+  border-radius: 50%;
+  color: var(--text-ivory);
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.rule-poster-close:hover,
+.rule-poster-close:focus-visible {
+  background: rgba(198, 161, 91, 0.18);
+}
+
+.rule-poster-frame {
+  display: grid;
+  min-height: 180px;
+  overflow: auto;
+  place-items: center;
+  padding: 0.8rem;
+  color: var(--text-ash);
+  font-family: var(--font-ui);
+  text-align: center;
+}
+
+.rule-poster-frame img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(94vh - 82px);
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+  .decree-trigger::after {
+    content: "POSTER";
+    padding-inline: 0.42rem;
+    font-size: 0.5rem;
+  }
+
+  .rule-poster-dialog {
+    width: min(96vw, 760px);
+    max-height: 90vh;
+  }
+}
+
+/* Match the Claim Your Place cards to the Royal Bounty typography hierarchy. */
+.why-section .banner-numeral {
+  font-family: var(--font-ornate) !important;
+  font-weight: 900;
+}
+
+.why-section .banner-realm-tag {
+  font-family: var(--font-display) !important;
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.why-section .banner-title {
+  font-family: var(--font-ornate) !important;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.why-section .banner-desc {
+  font-family: var(--font-editorial) !important;
+  font-size: clamp(1.08rem, 1.45vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.5;
+}

@@ -24,7 +24,7 @@
         hint.textContent = visible
           ? isPinned
             ? "Pinned — Tap again to view ₹50,000"
-            : "₹25,000 + ₹15,000 + ₹10,000 = ₹50,000"
+            : "₹25,000 + ₹10,000 + ₹3,000 × 5 = ₹50,000"
           : "Hover or tap ₹50,000 for prize split";
       }
     }
