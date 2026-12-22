@@ -5,7 +5,7 @@
  */
 window.HX27_CONFIG = {
   registrationUrl:
-    "https://dossier.events/event/01a225f5-079e-7592-a199-fd4dee6158ae?src=copy",
+    "https://dossier.events/event/01a29bec-b8af-7c35-bf4e-e53da13b5411?src=copyintegret",
 
   // Official Countdown Target: 2 February 2027, 00:00:00 India Standard Time (IST)
   countdownTarget: "2027-02-02T00:00:00+05:30",
