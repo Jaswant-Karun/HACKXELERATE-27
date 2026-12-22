@@ -3190,6 +3190,225 @@ body {
     linear-gradient(135deg, rgba(47, 22, 28, 0.98), rgba(22, 22, 22, 0.98)) !important;
 }
 
+/* Pre-footer registration panel built from the supplied artwork. */
+.prefooter-cta-section {
+  padding: clamp(3.5rem, 8vw, 7rem) 0;
+  background:
+    linear-gradient(rgba(242, 241, 237, 0.22), rgba(242, 241, 237, 0.3)),
+    url("../assets/images/FOOETR.jpg") center 64% / cover no-repeat;
+}
+
+.prefooter-cta-panel {
+  position: relative;
+  width: min(100%, 980px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(150px, 0.75fr) minmax(280px, 1.4fr) minmax(150px, 0.75fr);
+  align-items: stretch;
+  min-height: 340px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #161616;
+  box-shadow: 0 24px 55px rgba(22, 22, 22, 0.28);
+}
+
+.prefooter-cta-visual {
+  position: relative;
+  min-height: 340px;
+  overflow: hidden;
+}
+
+.prefooter-cta-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 45%, #161616 100%);
+  pointer-events: none;
+}
+
+.prefooter-cta-visual-right::after {
+  background: linear-gradient(270deg, transparent 45%, #161616 100%);
+}
+
+.prefooter-cta-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.9;
+  transition: transform 500ms ease, opacity 300ms ease;
+}
+
+.prefooter-cta-visual-left img {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.prefooter-cta-visual-right img {
+  transform: scale(1.12) rotate(4deg);
+}
+
+.prefooter-cta-panel:hover .prefooter-cta-visual img {
+  opacity: 1;
+}
+
+.prefooter-cta-panel:hover .prefooter-cta-visual-left img {
+  transform: scale(1.16) rotate(-4deg);
+}
+
+.prefooter-cta-panel:hover .prefooter-cta-visual-right img {
+  transform: scale(1.16) rotate(4deg);
+}
+
+.prefooter-cta-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.prefooter-cta-kicker {
+  color: #ff7184;
+  font-family: var(--font-ui) !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.prefooter-cta-content h2 {
+  color: #ffffff;
+  font-family: var(--font-ui) !important;
+  font-size: clamp(2.2rem, 5vw, 4.75rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.prefooter-cta-content .btn-royal-gold-glow[data-registration-link] {
+  min-width: 180px;
+  justify-content: center;
+}
+
+@media (max-width: 700px) {
+  .prefooter-cta-section {
+    padding: 3rem 0;
+  }
+
+  .prefooter-cta-panel {
+    grid-template-columns: 1fr 1fr;
+    min-height: 310px;
+  }
+
+  .prefooter-cta-content {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-height: 310px;
+    padding: 2rem 1rem;
+    background: rgba(22, 22, 22, 0.68);
+  }
+
+  .prefooter-cta-visual {
+    min-height: 310px;
+  }
+
+  .prefooter-cta-content h2 {
+    font-size: clamp(2rem, 11vw, 3.25rem);
+  }
+}
+
+/* Light illustrated footer background with high-contrast typography. */
+.site-footer {
+  background:
+    linear-gradient(90deg, rgba(22, 22, 22, 0.2) 0%, rgba(22, 22, 22, 0.96) 38%, rgba(22, 22, 22, 0.96) 62%, rgba(22, 22, 22, 0.2) 100%),
+    url("../assets/images/Footer above 1.jpg") left center / 50% 100% no-repeat,
+    url("../assets/images/FOOTER ABOVE 2.jpg") right center / 50% 100% no-repeat,
+    #161616 !important;
+  color: #f2f1ed !important;
+  border-top: 1px solid rgba(242, 241, 237, 0.2) !important;
+}
+
+.site-footer .footer-battlement-trim {
+  background: rgba(22, 22, 22, 0.82) !important;
+}
+
+.site-footer .brand-title,
+.site-footer .footer-heading,
+.site-footer .footer-contact-label {
+  color: #710014 !important;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.site-footer .brand-sub,
+.site-footer .footer-org,
+.site-footer .footer-address,
+.site-footer .footer-list a,
+.site-footer .contact-pill,
+.site-footer .contact-pill-num,
+.site-footer .footer-socials,
+.site-footer .footer-socials a,
+.site-footer .footer-bottom-inner,
+.site-footer .realm-quote p {
+  color: #161616 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.72);
+}
+
+.site-footer .footer-list a:hover,
+.site-footer .footer-list a:focus-visible,
+.site-footer .footer-socials a:hover,
+.site-footer .footer-socials a:focus-visible,
+.site-footer .contact-pill:hover,
+.site-footer .contact-pill:focus-visible {
+  color: #710014 !important;
+}
+
+.site-footer .contact-pill {
+  border-color: rgba(113, 0, 20, 0.36) !important;
+  background: rgba(242, 241, 237, 0.62) !important;
+}
+
+.site-footer .footer-bottom {
+  background: rgba(22, 22, 22, 0.84) !important;
+  border-top-color: rgba(242, 241, 237, 0.2) !important;
+}
+
+.footer-divider-band {
+  background: #161616 !important;
+  border-color: rgba(242, 241, 237, 0.2) !important;
+}
+
+.site-footer .brand-title,
+.site-footer .footer-heading,
+.site-footer .footer-contact-label {
+  color: #ff9aaa !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.site-footer .brand-sub,
+.site-footer .footer-org,
+.site-footer .footer-address,
+.site-footer .footer-list a,
+.site-footer .contact-pill,
+.site-footer .contact-pill-num,
+.site-footer .footer-socials,
+.site-footer .footer-socials a,
+.site-footer .footer-bottom-inner,
+.site-footer .realm-quote p {
+  color: #f2f1ed !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.82);
+}
+
+.site-footer .contact-pill {
+  border-color: rgba(255, 154, 170, 0.42) !important;
+  background: rgba(22, 22, 22, 0.68) !important;
+}
+
 /* Match the season CTA to the header Register Now button. */
 .btn-outline-gold[data-registration-link] {
   min-height: 42px;
