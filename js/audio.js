@@ -1,7 +1,7 @@
 /**
  * HackXelerate 2027 — Ambient Soundtrack Controller
  * Gracefully hides the audio control when no audioSrc is configured,
- * and starts playback only after an explicit user interaction.
+ * and starts playback on page load when the browser permits it.
  */
 (function () {
   const STORAGE_KEY = "hx27_music_preference";
@@ -44,12 +44,30 @@
       }
     }
 
-    // Never autoplay on page load; reflect saved preference as ready until user interaction
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "on" && !prefersReduced) {
-      updateUI(false, true);
-    } else {
-      updateUI(false, false);
+    const allowAutoplay = saved !== "off" && !prefersReduced;
+    updateUI(false, allowAutoplay);
+
+    function startPlayback() {
+      if (isPlaying || !allowAutoplay) return;
+      audioEl
+        .play()
+        .then(() => {
+          isPlaying = true;
+          localStorage.setItem(STORAGE_KEY, "on");
+          updateUI(true, false);
+        })
+        .catch(() => {
+          updateUI(false, true);
+        });
+    }
+
+    if (allowAutoplay) {
+      audioEl.autoplay = true;
+      startPlayback();
+      ["pointerdown", "keydown", "touchstart"].forEach((eventName) => {
+        document.addEventListener(eventName, startPlayback, { once: true, passive: true });
+      });
     }
 
     toggleBtn.addEventListener("click", () => {
@@ -59,6 +77,7 @@
         localStorage.setItem(STORAGE_KEY, "off");
         updateUI(false, false);
       } else {
+        audioEl.autoplay = false;
         audioEl
           .play()
           .then(() => {

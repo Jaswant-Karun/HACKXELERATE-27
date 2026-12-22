@@ -66,5 +66,5 @@ window.HX27_CONFIG = {
   },
 
   // Set to "assets/audio/theme.mp3" once an authorized audio track is uploaded
-  audioSrc: null,
+  audioSrc: "assets/music/GOT BACKGROUND.m4a",
 };
