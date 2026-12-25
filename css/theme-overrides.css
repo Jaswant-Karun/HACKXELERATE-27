@@ -289,6 +289,288 @@ body {
   display: none !important;
 }
 
+/* Prize dossier cards: pinned one-to-one to the central bounty poster. */
+.bounty-stage {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.78fr) minmax(320px, 490px) minmax(180px, 0.78fr);
+  align-items: center;
+  gap: clamp(1rem, 3.2vw, 3.25rem);
+  width: min(100%, 1180px);
+  margin-inline: auto;
+}
+
+.bounty-case {
+  position: relative;
+  min-height: 270px;
+  padding: 1.6rem 1.3rem 1.25rem;
+  border: 1px solid rgba(198, 161, 91, 0.62);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 249, 229, 0.12), transparent 34%),
+    linear-gradient(155deg, rgba(30, 27, 24, 0.94), rgba(12, 15, 21, 0.97));
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(230, 213, 181, 0.14);
+  color: var(--parchment);
+  transform: rotate(-1.8deg);
+  transition: transform 320ms var(--ease-royal), border-color 320ms var(--ease-royal), box-shadow 320ms var(--ease-royal);
+}
+
+.bounty-case--right {
+  transform: rotate(1.8deg);
+}
+
+.bounty-case:hover,
+.bounty-case:focus-within {
+  z-index: 3;
+  border-color: var(--royal-gold-bright);
+  box-shadow: 0 24px 42px rgba(0, 0, 0, 0.8), 0 0 26px rgba(198, 161, 91, 0.16), inset 0 1px 0 rgba(230, 213, 181, 0.2);
+  transform: translateY(-6px) rotate(0deg);
+}
+
+.bounty-case::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(198, 161, 91, 0.2);
+  pointer-events: none;
+}
+
+.bounty-case-pin {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  z-index: 4;
+  width: 19px;
+  height: 19px;
+  border: 2px solid #6d4a1a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff1b5 0 10%, #e0bf7e 12% 35%, #87652b 62%, #392510 100%);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.6), 0 0 12px rgba(224, 191, 126, 0.28);
+  transform: translateX(-50%);
+}
+
+.bounty-case-thread {
+  position: absolute;
+  top: 50%;
+  width: clamp(1rem, 3vw, 3.25rem);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(224, 191, 126, 0.12), rgba(224, 191, 126, 0.8), rgba(224, 191, 126, 0.12));
+  box-shadow: 0 0 7px rgba(224, 191, 126, 0.34);
+  pointer-events: none;
+}
+
+.bounty-case--left .bounty-case-thread {
+  right: -3.25rem;
+  transform: rotate(-8deg);
+  transform-origin: left center;
+}
+
+.bounty-case--right .bounty-case-thread {
+  left: -3.25rem;
+  transform: rotate(8deg);
+  transform-origin: right center;
+}
+
+.bounty-case-topline {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--royal-gold-bright);
+}
+
+.bounty-case-status {
+  padding: 0.18rem 0.38rem;
+  border: 1px solid rgba(224, 191, 126, 0.45);
+  color: var(--parchment-aged);
+}
+
+.bounty-case h3 {
+  position: relative;
+  max-width: 15ch;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  color: #f3e3c3;
+}
+
+.bounty-case p {
+  position: relative;
+  margin-top: 0.8rem;
+  font-family: var(--font-editorial);
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.42;
+  color: rgba(230, 213, 181, 0.84);
+}
+
+.bounty-case-facts {
+  position: relative;
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1.1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(198, 161, 91, 0.28);
+}
+
+.bounty-case-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.bounty-case-facts dt {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  color: var(--royal-gold);
+}
+
+.bounty-case-facts dd {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: right;
+  color: var(--text-ivory);
+}
+
+.bounty-case-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+  padding: 0.58rem 0.72rem;
+  border: 1px solid rgba(224, 191, 126, 0.58);
+  background: rgba(158, 57, 48, 0.2);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  transition: background-color 220ms var(--ease-royal), border-color 220ms var(--ease-royal), transform 220ms var(--ease-royal), color 220ms var(--ease-royal);
+}
+
+.bounty-case-link:hover,
+.bounty-case-link:focus-visible {
+  border-color: var(--royal-gold-bright);
+  background: rgba(198, 161, 91, 0.22);
+  color: #fff4d7;
+  transform: translateY(-2px);
+}
+
+.bounty-case-link span {
+  color: var(--royal-gold-bright);
+  font-size: 1rem;
+  line-height: 0.8;
+}
+
+/* Match the case-file download actions to the header Register Now button. */
+.bounty-case-link {
+  min-height: 42px;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid #f2f1ed;
+  border-radius: 999px;
+  background: #710014 !important;
+  color: #f2f1ed !important;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  box-shadow: 0 7px 18px rgba(22, 22, 22, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.bounty-case-link:hover,
+.bounty-case-link:focus-visible {
+  transform: translateY(-2px);
+  background: #161616 !important;
+  color: #f2f1ed !important;
+  border-color: #f2f1ed;
+  box-shadow: 0 10px 22px rgba(22, 22, 22, 0.42);
+}
+
+.bounty-case-link span {
+  color: currentColor;
+}
+
+.bounty-case-stamp {
+  position: absolute;
+  right: 0.95rem;
+  bottom: 0.8rem;
+  font-family: var(--font-handwriting);
+  font-size: 0.85rem;
+  color: rgba(201, 82, 68, 0.76);
+  transform: rotate(-8deg);
+}
+
+@media (max-width: 980px) {
+  .bounty-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 450px);
+    align-items: start;
+  }
+
+  .bounty-case--left {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .bounty-poster-float {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .bounty-case--right {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .bounty-case-thread {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .bounty-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+  }
+
+  .bounty-case,
+  .bounty-case--right {
+    width: min(100%, 430px);
+    min-height: 0;
+    transform: rotate(0deg);
+  }
+
+  .bounty-case--left {
+    order: 1;
+  }
+
+  .bounty-poster-float {
+    order: 2;
+    width: 100%;
+  }
+
+  .bounty-case--right {
+    order: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bounty-case {
+    transition: none;
+  }
+}
+
 /* Modern About cards. */
 .about-layout {
   gap: clamp(1.25rem, 3vw, 2.4rem);
@@ -2944,7 +3226,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(22, 22, 22, 0.22), rgba(22, 22, 22, 0.68));
+  background: linear-gradient(180deg, rgba(8, 11, 16, 0.16), rgba(8, 11, 16, 0.48));
   pointer-events: none;
 }
 
@@ -2956,8 +3238,8 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 1;
-  filter: none;
+  opacity: 0.78;
+  filter: brightness(0.86) contrast(1.05) saturate(1);
   pointer-events: none;
 }
 
@@ -3406,6 +3688,29 @@ body {
   background: rgba(22, 22, 22, 0.68) !important;
 }
 
+/* Premium audio mark for the header soundtrack toggle. */
+.audio-toggle .audio-bars {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: #ff9aaa;
+}
+
+.audio-toggle .audio-premium-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  filter: drop-shadow(0 0 7px rgba(255, 113, 132, 0.34));
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.audio-toggle:hover .audio-premium-icon,
+.audio-toggle:focus-visible .audio-premium-icon,
+.audio-toggle.is-playing .audio-premium-icon {
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
 /* Match the season CTA to the header Register Now button. */
 .btn-outline-gold[data-registration-link] {
   min-height: 42px;
@@ -3439,4 +3744,227 @@ body {
 .decree-status-note {
   width: 100%;
   text-align: center;
+}
+
+/* Event Journey cards now use the same pinned dossier language as the prize cards. */
+.journey-section .westeros-journey-map {
+  position: relative;
+  display: grid;
+  gap: 3rem;
+  width: min(100%, 980px);
+  padding-block: 1.5rem 0.75rem;
+}
+
+.journey-section .journey-spine {
+  display: block;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--palette-tan) 8%, var(--palette-tan) 92%, transparent);
+  box-shadow: 0 0 16px rgba(242, 241, 237, 0.38);
+}
+
+.journey-section .journey-checkpoint,
+.journey-section .journey-checkpoint.checkpoint-left,
+.journey-section .journey-checkpoint.checkpoint-right {
+  position: relative;
+  display: block;
+  width: min(100%, 430px);
+  min-height: 0;
+  padding: 0;
+  transform: none;
+}
+
+.journey-section .journey-checkpoint.checkpoint-left { margin-right: auto; }
+.journey-section .journey-checkpoint.checkpoint-right { margin-left: auto; }
+
+.journey-section .journey-checkpoint::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 5.2rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(242, 241, 237, 0.12), rgba(242, 241, 237, 0.72), rgba(242, 241, 237, 0.12));
+  box-shadow: 0 0 7px rgba(242, 241, 237, 0.3);
+  pointer-events: none;
+}
+
+.journey-section .checkpoint-left::before { right: -5.2rem; transform: rotate(-7deg); transform-origin: left center; }
+.journey-section .checkpoint-right::before { left: -5.2rem; transform: rotate(7deg); transform-origin: right center; }
+
+.journey-section .checkpoint-medallion,
+.journey-section .checkpoint-right .checkpoint-medallion {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 2px solid #6d4a1a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff1b5 0 10%, #e0bf7e 12% 35%, #87652b 62%, #392510 100%);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.6), 0 0 12px rgba(224, 191, 126, 0.28);
+  transform: translateX(-50%);
+  color: transparent;
+}
+
+.journey-section .checkpoint-medallion svg { display: none; }
+
+.journey-section .checkpoint-card,
+.journey-section .checkpoint-card-finale {
+  position: relative;
+  width: 100%;
+  min-height: 270px;
+  padding: 1.6rem 1.3rem 1.25rem;
+  overflow: visible;
+  border: 1px solid rgba(198, 161, 91, 0.62) !important;
+  border-radius: 0 !important;
+  background: radial-gradient(circle at 12% 10%, rgba(255, 249, 229, 0.12), transparent 34%), linear-gradient(155deg, rgba(30, 27, 24, 0.94), rgba(12, 15, 21, 0.97)) !important;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(230, 213, 181, 0.14) !important;
+  transform: rotate(-1.8deg);
+  transition: transform 320ms var(--ease-royal), border-color 320ms var(--ease-royal), box-shadow 320ms var(--ease-royal);
+}
+
+.journey-section .checkpoint-right .checkpoint-card { transform: rotate(1.8deg); }
+.journey-section .checkpoint-card::before { content: ""; position: absolute; inset: 7px; width: auto; height: auto; border: 1px solid rgba(198, 161, 91, 0.2); background: none; pointer-events: none; }
+.journey-section .checkpoint-card::after { display: none; }
+.journey-section .checkpoint-card .corner-ornament { display: none; }
+
+.journey-section .checkpoint-card:hover,
+.journey-section .checkpoint-card:focus-within {
+  border-color: var(--royal-gold-bright) !important;
+  box-shadow: 0 24px 42px rgba(0, 0, 0, 0.8), 0 0 26px rgba(198, 161, 91, 0.16), inset 0 1px 0 rgba(230, 213, 181, 0.2) !important;
+  transform: translateY(-6px) rotate(0deg);
+}
+
+.journey-section .checkpoint-meta,
+.journey-section .checkpoint-title,
+.journey-section .checkpoint-list { position: relative; z-index: 2; padding-right: 0; }
+.journey-section .checkpoint-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 1.15rem; padding-bottom: 0; border-bottom: 0; }
+.journey-section .checkpoint-stage-tag { padding: 0.18rem 0.38rem; border: 1px solid rgba(224, 191, 126, 0.45); background: rgba(158, 57, 48, 0.2); color: var(--royal-gold-bright) !important; font-family: var(--font-display) !important; font-size: 0.58rem; letter-spacing: 0.12em; }
+.journey-section .checkpoint-realm { font-family: var(--font-display) !important; font-size: 0.58rem; letter-spacing: 0.08em; text-align: right; color: var(--parchment-aged) !important; }
+.journey-section .checkpoint-title { margin-top: 0; color: #f3e3c3 !important; font-family: var(--font-display) !important; font-size: clamp(1.15rem, 2vw, 1.4rem) !important; font-weight: 800 !important; line-height: 1.2; letter-spacing: 0.05em; }
+.journey-section .checkpoint-list { display: grid; gap: 0.55rem; margin-top: 1rem; padding-left: 1rem; color: rgba(230, 213, 181, 0.84) !important; font-family: var(--font-editorial) !important; font-size: 1rem; font-weight: 600; line-height: 1.42; }
+.journey-section .checkpoint-list li { list-style: "→  "; padding-left: 0.25rem; color: rgba(230, 213, 181, 0.84) !important; }
+
+@media (max-width: 767px) {
+  .journey-section .westeros-journey-map { gap: 2.4rem; padding-left: 0; }
+  .journey-section .journey-spine,
+  .journey-section .journey-checkpoint::before { display: none; }
+  .journey-section .journey-checkpoint,
+  .journey-section .journey-checkpoint.checkpoint-left,
+  .journey-section .journey-checkpoint.checkpoint-right { width: min(100%, 430px); margin-inline: auto; }
+  .journey-section .checkpoint-card,
+  .journey-section .checkpoint-right .checkpoint-card { min-height: 0; transform: none; }
+  .journey-section .checkpoint-meta { align-items: flex-start; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-section .checkpoint-card { transition: none; }
+}
+
+/* Alternate Event Journey card design: royal glass panels with stage accents. */
+.journey-section .journey-checkpoint,
+.journey-section .journey-checkpoint.checkpoint-left,
+.journey-section .journey-checkpoint.checkpoint-right {
+  transform: none;
+}
+
+.journey-section .checkpoint-card,
+.journey-section .checkpoint-card-finale {
+  min-height: 255px;
+  padding: 1.75rem 1.6rem 1.45rem;
+  overflow: hidden;
+  border: 1px solid rgba(224, 191, 126, 0.34) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(113, 0, 20, 0.42), transparent 38%),
+    linear-gradient(145deg, rgba(31, 37, 49, 0.98), rgba(12, 15, 23, 0.98)) !important;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+  transform: none;
+}
+
+.journey-section .checkpoint-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  height: auto;
+  border: 0;
+  border-radius: 18px 0 0 18px;
+  background: linear-gradient(180deg, #e0bf7e, #710014 58%, #3a0711);
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.journey-section .checkpoint-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 42%;
+  height: 3px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, #e0bf7e);
+  pointer-events: none;
+}
+
+.journey-section .checkpoint-medallion,
+.journey-section .checkpoint-right .checkpoint-medallion {
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e0bf7e;
+  background: linear-gradient(145deg, #710014, #35000a);
+  color: #fff1b5;
+  box-shadow: 0 0 0 6px rgba(224, 191, 126, 0.08), 0 8px 18px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+}
+
+.journey-section .checkpoint-medallion::after {
+  content: counter(journey-stage, decimal-leading-zero);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.journey-section .checkpoint-meta,
+.journey-section .checkpoint-title,
+.journey-section .checkpoint-list {
+  z-index: 2;
+}
+
+.journey-section .checkpoint-stage-tag {
+  border: 1px solid rgba(224, 191, 126, 0.35);
+  border-radius: 999px;
+  background: rgba(113, 0, 20, 0.35);
+}
+
+.journey-section .checkpoint-card:hover,
+.journey-section .checkpoint-card:focus-within {
+  border-color: rgba(224, 191, 126, 0.8) !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(113, 0, 20, 0.56), transparent 42%),
+    linear-gradient(145deg, rgba(38, 45, 59, 0.98), rgba(15, 17, 27, 0.98)) !important;
+  box-shadow: 0 24px 46px rgba(0, 0, 0, 0.62), 0 0 24px rgba(224, 191, 126, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  transform: translateY(-6px);
+}
+
+@media (max-width: 767px) {
+  .journey-section .checkpoint-card,
+  .journey-section .checkpoint-right .checkpoint-card {
+    min-height: 0;
+    transform: none;
+  }
+
+  .journey-section .checkpoint-medallion,
+  .journey-section .checkpoint-right .checkpoint-medallion {
+    top: 0;
+    left: 1.4rem;
+    transform: translateY(-50%);
+  }
 }

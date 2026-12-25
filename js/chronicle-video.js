@@ -5,45 +5,44 @@
     const video = document.querySelector(".chronicle-vault-bg");
     if (!video) return;
 
-    const source = video.getAttribute("data-src");
-    if (!source) return;
+    const sources = (video.getAttribute("data-sources") || video.getAttribute("data-src") || "")
+      .split("|")
+      .map((source) => source.trim())
+      .filter(Boolean);
+    if (!sources.length) return;
 
-    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (connection && connection.saveData) return;
+    let sourceIndex = 0;
+    let playingSource = false;
 
-    let loaded = false;
-
-    const loadAndPlay = () => {
-      if (!loaded) {
-        video.src = source;
-        video.load();
-        loaded = true;
-      }
-
-      video.play().catch(() => {});
+    const setSource = (index) => {
+      sourceIndex = (index + sources.length) % sources.length;
+      video.src = sources[sourceIndex];
+      video.load();
+      playingSource = false;
     };
 
-    const pause = () => video.pause();
+    const playCurrent = () => {
+      video.muted = true;
+      video.play().then(() => {
+        playingSource = true;
+      }).catch(() => {});
+    };
 
-    if (!("IntersectionObserver" in window)) {
-      loadAndPlay();
-      return;
-    }
+    const advance = () => {
+      setSource(sourceIndex + 1);
+      video.addEventListener("canplay", playCurrent, { once: true });
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            loadAndPlay();
-          } else if (loaded) {
-            pause();
-          }
-        });
-      },
-      { rootMargin: "180px 0px", threshold: 0.05 }
-    );
+    video.addEventListener("ended", () => {
+      if (sources.length > 1) advance();
+      else playCurrent();
+    });
 
-    observer.observe(video);
+    video.autoplay = true;
+    video.loop = false;
+    setSource(0);
+    video.addEventListener("canplay", playCurrent, { once: true });
+    playCurrent();
   }
 
   if (document.readyState === "loading") {

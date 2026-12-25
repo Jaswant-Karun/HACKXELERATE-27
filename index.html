@@ -68,7 +68,7 @@ href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wg
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript><link rel="stylesheet" href="css/rest.min.css?v=2027.39" /></noscript>
-<link rel="stylesheet" href="css/theme-overrides.css?v=2027.95" />
+<link rel="stylesheet" href="css/theme-overrides.css?v=2027.98" />
 
     <!-- Validated Event Structured Data (verified official fields only) -->
     <script type="application/ld+json">
@@ -163,10 +163,10 @@ href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wg
               hidden
             >
               <span class="audio-bars" aria-hidden="true">
-                <span class="audio-bar"></span>
-                <span class="audio-bar"></span>
-                <span class="audio-bar"></span>
-                <span class="audio-bar"></span>
+                <svg class="audio-premium-icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 10.5V13.5M8 8V16M11 5.5V18.5M14 8V16M17 10.5V13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M20 7.5V16.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+                </svg>
               </span>
               <span class="audio-label">Sound</span>
             </button>
@@ -1059,6 +1059,30 @@ href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wg
           </header>
 
           <div class="bounty-stage">
+            <article class="bounty-case bounty-case--left reveal" aria-labelledby="bounty-case-challenge-title">
+              <span class="bounty-case-pin" aria-hidden="true"></span>
+              <span class="bounty-case-thread" aria-hidden="true"></span>
+              <div class="bounty-case-topline">
+                <span>CASE FILE 01</span>
+                <span class="bounty-case-status">OPEN</span>
+              </div>
+              <h3 id="bounty-case-challenge-title">THE GRAND CHALLENGE</h3>
+              <p>Bring your sharpest idea to a national-level hackathon and build technology that solves a real-world problem.</p>
+              <dl class="bounty-case-facts">
+                <div><dt>FORMAT</dt><dd>Team innovation</dd></div>
+                <div><dt>ARENA</dt><dd>KPRIET, Coimbatore</dd></div>
+              </dl>
+              <a
+                class="bounty-case-link"
+                href="assets/docs/KPRIET_Hackathon_Rulebook_Futura.pdf"
+                download="HackXelerate-2027-Rulebook.pdf"
+                data-rulebook-link
+              >
+                Review the Case File <span aria-hidden="true">&rarr;</span>
+              </a>
+              <span class="bounty-case-stamp">HACKXELERATE ’27</span>
+            </article>
+
             <div class="bounty-poster-float reveal">
               <article class="bounty-poster" id="bounty-poster">
                 <div class="bounty-inner-border">
@@ -1173,6 +1197,30 @@ href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wg
                 </div>
               </article>
             </div>
+
+            <article class="bounty-case bounty-case--right reveal" aria-labelledby="bounty-case-reward-title">
+              <span class="bounty-case-pin" aria-hidden="true"></span>
+              <span class="bounty-case-thread" aria-hidden="true"></span>
+              <div class="bounty-case-topline">
+                <span>CASE FILE 02</span>
+                <span class="bounty-case-status">SEALED</span>
+              </div>
+              <h3 id="bounty-case-reward-title">THE KINGDOM&rsquo;S REWARD</h3>
+              <p>Every bold solution has a place in the record: champion prizes, special titles, and recognition for the teams that dare to lead.</p>
+              <dl class="bounty-case-facts">
+                <div><dt>POOL</dt><dd>&#8377;50,000 total</dd></div>
+                <div><dt>AWARDS</dt><dd>7 ways to claim glory</dd></div>
+              </dl>
+              <a
+                class="bounty-case-link"
+                href="assets/docs/KPRIET_Hackathon_Rulebook_Futura.pdf"
+                download="HackXelerate-2027-Rulebook.pdf"
+                data-rulebook-link
+              >
+                Review the Case File <span aria-hidden="true">&rarr;</span>
+              </a>
+              <span class="bounty-case-stamp">PRIZE DOSSIER</span>
+            </article>
           </div>
         </div>
       </section>
@@ -1562,7 +1610,7 @@ href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wg
             </p>
           </div>
 
-          <!-- Honest Archive Status Banner (No Fake Video Cards) -->
+          <!-- Chronicle Vault: real archive footage rotates as the card background. -->
           <div class="chronicle-vault-notice westeros-frame reveal">
             <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#got-corner"/></svg>
             <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#got-corner"/></svg>
@@ -1572,10 +1620,10 @@ href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wg
             <video
               class="chronicle-vault-bg"
               muted
-              loop
+              autoplay
               playsinline
-              preload="none"
-              data-src="assets/videos/GALLERY.mp4"
+              preload="auto"
+              data-sources="assets/videos/Hackxelerate 26 final.webm|assets/videos/Hackxelerate 26 The Recap.webm|assets/videos/HackXelerate_25 video 1.webm"
               aria-hidden="true"
             ></video>
 
@@ -1585,10 +1633,10 @@ href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:wg
                 <polygon points="20,16 33,24 20,32" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
               </svg>
             </div>
-            <span class="realm-badge">HackXelerate 2026 &bull; Video Archive</span>
-            <h3 class="vault-title">Previous Year Event Reels Arriving Soon</h3>
+            <span class="realm-badge">HackXelerate &bull; Chronicle Archive</span>
+            <h3 class="vault-title">Previous Year Event Reels</h3>
             <p class="vault-copy">
-              The gallery pipeline is armed and ready. Real HackXelerate 2026 event highlight videos will appear here automatically once uploaded.
+              Revisit the energy, ideas, and unforgettable moments from previous HackXelerate editions.
             </p>
             <a
               href="https://dossier.events/event/01a29bec-b8af-7c35-bf4e-e53da13b5411?src=copyintegret"
