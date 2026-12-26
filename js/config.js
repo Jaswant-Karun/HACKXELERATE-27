@@ -10,6 +10,7 @@ window.HX27_CONFIG = {
   // Official Countdown Target: 2 February 2027, 00:00:00 India Standard Time (IST)
   countdownTarget: "2027-02-02T00:00:00+05:30",
   countdownCompleteText: "THE BATTLE HAS BEGUN.",
+  abstractDeadline: "2027-01-20T23:59:59+05:30",
 
   unannouncedLabel: "To Be Announced",
 
@@ -34,8 +35,8 @@ window.HX27_CONFIG = {
     registrationFeeHero: "REGISTRATION FEE: ₹600",
 
     // Editable Unannounced Fields (null renders as "To Be Announced")
-    teamSize: null,
-    registrationDeadline: null,
+    teamSize: "2–4 members",
+    registrationDeadline: "20th January 2027",
   },
 
   contacts: [

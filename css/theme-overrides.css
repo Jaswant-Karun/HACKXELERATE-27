@@ -3877,6 +3877,515 @@ body {
   }
 }
 
+/* Mobile header refresh: compact brand bar with clear primary actions. */
+@media (max-width: 767px) {
+  .site-header {
+    height: 64px;
+    padding: 0;
+    border-bottom: 1px solid rgba(224, 191, 126, 0.3);
+    background: rgba(22, 22, 22, 0.98) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+  }
+
+  .nav-shell {
+    min-height: 64px;
+    padding: 0 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .brand-lockup {
+    min-width: 0;
+    gap: 0.45rem;
+  }
+
+  .brand-crest {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    padding: 2px;
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .brand-title {
+    display: block;
+    max-width: 136px;
+    overflow: hidden;
+    font-size: 0.69rem;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav-right,
+  .nav-actions {
+    gap: 0.4rem;
+  }
+
+  .nav-actions {
+    flex-shrink: 0;
+  }
+
+  .site-header .nav-register-btn {
+    min-height: 36px;
+    padding: 0.42rem 0.7rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .site-header .nav-register-btn .btn-icon {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    padding: 9px 8px;
+    border: 1px solid rgba(224, 191, 126, 0.68);
+    border-radius: 10px;
+    background: #710014;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.3);
+  }
+
+  .mobile-menu-btn span {
+    width: 20px;
+    height: 2px;
+    background: #f2f1ed;
+  }
+
+  .footer-announcement {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header .nav-register-btn {
+    padding-inline: 0.55rem;
+    font-size: 0.53rem;
+  }
+
+  .brand-title {
+    max-width: 110px;
+  }
+}
+
+/* Keep long Rulebook questions inside the mobile viewport. */
+@media (max-width: 767px) {
+  .decree-trigger,
+  .faq-question {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .decree-trigger-left,
+  .faq-q-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .decree-cat-title,
+  .faq-q-text {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+
+  .decree-chevron,
+  .decree-trigger::after {
+    flex-shrink: 0;
+  }
+}
+
+.mobile-abstract-deadline {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mobile-abstract-deadline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    width: min(100%, 380px);
+    padding: 0.7rem 0.85rem;
+    border: 1px solid rgba(224, 191, 126, 0.5);
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(113, 0, 20, 0.84), rgba(22, 22, 22, 0.94));
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+  }
+
+  .mobile-abstract-deadline span,
+  .mobile-abstract-deadline strong {
+    font-family: var(--font-ui);
+    line-height: 1.1;
+  }
+
+  .mobile-abstract-deadline span {
+    color: var(--parchment-aged);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .mobile-abstract-deadline strong {
+    color: #f2f1ed;
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+/* Gallery videos are user-controlled; the background reel is desktop-only. */
+.chronicle-media-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem auto 0;
+  width: min(100%, 980px);
+}
+
+.chronicle-media-card {
+  overflow: hidden;
+  border: 1px solid rgba(198, 161, 91, 0.38);
+  background: linear-gradient(160deg, rgba(24, 32, 45, 0.96), rgba(8, 11, 16, 0.98));
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.44);
+}
+
+.chronicle-media-card h3 {
+  padding: 0.8rem 0.9rem;
+  color: var(--parchment);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chronicle-media-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #080b10;
+}
+
+@media (max-width: 767px) {
+  .chronicle-vault-bg {
+    display: none !important;
+  }
+
+  .chronicle-media-gallery {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    margin-top: 1rem;
+  }
+
+  .chronicle-media-card h3 {
+    font-size: 0.66rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .chronicle-media-gallery {
+    display: none;
+  }
+}
+
+/* Abstract deadline countdown in the desktop and mobile navigation. */
+.nav-deadline,
+.mobile-deadline {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+.nav-deadline {
+  padding: 0.34rem 0.58rem;
+  border: 1px solid rgba(224, 191, 126, 0.42);
+  border-radius: 999px;
+  background: rgba(113, 0, 20, 0.3);
+}
+
+.nav-deadline-label,
+.nav-deadline-value {
+  font-family: var(--font-ui);
+  line-height: 1;
+}
+
+.nav-deadline-label {
+  color: var(--parchment-aged);
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.nav-deadline-value {
+  color: #f2f1ed;
+  font-size: 0.58rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
+.nav-deadline-value.is-closed {
+  color: #ff9aaa;
+}
+
+.mobile-deadline {
+  justify-content: space-between;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid rgba(224, 191, 126, 0.42);
+  background: rgba(113, 0, 20, 0.28);
+}
+
+.mobile-deadline .nav-deadline-label {
+  font-size: 0.62rem;
+}
+
+.mobile-deadline .nav-deadline-value {
+  font-size: 0.72rem;
+}
+
+@media (max-width: 767px) {
+  .nav-deadline {
+    display: none;
+  }
+
+  .prefooter-cta-section {
+    display: none;
+  }
+
+  .journey-section .journey-checkpoint,
+  .journey-section .journey-checkpoint.checkpoint-left,
+  .journey-section .journey-checkpoint.checkpoint-right {
+    width: min(92%, 380px);
+  }
+
+  .journey-section .checkpoint-card,
+  .journey-section .checkpoint-card-finale {
+    min-height: 0;
+    padding: 1.15rem 1rem 1rem;
+    border-radius: 14px !important;
+  }
+
+  .journey-section .checkpoint-title {
+    font-size: 1rem !important;
+  }
+
+  .journey-section .checkpoint-list {
+    gap: 0.35rem;
+    margin-top: 0.7rem;
+    font-size: 0.88rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-deadline {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .nav-deadline-value {
+    font-size: 0.54rem;
+  }
+}
+
+/* Laptop/desktop header alignment: reserve space for every navigation control. */
+@media (min-width: 768px) {
+  .site-header .audio-toggle[hidden] {
+    display: none !important;
+  }
+
+  .nav-shell {
+    gap: 0.85rem;
+  }
+
+  .nav-right {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-end;
+    gap: 0.85rem;
+  }
+
+  .nav-links {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-end;
+    gap: clamp(0.45rem, 0.75vw, 0.9rem);
+  }
+
+  .nav-link {
+    font-size: clamp(0.58rem, 0.62vw, 0.68rem);
+    letter-spacing: 0.08em;
+  }
+
+  .nav-actions {
+    flex: 0 0 auto;
+    gap: 0.5rem;
+  }
+
+  .nav-deadline {
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 0.18rem;
+    min-width: 126px;
+    padding: 0.34rem 0.55rem;
+    text-align: center;
+  }
+
+  .nav-deadline-label {
+    font-size: 0.43rem;
+  }
+
+  .nav-deadline-value {
+    font-size: 0.58rem;
+  }
+
+  .site-header .nav-register-btn {
+    flex: 0 0 auto;
+    min-width: 150px;
+    padding-inline: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .site-header .nav-rulebook-btn {
+    flex: 0 0 auto;
+    min-width: 116px;
+    padding-inline: 0.8rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1280px) {
+  .brand-title {
+    font-size: 0.78rem;
+  }
+
+  .nav-right {
+    gap: 0.5rem;
+  }
+
+  .nav-links {
+    gap: 0.38rem;
+  }
+
+  .nav-link {
+    font-size: 0.52rem;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-deadline {
+    min-width: 112px;
+  }
+
+  .site-header .nav-register-btn {
+    min-width: 132px;
+    padding-inline: 0.6rem;
+  }
+
+  .site-header .nav-rulebook-btn {
+    min-width: 98px;
+    padding-inline: 0.55rem;
+  }
+}
+
+/* Keep the laptop header clean; show the abstract deadline in the hero instead. */
+@media (min-width: 768px) {
+  .site-header .nav-deadline {
+    display: none !important;
+  }
+
+  .mobile-abstract-deadline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    width: min(100%, 380px);
+    margin-top: 0.25rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid rgba(224, 191, 126, 0.5);
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(113, 0, 20, 0.84), rgba(22, 22, 22, 0.94));
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+  }
+
+  .mobile-abstract-deadline span,
+  .mobile-abstract-deadline strong {
+    font-family: var(--font-ui);
+    line-height: 1.1;
+  }
+
+  .mobile-abstract-deadline span {
+    color: var(--parchment-aged);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .mobile-abstract-deadline strong {
+    color: #f2f1ed;
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+/* Hero registration CTA: same visual language as the header Register Now button. */
+.hero-register-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  margin-top: 0.35rem;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid #f2f1ed;
+  border-radius: 999px;
+  background: #710014 !important;
+  color: #f2f1ed !important;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 7px 18px rgba(22, 22, 22, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.hero-register-btn:hover,
+.hero-register-btn:focus-visible {
+  transform: translateY(-2px);
+  background: #161616 !important;
+  box-shadow: 0 10px 22px rgba(22, 22, 22, 0.42);
+}
+
+.hero-register-btn .btn-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (max-width: 767px) {
+  .hero-register-btn {
+    width: min(100%, 300px);
+    min-height: 46px;
+    margin-top: 0.25rem;
+  }
+}
+
 /* Alternate Event Journey card design: royal glass panels with stage accents. */
 .journey-section .journey-checkpoint,
 .journey-section .journey-checkpoint.checkpoint-left,
@@ -3977,5 +4486,16 @@ body {
     top: 0;
     left: 1.4rem;
     transform: translateY(-50%);
+  }
+}
+
+/* Give the mobile hero title's X a stronger visual emphasis. */
+@media (max-width: 767px) {
+  .hero-title-main .hero-title-x {
+    display: inline-block;
+    font-size: 1.42em !important;
+    line-height: 0.78;
+    margin-inline: 0.02em;
+    transform: translateY(0.02em);
   }
 }

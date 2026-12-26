@@ -5,6 +5,8 @@
     const video = document.querySelector(".chronicle-vault-bg");
     if (!video) return;
 
+    if (window.matchMedia && window.matchMedia("(max-width: 767px)").matches) return;
+
     const sources = (video.getAttribute("data-sources") || video.getAttribute("data-src") || "")
       .split("|")
       .map((source) => source.trim())
