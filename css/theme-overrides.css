@@ -3866,6 +3866,17 @@ body {
   .journey-section .checkpoint-card { transition: none; }
 }
 
+/* Mobile header: keep Register Now visible; Rulebook lives in the slide-out drawer. */
+@media (max-width: 767px) {
+  .site-header .nav-register-btn {
+    display: inline-flex !important;
+  }
+
+  .site-header .nav-rulebook-btn {
+    display: none !important;
+  }
+}
+
 /* Alternate Event Journey card design: royal glass panels with stage accents. */
 .journey-section .journey-checkpoint,
 .journey-section .journey-checkpoint.checkpoint-left,
