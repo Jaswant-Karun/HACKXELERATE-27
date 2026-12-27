@@ -4015,6 +4015,67 @@ body {
   }
 }
 
+/* Compact mobile treatment for rules and FAQ question cards. */
+@media (max-width: 767px) {
+  .decree-item,
+  .faq-item {
+    border-radius: 12px;
+    border-color: rgba(242, 241, 237, 0.28) !important;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+  }
+
+  .decree-trigger,
+  .faq-question {
+    min-height: 0;
+    padding: 0.82rem 0.9rem;
+    gap: 0.65rem;
+    border-radius: 11px;
+  }
+
+  .decree-trigger-left,
+  .faq-q-text {
+    gap: 0.55rem;
+  }
+
+  .decree-cat-title,
+  .faq-section .faq-question {
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+  }
+
+  .decree-chevron,
+  .faq-icon {
+    min-width: 1.75rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.95rem;
+    border-radius: 8px;
+  }
+}
+
+/* Make the King’s Decree question cards narrower and shorter on mobile. */
+@media (max-width: 767px) {
+  .decree-section .decree-accordion {
+    gap: 0.6rem;
+  }
+
+  .decree-section .decree-item {
+    width: min(100%, 390px);
+    margin-inline: auto;
+  }
+
+  .decree-section .decree-trigger {
+    min-height: 50px;
+    padding: 0.68rem 0.75rem;
+  }
+
+  .decree-section .decree-cat-title {
+    font-size: 0.76rem;
+    line-height: 1.25;
+  }
+}
+
 .mobile-abstract-deadline {
   display: none;
 }
