@@ -1952,6 +1952,12 @@ body {
   line-height: 1.65 !important;
 }
 
+@media (max-width: 767px) {
+  .hero-supporting {
+    display: none;
+  }
+}
+
 .hero-date {
   font-size: clamp(1rem, 1.8vw, 1.28rem) !important;
   font-weight: 700 !important;
@@ -4497,5 +4503,30 @@ body {
     line-height: 0.78;
     margin-inline: 0.02em;
     transform: translateY(0.02em);
+  }
+}
+
+/* Use the hero video as the full mobile background. */
+@media (max-width: 767px) {
+  .hero-media-layer,
+  .hero-bg-zoom,
+  .hero-video {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .hero-video {
+    top: 0 !important;
+    left: 0 !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    transform: none !important;
+    -webkit-transform: none !important;
+  }
+
+  .scroll-cue {
+    z-index: 20;
+    pointer-events: auto;
+    bottom: max(1.4rem, env(safe-area-inset-bottom));
   }
 }

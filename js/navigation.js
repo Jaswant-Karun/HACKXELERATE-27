@@ -19,6 +19,15 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
+    document.querySelectorAll('.scroll-cue[href^="#"]').forEach((cue) => {
+      cue.addEventListener("click", (event) => {
+        const target = document.querySelector(cue.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
     function openDrawer() {
       if (!drawer || !backdrop || !menuBtn) return;
       drawer.classList.add("is-open");
