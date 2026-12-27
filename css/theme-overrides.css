@@ -2367,6 +2367,11 @@ body {
   transform: scale(1.035);
 }
 
+.sponsors-section .sponsor-card--tn-college .sponsor-logo-img {
+  mix-blend-mode: normal;
+  filter: brightness(0) invert(1);
+}
+
 .sponsors-section .sponsor-meta {
   position: relative;
   z-index: 3;
