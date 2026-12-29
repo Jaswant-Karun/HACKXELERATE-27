@@ -25,7 +25,7 @@
         const ts = details.teamSize;
         el.textContent =
           ts === null || ts === undefined || ts === ""
-            ? "TEAM SIZE: TO BE ANNOUNCED"
+            ? "TEAM SIZE: 2–4 MEMBERS"
             : `TEAM SIZE: ${String(ts).toUpperCase()}`;
         return;
       }
@@ -34,7 +34,7 @@
         const ts = details.teamSize;
         el.textContent =
           ts === null || ts === undefined || ts === ""
-            ? "TEAM SIZE: TO BE ANNOUNCED."
+            ? "Each team must consist of 2–4 members."
             : `Each team must consist of ${ts}.`;
         return;
       }

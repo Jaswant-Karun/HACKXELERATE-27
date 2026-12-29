@@ -26,7 +26,7 @@
         "Event Dates: 2nd February 2027 – 3rd February 2027",
         "Venue: KPR Institute of Engineering and Technology, Coimbatore",
         "Registration Fee: ₹600 per participant",
-        "Team Size: To Be Announced (official updates sent to team leaders)",
+        "Team Size: 2–4 members",
       ],
       jumpHref: "#event-details",
       jumpLabel: "View Event Summons",
