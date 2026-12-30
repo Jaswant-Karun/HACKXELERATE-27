@@ -828,9 +828,40 @@ body {
 }
 
 .bounty-place-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 86px;
+  padding: 0.75rem 0.55rem !important;
   border: 1px solid rgba(211, 173, 142, 0.36) !important;
   border-radius: 10px !important;
   background: rgba(22, 22, 22, 0.64) !important;
+  text-align: center;
+}
+
+.bounty-place-card .place-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.5em;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.bounty-place-card .place-amount-wrap {
+  width: 100%;
+  min-height: 30px;
+  margin-top: 0.3rem;
+  text-align: center;
+}
+
+.bounty-place-card .place-masked,
+.bounty-place-card .place-revealed {
+  width: 100%;
+  text-align: center;
 }
 
 .bounty-section .bounty-header,
